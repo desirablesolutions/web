@@ -1,3 +1,7 @@
+/**
+ * Renders a component with right-aligned navigation links
+ * @returns {JSX.Element} A div containing two anchor tags for "Projects" and "Contact us"
+ */
 export default function RightLinks() {
     return (
         <div className="items-center hidden ml-auto mr-12 xl:flex">
