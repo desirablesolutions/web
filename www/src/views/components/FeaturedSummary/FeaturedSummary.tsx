@@ -16,9 +16,24 @@ export const defaultProps: any = {
     }
 }
 
+/**
+ * Renders a featured summary section with a title, introduction, and step-by-step guide.
+ * @param {any} props - The component props.
+ * @param {string} [props.title] - The title to display.
+ * @param {Object} [props.heading] - The heading properties.
+ * @param {Object} [props.heading.bgImage] - The background image properties.
+ * @param {string} [props.heading.bgImage.src] - The source URL of the background image.
+ * @returns {JSX.Element} A section element containing the featured summary content.
+ */
 export default function FeaturedSummary(props: any):any {
 
 
+    /**
+     * Renders a title component with customizable text.
+     * @param {Object} props - The component props.
+     * @param {string} [props.title] - The title text to display. If not provided, defaults to a predefined value.
+     * @returns {JSX.Element} A div containing an h1 element with the title text.
+     */
     const Title = () => {
         return (
             <div className="z-0 mb-32 text-center">
@@ -29,6 +44,10 @@ export default function FeaturedSummary(props: any):any {
         )
     }
 
+    /**
+     * Renders a heading component with a section number and title
+     * @returns {JSX.Element} A div containing the section number, a decorative dot, and the section title
+     */
     const Heading = () => {
         return (
             <div className="flex items-center mb-24 sm:mb-40">
