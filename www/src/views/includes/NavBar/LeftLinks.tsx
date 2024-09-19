@@ -1,3 +1,7 @@
+/**
+ * Renders the left-side navigation links for the navbar
+ * @returns {JSX.Element} A div containing 'About' and 'Services' links
+ */
 export default function NavBarLeftLinks() {
     return (
         <div className="items-center hidden xl:flex">
