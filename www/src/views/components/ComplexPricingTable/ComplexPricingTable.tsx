@@ -1,3 +1,7 @@
+/**
+ * Renders a complex pricing table component with different pricing tiers and features.
+ * @returns {JSX.Element} A JSX element representing the complex pricing table section.
+ */
 export default function ComplexPricingTable() {
     return (
         <section className="pt-32 pb-40">
