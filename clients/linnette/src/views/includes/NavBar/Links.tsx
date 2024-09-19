@@ -1,3 +1,7 @@
+/**
+ * Renders the navigation bar links component
+ * @returns {JSX.Element} A div containing navigation links for About, Services, Projects, and Contact us
+ */
 export default function NavBarLinks() {
     return (
         <div className="items-center hidden ml-auto mr-12 lg:flex">
