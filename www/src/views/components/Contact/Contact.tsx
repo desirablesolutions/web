@@ -1,3 +1,7 @@
+/**
+ * Renders a Contact section with a form for user inquiries
+ * @returns {JSX.Element} A section containing a contact form with name, job type, and email inputs
+ */
 export default function Contact() {
     return (
         <section
