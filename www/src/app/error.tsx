@@ -2,6 +2,13 @@
  
 import { useEffect } from 'react'
  
+/**
+ * Error component for handling and displaying error states
+ * @param {Object} props - The component props
+ * @param {Error} props.error - The error object to be handled
+ * @param {() => void} props.reset - Function to reset the error state and attempt recovery
+ * @returns {JSX.Element} A div containing an error message and a retry button
+ */
 export default function Error({
   error,
   reset,
@@ -9,6 +16,13 @@ export default function Error({
   error: Error
   reset: () => void
 }) {
+  ```
+  /**
+   * React hook that logs an error to the console whenever the error state changes
+   * @param {Error|null} error - The error object to be logged
+   * @returns {void} This hook doesn't return anything
+   */
+  ```
   useEffect(() => {
     // Log the error to an error reporting service
     console.error(error)
