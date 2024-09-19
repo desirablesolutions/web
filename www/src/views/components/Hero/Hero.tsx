@@ -18,8 +18,26 @@ export const defaultProps = {
 
 export type HeroProps = {};
 
+/**
+ * Renders a Hero component with a title, optional secondary CTA, and primary CTA.
+ * @param {Object} props - The component props.
+ * @param {string} props.title - The main title to display.
+ * @param {Object} [props.cta] - Optional call-to-action object.
+ * @param {Object} [props.cta.secondary] - Optional secondary CTA object.
+ * @param {string} [props.cta.secondary.name] - The text for the secondary CTA.
+ * @param {Object} [props.cta.primary] - Optional primary CTA object.
+ * @param {string} props.cta.primary.name - The text for the primary CTA button.
+ * @param {string} props.cta.primary.url - The URL for the primary CTA button.
+ * @returns {JSX.Element} A section containing the hero component with title and CTAs.
+ */
 export default function Hero(props: any) {
   const { title } = props;
+  /**
+   * Renders a title component with customizable text
+   * @param {Object} props - The component props
+   * @param {string} [props.title] - The title text to display
+   * @returns {JSX.Element} A heading element with styled text
+   */
   const Title = () => {
     return (
       <h1 className="mb-20 font-medium text-white text-8xl xl:text-8xl 3xl:text-9xl">
