@@ -1,3 +1,7 @@
+/**
+ * Renders a FAQ section with expandable questions and answers
+ * @returns {JSX.Element} A section containing a title, contact information, and a list of FAQ items
+ */
 export default function DetailSummary() {
     return(
         <section className="py-12 md:py-24 bg-coolGray-50">
