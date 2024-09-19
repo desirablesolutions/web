@@ -1,3 +1,7 @@
+/**
+ * Renders a navigation bar call-to-action button component.
+ * @returns {JSX.Element} A styled anchor element with text and an SVG icon.
+ */
 export default function NavBarCallToAction() {
     return (
         <a
