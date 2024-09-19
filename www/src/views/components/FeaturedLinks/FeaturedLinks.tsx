@@ -1,3 +1,7 @@
+/**
+ * Renders a featured links section with service offerings
+ * @returns {JSX.Element} A section containing featured links for services
+ */
 export default function FeaturedLinks() {
     return (
         <section className="relative py-12 overflow-hidden md:py-24 bg-coolGray-50">
