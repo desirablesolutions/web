@@ -8,6 +8,11 @@ export const metadata = {
   description: "We solve problems.",
 };
 
+/**
+ * Creates the root layout for the application
+ * @param {any} props - The props object containing the children components
+ * @returns {JSX.Element} The HTML structure with NavBar, children components, and Footer
+ */
 export default function RootLayout(props: any) {
 
   const { children } = props;
