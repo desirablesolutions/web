@@ -16,6 +16,12 @@ export const defaultProps = {
 
 
 
+/**
+ * Renders a footer component with newsletter subscription, navigation links, and social media icons.
+ * @param {object} props - The component props.
+ * @param {string} props.title - The title for the footer (not used in the current implementation).
+ * @returns {JSX.Element} A JSX element representing the footer section.
+ */
 export default function Footer({ title }: any) {
   return (
 <section className="py-12 bg-black md:py-20 bg-opacity-10 backdrop-blur-md">
