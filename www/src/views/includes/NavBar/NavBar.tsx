@@ -6,6 +6,10 @@ import { default as LeftLinks } from "./LeftLinks";
 import { default as RightLinks } from "./RightLinks";
 import type { NavBarProps } from "@/models/typings";
 
+/**
+ * Returns the default properties for the NavBar component.
+ * @returns {NavBarProps} An object containing default values for NavBar properties.
+ */
 export function defaultProps(): NavBarProps {
   return {
     container: 1,
@@ -13,6 +17,12 @@ export function defaultProps(): NavBarProps {
   favicon: 1,
   burger: 1,
   rightLinks: 1,
+  /**
+   * Renders a navigation bar component
+   * @param {Object} navBar - Optional properties for the navigation bar
+   * @param {NavBarProps} [navBar.navBar] - Additional properties for customizing the navigation bar
+   * @returns {JSX.Element} A React component representing the navigation bar
+   */
   cta: 1
   };
 }

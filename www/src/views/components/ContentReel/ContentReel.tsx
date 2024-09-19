@@ -1,3 +1,7 @@
+/**
+ * Renders a content grid section displaying team members
+ * @returns {JSX.Element} A section element containing team member information and navigation controls
+ */
 export default function ContentGrid() {
     return (
         <section className="py-12 overflow-hidden md:py-20 bg-coolGray-50">

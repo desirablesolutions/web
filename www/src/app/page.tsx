@@ -9,6 +9,10 @@ import Hero from "@components/Hero";
 import { usePage } from "@hooks/usePage";
 
 
+/**
+ * Renders the home page component
+ * @returns {JSX.Element} The rendered home page component
+ */
 export default async function Home() {
 
   const data = await usePage()

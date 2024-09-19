@@ -1,3 +1,7 @@
+/**
+ * Renders a hamburger menu button for mobile navigation.
+ * @returns {JSX.Element} A button element with SVG icon for the navbar burger menu.
+ */
 export default function NavBarBurger() {
   return (
     <button className="flex items-center justify-center ml-auto bg-white rounded-full 3xl:hidden navbar-burger w-14 h-14 hover:bg-gray-100">

@@ -1,3 +1,7 @@
+/**
+ * Renders an SVG component with two offset lines
+ * @returns {JSX.Element} An SVG element containing two horizontal lines of different lengths
+ */
 export default function OffsetLinesSVG() {
     return (
         <svg

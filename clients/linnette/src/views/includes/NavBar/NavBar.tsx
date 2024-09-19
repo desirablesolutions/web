@@ -11,7 +11,14 @@ export type NavBarProps = {
   links: any,
   cta: any
 }
-export default function NavBar({ navBar } : { navBar: NavBarProps}) {
+```
+/**
+ * Renders a navigation bar component
+ * @param {Object} navBar - An object containing NavBarProps
+ * @returns {JSX.Element} A React component representing the navigation bar
+ */
+
+```export default function NavBar({ navBar } : { navBar: NavBarProps}) {
 
   
   return (

@@ -1,3 +1,7 @@
+/**
+ * Renders a responsive navigation menu component
+ * @returns {JSX.Element} A div containing a fixed-position navigation menu with logo, close button, navigation links, and authentication buttons
+ */
 export default function Menu() {
     return (
         <div className="fixed top-0 bottom-0 left-0 z-50 hidden w-5/6 max-w-md navbar-menu">

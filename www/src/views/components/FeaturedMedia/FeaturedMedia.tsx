@@ -1,3 +1,7 @@
+/**
+ * Renders a featured media section displaying selected projects and their images.
+ * @returns {JSX.Element} A section element containing project images, titles, and navigation elements.
+ */
 export default function FeaturedMedia() {
     return (
         <section className="py-12 md:py-24 bg-coolGray-50">

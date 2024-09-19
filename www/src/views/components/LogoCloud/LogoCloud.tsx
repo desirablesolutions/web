@@ -1,3 +1,7 @@
+/**
+ * Renders a LogoCloud component displaying a grid of brand logos.
+ * @returns {JSX.Element} A section containing a title, a grid of brand logos, and navigation buttons.
+ */
 export default function LogoCloud() {
     return (
         <section className="py-40">

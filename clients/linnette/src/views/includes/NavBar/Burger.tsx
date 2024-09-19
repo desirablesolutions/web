@@ -1,3 +1,7 @@
+/**
+ * Renders a navigation bar burger button component.
+ * @returns {JSX.Element} A button element with an SVG icon representing a burger menu.
+ */
 export default function NavBarBurger() {
     return (
         <button className="py-1 ml-auto lg:hidden navbar-burger">

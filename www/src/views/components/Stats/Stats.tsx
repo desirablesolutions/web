@@ -1,3 +1,7 @@
+/**
+ * Renders a Stats component displaying information about KW70 Fix real estate investment firm
+ * @returns {JSX.Element} A section containing company information, statistics, and a brief description
+ */
 export default function Stats() {
     return (
 <section className="py-12 md:py-24 bg-coolGray-50">

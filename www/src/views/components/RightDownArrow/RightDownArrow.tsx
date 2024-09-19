@@ -1,3 +1,7 @@
+/**
+ * Renders a right-down arrow SVG icon component.
+ * @returns {JSX.Element} An SVG element representing a right-down arrow icon.
+ */
 export default function RightDownArrow() {
     return (
         <svg
