@@ -1,3 +1,8 @@
+/**
+ * Renders a navigation bar favicon component with responsive behavior
+ * @param {any} favicon - The favicon object (not used in the current implementation)
+ * @returns {JSX.Element} A React fragment containing two anchor elements with logo images
+ */
 export default function NavBarFavicon({ favicon } : any) {
     return (
    <>
