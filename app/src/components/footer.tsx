@@ -34,7 +34,7 @@ const sections = [
   },
   {
     id: "4.0",
-    title: "Impact",
+    title: "Non-profit",
     links: [
       { title: "Non-Profit Work", href: "/non-profit" },
       { title: "Case Studies", href: "/cases" },

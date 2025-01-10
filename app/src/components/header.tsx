@@ -11,10 +11,10 @@ import { VersionBadge } from './ui/version-badge'
 import { OrganicCard } from './ui/organic-card'
 
 const navItems = [
-  { label: 'Process', href: '/process' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Services', href: '/services' },
-  { label: 'About', href: '/about' }
+  { label: 'Agents', href: '/process' },
+  { label: 'Campaigns', href: '/projects' },
+  { label: 'Help', href: '/services' },
+  { label: 'Services', href: '/about' }
 ]
 
 export function Header() {

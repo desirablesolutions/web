@@ -18,10 +18,10 @@ import { DataStream } from './ui/data-stream'
 import { FloatingText } from './ui/floating-text'
 
 const services = [
-  "Engineering Excellence",
-  "Divine Design",
-  "Sacred Innovation",
-  "Eternal Growth"
+  "Software Engineering ",
+  "Web Design",
+  "Business Innovation",
+  "Marketting"
 ]
 
 export function Hero() {
@@ -83,7 +83,7 @@ export function Hero() {
   return (
     <section 
       ref={ref} 
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-neutral-950"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-neutral-50"
     >
       <NeuralNetwork />
       <GradientBlur />
