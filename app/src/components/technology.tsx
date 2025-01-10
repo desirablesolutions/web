@@ -51,8 +51,8 @@ export function Technology() {
   return (
     <GradientSection
       variant="primary"
-      dividerType="organic"
-      className="py-32"
+      dividerType="wave"
+      className="py-32 bg-black"
     >
       <div className="container mx-auto px-4">
         <motion.div

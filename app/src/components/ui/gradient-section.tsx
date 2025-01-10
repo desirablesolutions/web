@@ -15,7 +15,7 @@ interface GradientSectionProps {
 
 export function GradientSection({
   children,
-  className = '',
+  className = 'bg-black',
   variant = 'primary',
   dividerType = 'wave',
   hasDivider = true

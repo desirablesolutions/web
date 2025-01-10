@@ -83,7 +83,7 @@ export function Hero() {
   return (
     <section 
       ref={ref} 
-      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-neutral-50"
+      className="relative min-h-[100svh] flex items-center justify-center overflow-hidden bg-black"
     >
       <NeuralNetwork />
       <GradientBlur />
@@ -99,9 +99,7 @@ export function Hero() {
             className="p-6 sm:p-8 md:p-12"
             depth={40}
             intensity={1.5}
-          >
-            <SciFiBorder />
-            
+          >            
             <div className="text-center flex flex-col items-center justify-center gap-8">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
