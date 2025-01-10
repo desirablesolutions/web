@@ -29,7 +29,7 @@ export function SiteWrapper({ children }: { children: React.ReactNode }) {
 
   return (
     <div className={`relative min-h-screen ${bgColor}`}>
-      <CustomScrollbar scrollBarColor={scrollBarColor}/>
+      <CustomScrollbar />
       <CustomCursor />
       <GradientBlur />
       

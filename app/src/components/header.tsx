@@ -89,7 +89,7 @@ export function Header() {
               variant="primary"
               className="p-2"
               hasHover={true}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClickEvent={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? (
                 <X className="w-6 h-6 text-emerald-400" />

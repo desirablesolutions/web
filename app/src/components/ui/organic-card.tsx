@@ -9,6 +9,7 @@ interface OrganicCardProps {
   className?: string
   variant?: 'primary' | 'secondary' | 'accent'
   shape?: keyof typeof organicShapes
+  onClickEvent?: () => any, 
   hasHover?: boolean
 }
 
@@ -17,7 +18,8 @@ export function OrganicCard({
   className = '', 
   variant = 'primary',
   shape = 'blob1',
-  hasHover = true
+  hasHover = true,
+  onClickEvent 
 }: OrganicCardProps) {
   const variants = {
     primary: 'bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent',
@@ -32,7 +34,7 @@ export function OrganicCard({
   }
 
   return (
-    <motion.div
+    <motion.div onClick={onClickEvent ? onClickEvent : () => console.log("No Event Supplied")}
       className={`
         relative overflow-hidden rounded-2xl backdrop-blur-sm
         border border-white/10 ${variants[variant]} ${glowVariants[variant]}

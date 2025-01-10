@@ -56,7 +56,7 @@ export function EngineeringShowcase() {
             Technical Mastery
           </h2>
           <p className="text-neutral-400 max-w-2xl mx-auto font-mono">
-            Exploring the boundaries of what's possible through divine engineering
+            Exploring the boundaries of what is possible through divine engineering
           </p>
         </motion.div>
 
@@ -66,7 +66,7 @@ export function EngineeringShowcase() {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: false }}
                 transition={{ delay: index * 0.2 }}
               >
                 <NeumorphicCard className="p-6">

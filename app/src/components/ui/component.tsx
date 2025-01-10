@@ -10,7 +10,7 @@ interface StyleConfig {
 }
 
 interface ComponentProps {
-  children: ReactNode
+  children?: ReactNode
   className?: string
   styles?: {
     root?: StyleConfig
@@ -45,7 +45,7 @@ export function Component({ children, className, styles }: ComponentProps) {
 
   return (
     <div className={cn(getThemeStyles(), className)}>
-      {children}
+      {children ?? <></>}
     </div>
   )
 }

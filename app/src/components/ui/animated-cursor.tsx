@@ -145,7 +145,6 @@ export function AnimatedCursor() {
             }),
             y: useSpring(cursorY, {
               ...springConfig,
-              delay: i * 0.05
             }),
             backgroundColor: cursorColor,
             opacity: 0.3 - i * 0.05

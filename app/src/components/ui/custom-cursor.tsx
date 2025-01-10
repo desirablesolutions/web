@@ -6,7 +6,7 @@ import { motion, useSpring, useMotionValue } from 'framer-motion'
 export function CustomCursor() {
   // Refs for performance
   const cursorRef = useRef<HTMLDivElement>(null)
-  const rafRef = useRef<number>()
+  const rafRef = useRef<number>(0)
   const isVisibleRef = useRef(false)
 
   // Motion values with custom spring configs

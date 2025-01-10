@@ -12,6 +12,8 @@ import { Footer } from '@/components/footer'
 import { SiteWrapper } from '@/components/layout/site-wrapper'
 import { ThemeProvider } from '@/components/theme-provider'
 
+
+
 export default function Home() {
   return (
     <ThemeProvider>

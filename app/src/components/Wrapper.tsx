@@ -1,8 +1,8 @@
 'use client'
 
-import { CustomScrollbar } from '../ui/custom-scrollbar'
-import { MouseFollower } from '../ui/mouse-follower'
-import { GradientBlur } from '../ui/gradient-blur'
+import { CustomScrollbar } from '@/components/ui/custom-scrollbar'
+import { MouseFollower } from '@/components/ui/mouse-follower'
+import { GradientBlur } from '@/components/ui/gradient-blur'
 import { motion, useScroll } from 'framer-motion'
 import { useState, useEffect } from 'react'
 
