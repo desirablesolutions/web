@@ -107,7 +107,6 @@ export function Hero() {
                 transition={{ duration: 0.8 }}
                 className="h-8"
               >
-                <RotatingText words={services} interval={3000} />
               </motion.div>
 
               <motion.div
@@ -119,8 +118,8 @@ export function Hero() {
                   className="relative inline-block text-lime-400 text-sm tracking-widest uppercase mb-6 font-mono"
                   glowColor="lime"
                 >
-                  <span className="relative z-10">Serving Godkind</span>
-                  <motion.span
+                <RotatingText words={services} interval={3000} />
+                <motion.span
                     className="absolute inset-0 bg-lime-400/20 rounded-full"
                     initial={{ scale: 0 }}
                     animate={{ scale: [1, 1.5, 1] }}
@@ -145,14 +144,9 @@ export function Hero() {
                   className={`text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-8 text-white ${playfair.className} leading-tight`}
                   delay={0.2}
                 >
-                  We solve problems
+                  Desirable Solutions
                 </FloatingText>
-                <FloatingText
-                  className={`text-4xl sm:text-5xl md:text-7xl font-bold tracking-tight mb-8 text-white ${playfair.className} leading-tight`}
-                  delay={0.4}
-                >
-                  for Godkind
-                </FloatingText>
+            
               </motion.div>
 
               <motion.p
@@ -162,7 +156,7 @@ export function Hero() {
                 transition={{ duration: 0.8, delay: 0.6 }}
               >
                 <GlowText>
-                  Combining divine inspiration with technical excellence to create solutions that transcend ordinary boundaries.
+We are an Intelligene & Servie Agency serving Godkind. 
                 </GlowText>
               </motion.p>
 
@@ -176,7 +170,7 @@ export function Hero() {
                   className="group relative px-8 py-3 bg-lime-400 text-neutral-900 rounded-full font-mono overflow-hidden"
                   intensity={2}
                 >
-                  <span className="relative z-10">Start Your Journey</span>
+                  <span className="relative z-10">Start Your Case</span>
                   <motion.div
                     className="absolute inset-0 bg-lime-300"
                     initial={{ x: '-100%' }}
