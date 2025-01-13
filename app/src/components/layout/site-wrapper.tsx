@@ -18,8 +18,8 @@ export function SiteWrapper({ children }: { children: React.ReactNode }) {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
 
-  const bgColor = isDark ? 'bg-neutral-950' : 'bg-white'
-  const scrollBarColor = isDark ? 'bg-emerald-400' : 'bg-emerald-600'
+  const bgColor = isDark ? 'bg-black' : 'bg-white'
+  const scrollBarColor = isDark ? 'bg-black' : 'bg-emerald-600'
 
   useEffect(() => {
     return scrollYProgress.onChange((latest) => {

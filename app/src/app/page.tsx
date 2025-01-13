@@ -11,7 +11,8 @@ import { Testimonials } from '@/components/testimonials'
 import { Footer } from '@/components/footer'
 import { SiteWrapper } from '@/components/layout/site-wrapper'
 import { ThemeProvider } from '@/components/theme-provider'
-
+import { Agents } from "@/components/agents"
+import { MarketingMetrics } from '@/components/marketing-metrics'
 
 
 export default function Home() {
@@ -21,9 +22,11 @@ export default function Home() {
         <Header />
         <main>
           <Hero />
+          <Agents />
           <Technology />
           <Services />
           <Projects />
+          <MarketingMetrics/>
           <Vision />
           <Campaigns />
           <Publications />
