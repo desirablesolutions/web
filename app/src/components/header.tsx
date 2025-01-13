@@ -52,7 +52,8 @@ export function Header() {
                 isScrolled ? 'text-neutral-900 dark:text-white' : 'text-white'
               }`}
             >
-              Desirable Solutions
+<img src="https://avatars.githubusercontent.com/u/111105900?s=48&v=4" className="h-12 w-12" />
+
             </Link>
             <div className="absolute -bottom-1 left-0">
               <VersionBadge version="3.0.0" />
