@@ -1,18 +1,18 @@
-import { Header } from '@/components/header'
-import { Hero } from '@/components/hero'
-import { Technology } from '@/components/technology'
-import { Services } from '@/components/services'
-import { Projects } from '@/components/projects'
-import { Vision } from '@/components/vision'
+import { Header } from '@/views/components/header'
+import { Hero } from '@/views/components/hero'
+import { Technology } from '@/views/components/technology'
+import { Services } from '@/views/components/services'
+import { Projects } from '@/views/components/projects'
+import { Vision } from '@/views/components/vision'
 //import { Agents } from '@/components/agents'
-import { Campaigns } from '@/components/campaigns'
-import { Publications } from '@/components/publications'
-import { Testimonials } from '@/components/testimonials'
-import { Footer } from '@/components/footer'
-import { SiteWrapper } from '@/components/layout/site-wrapper'
-import { ThemeProvider } from '@/components/theme-provider'
-import { Agents } from "@/components/agents"
-import { MarketingMetrics } from '@/components/marketing-metrics'
+import { Campaigns } from '@/views/components/campaigns'
+import { Publications } from '@/views/components/publications'
+import { Testimonials } from '@/views/components/testimonials'
+import { Footer } from '@/views/components/footer'
+import { SiteWrapper } from '@/views/components/layout/site-wrapper'
+import { ThemeProvider } from '@/views/components/theme-provider'
+import { Agents } from "@/views/components/agents"
+import { MarketingMetrics } from '@/views/components/marketing-metrics'
 
 
 export default function Home() {
