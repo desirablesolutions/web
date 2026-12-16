@@ -33,6 +33,7 @@ import { LexiconStudio } from '@/ui/agency/LexiconStudio';
 import { ResourcesCascade } from '@/ui/agency/ResourcesCascade';
 import { PricingCalculator } from '@/ui/agency/PricingCalculator';
 import { NewsletterSection } from '@/ui/agency/NewsletterSection';
+import { StoreView } from '@/ui/agency/StoreView';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
 import {
   BlurText,
@@ -102,6 +103,7 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
     { id: 'services', label: t.navServices || 'Services', href: '/services', icon: 'services' },
     { id: 'lexicon', label: 'Lexicon', href: '/lexicon', icon: 'lexicon' },
     { id: 'pricing', label: t.navPricing || 'Pricing', href: '/pricing', icon: 'pricing' },
+    { id: 'store', label: 'Store', href: '/store', icon: 'store' },
     { id: 'legal', label: t.navLegal || 'Legal', href: '/legal', icon: 'legal' },
     { id: 'atlas', label: t.navAtlas || 'Atlas', href: '/atlas', icon: 'atlas' },
     { id: 'humanitarian', label: t.navHumanitarian || 'Humanitarian', href: '/humanitarian', icon: 'humanitarian' },
@@ -604,6 +606,9 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
       );
     }
     if (routePath === '/newsletter') return <main><NewsletterSection /></main>;
+    if (routePath === '/store' || routePath.startsWith('/store/')) {
+      return <main><StoreView routePath={routePath} /></main>;
+    }
     if (routePath === '/team' || routePath === '/creators') {
       return (
         <main className="py-16 px-4 sm:px-8 max-w-6xl mx-auto space-y-10">
@@ -828,6 +833,9 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                 <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Products &amp; Goals</div>
                 <ul className="space-y-2.5 text-zinc-200 light:text-zinc-800">
                   <li><a href="/products" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Package className="w-3.5 h-3.5 text-[#2563eb]" />Products &amp; CMS</a></li>
+                  <li><a href="/store" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Package className="w-3.5 h-3.5 text-[#2563eb]" />Sovereign Store &amp; POD</a></li>
+                  <li><a href="/store/swarm" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Sparkles className="w-3.5 h-3.5 text-[#2563eb]" />4-Agent Swarm</a></li>
+                  <li><a href="/store/sourcing" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Target className="w-3.5 h-3.5 text-[#2563eb]" />1688 TCO Sourcing</a></li>
                   <li><a href="/goals" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Target className="w-3.5 h-3.5 text-[#2563eb]" />Foundation Goals</a></li>
                   <li><a href="/resources" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><FileText className="w-3.5 h-3.5 text-[#2563eb]" />100+ Resources</a></li>
                 </ul>

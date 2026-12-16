@@ -76,6 +76,12 @@
     {:id "resources" :path "/resources" :name "agency" :layout "agency" :schema-type "WebPage" :title "100+ Resource Cascades — Desirable Solutions" :description "EDN configuration guides, LOVE-UI templates, and agency onboarding handbooks."}
     {:id "goals"     :path "/goals"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Agency Goals & Foundation Formula — Desirable Solutions" :description "Our 50% market-rate mission, sovereign infrastructure, and automated case formula."}
     {:id "products"  :path "/products"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Products & Cases CMS — Desirable Solutions" :description "Central Cases CMS, LOVE-UI, and sovereign client tooling."}
+    {:id "store"           :path "/store"            :name "agency" :layout "agency" :schema-type "WebPage" :title "Sovereign Store & POD Swarm — Desirable Solutions" :description "Zero-upfront-cost Print-on-Demand storefront and 4-agent arbitrage swarm."}
+    {:id "store-pod"       :path "/store/pod"        :name "agency" :layout "agency" :schema-type "WebPage" :title "POD Catalog — Desirable Solutions Store" :description "Zero-inventory Printful and Printify merchandise."}
+    {:id "store-swarm"     :path "/store/swarm"      :name "agency" :layout "agency" :schema-type "WebPage" :title "4-Agent Swarm Pipeline — Desirable Solutions Store" :description "SCOUT, ANALYST, LISTER, and MARKETER sequential arbitrage workflow."}
+    {:id "store-sourcing"  :path "/store/sourcing"   :name "agency" :layout "agency" :schema-type "WebPage" :title "Zero-Cost Sourcing & TCO — Desirable Solutions Store" :description "Cash-flow inversion and 1688 to AliExpress margin calculator."}
+    {:id "store-marketing" :path "/store/marketing"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Guerrilla Marketing — Desirable Solutions Store" :description "Nano-creator UGC seeding, Reddit bio protocol, and borrowed attention."}
+    {:id "store-guardrails":path "/store/guardrails" :name "agency" :layout "agency" :schema-type "WebPage" :title "Legal & Risk Guardrails — Desirable Solutions Store" :description "Platform compliance, human-in-the-loop gates, and express fulfillment rules."}
     {:id "creators"  :path "/creators"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Creators & Studio — Desirable Solutions" :description "Atlanta, Port-au-Prince, and Paris polymath systems studio."}
     {
       :id "atlas"

@@ -33,16 +33,23 @@ async function main() {
   await page.getByRole('button', { name: 'all', exact: true }).click();
 
   // 4. Subroutes & isolated account route (no public case management)
-  for (const route of ['/work', '/works', '/blog', '/team', '/website', '/newsletter', '/atlas', '/services', '/lexicon', '/pricing', '/legal', '/humanitarian', '/account', '/dashboard']) {
+  for (const route of ['/work', '/works', '/blog', '/team', '/website', '/newsletter', '/atlas', '/services', '/lexicon', '/pricing', '/legal', '/humanitarian', '/account', '/dashboard', '/store', '/store/pod', '/store/swarm', '/store/sourcing', '/store/marketing', '/store/guardrails']) {
     const r = await page.goto(`${BASE}${route}`, { waitUntil: 'domcontentloaded' });
     if (!r || r.status() !== 200) throw new Error(`GET ${route} returned ${r?.status()}`);
+  }
+
+  // 5. Verify /store interactive storefront
+  await page.goto(`${BASE}/store`, { waitUntil: 'networkidle' });
+  const storeH1 = await page.locator('h1').textContent();
+  if (!storeH1?.includes('The Sovereign Store')) {
+    throw new Error(`Unexpected /store H1: ${storeH1}`);
   }
 
   await browser.close();
   if (errors.length > 0) {
     throw new Error(`Page errors: ${errors.join('; ')}`);
   }
-  console.log('E2E PASS: /, trilingual i18n, filters, /work, /works, /blog, /team, /website, /newsletter, /atlas, /services, /lexicon, /pricing, /legal, /humanitarian, /account, /dashboard');
+  console.log('E2E PASS: /, trilingual i18n, filters, /work, /works, /blog, /team, /website, /newsletter, /atlas, /services, /lexicon, /pricing, /legal, /humanitarian, /account, /dashboard, /store/*');
 }
 
 main().catch((err) => {

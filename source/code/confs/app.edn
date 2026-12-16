@@ -1,9 +1,9 @@
 {
   :meta {
     :schema-version "1.0.0"
-    :generated-at "2026-12-16T15:31:22.927Z"
-    :hash "6aebb538ec65748947e1493fdcd0281abb7ccad9504dd9e8c70df24a18f23a17"
-    :module-count 61
+    :generated-at "2026-12-16T15:33:57.508Z"
+    :hash "591c6e39b10a5d1b56ea2a5c7cb624bb6e261437552ff432f52743cc489e7a6a"
+    :module-count 62
   }
   :about {
     :props {
@@ -12751,6 +12751,12 @@
       {:id "resources" :path "/resources" :name "agency" :layout "agency" :schema-type "WebPage" :title "100+ Resource Cascades — Desirable Solutions" :description "EDN configuration guides, LOVE-UI templates, and agency onboarding handbooks."}
       {:id "goals"     :path "/goals"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Agency Goals & Foundation Formula — Desirable Solutions" :description "Our 50% market-rate mission, sovereign infrastructure, and automated case formula."}
       {:id "products"  :path "/products"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Products & Cases CMS — Desirable Solutions" :description "Central Cases CMS, LOVE-UI, and sovereign client tooling."}
+      {:id "store"           :path "/store"            :name "agency" :layout "agency" :schema-type "WebPage" :title "Sovereign Store & POD Swarm — Desirable Solutions" :description "Zero-upfront-cost Print-on-Demand storefront and 4-agent arbitrage swarm."}
+      {:id "store-pod"       :path "/store/pod"        :name "agency" :layout "agency" :schema-type "WebPage" :title "POD Catalog — Desirable Solutions Store" :description "Zero-inventory Printful and Printify merchandise."}
+      {:id "store-swarm"     :path "/store/swarm"      :name "agency" :layout "agency" :schema-type "WebPage" :title "4-Agent Swarm Pipeline — Desirable Solutions Store" :description "SCOUT, ANALYST, LISTER, and MARKETER sequential arbitrage workflow."}
+      {:id "store-sourcing"  :path "/store/sourcing"   :name "agency" :layout "agency" :schema-type "WebPage" :title "Zero-Cost Sourcing & TCO — Desirable Solutions Store" :description "Cash-flow inversion and 1688 to AliExpress margin calculator."}
+      {:id "store-marketing" :path "/store/marketing"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Guerrilla Marketing — Desirable Solutions Store" :description "Nano-creator UGC seeding, Reddit bio protocol, and borrowed attention."}
+      {:id "store-guardrails":path "/store/guardrails" :name "agency" :layout "agency" :schema-type "WebPage" :title "Legal & Risk Guardrails — Desirable Solutions Store" :description "Platform compliance, human-in-the-loop gates, and express fulfillment rules."}
       {:id "creators"  :path "/creators"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Creators & Studio — Desirable Solutions" :description "Atlanta, Port-au-Prince, and Paris polymath systems studio."}
       {
         :id "atlas"
@@ -13182,6 +13188,201 @@
       }
     }
   }
+  :store {:props
+   {:badge "ZERO-UPFRONT · POD & AGENT SWARM STORE"
+    :title "The Sovereign Store."
+    :subtitle "Compliant zero-inventory Print-on-Demand storefront powered by a human-orchestrated 4-agent arbitrage loop: SCOUT, ANALYST, LISTER, MARKETER."
+    :subroutes
+    [{:path "/store"            :label "Overview"   :code "00"}
+     {:path "/store/pod"        :label "POD Catalog":code "01"}
+     {:path "/store/swarm"      :label "Agent Swarm":code "02"}
+     {:path "/store/sourcing"   :label "Sourcing"   :code "03"}
+     {:path "/store/marketing"  :label "Guerrilla"  :code "04"}
+     {:path "/store/guardrails" :label "Guardrails" :code "05"}]
+    :kpis
+    [{:label "UPFRONT INVENTORY" :value 0   :prefix "$" :suffix ""   :note "Sell first, fulfill second"}
+     {:label "SWARM AGENTS"      :value 4   :prefix ""  :suffix "x"  :note "Scout · Analyst · Lister · Marketer"}
+     {:label "1688 -> ALI GAP"   :value 74  :prefix ""  :suffix "%"  :note "Median landed margin delta"}
+     {:label "COMPLIANCE RATE"   :value 100 :prefix ""  :suffix "%"  :note "Authorized POD, zero retail dropship"}]
+    :products
+    [{:id "pod-01"
+      :sku "DS-POD-HOODIE-01"
+      :name "WE SOLVE PROBLEMS — Heavyweight Atelier Hoodie"
+      :category "Apparel"
+      :supplier "Printful · Local US/EU Fulfillment"
+      :retail 68
+      :blank-cost 24
+      :shipping 6
+      :platform-fee 5
+      :lead-days "3–5 days"
+      :badge "POD COMPLIANT"
+      :margin-note "Net $33/unit cleared before supplier charge"
+      :description "420gsm organic fleece with tonal editorial backprint. Printed & shipped only after checkout clears."}
+     {:id "pod-02"
+      :sku "DS-POD-MONO-02"
+      :name "Polymath Systems — Archival Desk Mat"
+      :category "Workspace"
+      :supplier "Printify · Express North America"
+      :retail 44
+      :blank-cost 13
+      :shipping 5
+      :platform-fee 4
+      :lead-days "2–4 days"
+      :badge "HIGH MARGIN"
+      :margin-note "Net $22/unit · 50% net margin"
+      :description "Micro-weave 900x400mm desk surface printed with LOVE-LANG orthogonal sigil schematics."}
+     {:id "pod-03"
+      :sku "DS-POD-PRINT-03"
+      :name "Blackprint EDN Architecture — Museum Giclée"
+      :category "Editorial Print"
+      :supplier "Printful · Fine Art Giclée"
+      :retail 56
+      :blank-cost 15
+      :shipping 6
+      :platform-fee 4
+      :lead-days "3–5 days"
+      :badge "ZERO STOCK"
+      :margin-note "Net $31/unit · 55% net margin"
+      :description "18x24 matte archival cotton rag print detailing functional core / imperative shell dataflows."}
+     {:id "pod-04"
+      :sku "DS-POD-TOTE-04"
+      :name "Desirable Solutions — Canvas Field Tote"
+      :category "Carry"
+      :supplier "Printify · Local Fulfillment"
+      :retail 34
+      :blank-cost 10
+      :shipping 4
+      :platform-fee 3
+      :lead-days "2–4 days"
+      :badge "SEED UGC"
+      :margin-note "Net $17/unit · Ideal for nano-creator seeding"
+      :description "12oz heavy canvas with reinforced gusset. Used as a $14 seeded sample for 1K–10K creator UGC."}
+     {:id "pod-05"
+      :sku "DS-POD-CAP-05"
+      :name "DS Monogram — Embroidered Dad Cap"
+      :category "Headwear"
+      :supplier "Printful · Embroidery"
+      :retail 38
+      :blank-cost 12
+      :shipping 4
+      :platform-fee 3
+      :lead-days "3–6 days"
+      :badge "UGC READY"
+      :margin-note "Net $19/unit · 50% net margin"
+      :description "Low-profile unstructured cotton twill featuring the DS serif monogram embroidered in tonal thread."}
+     {:id "pod-06"
+      :sku "DS-KIT-SWARM-06"
+      :name "4-Agent Arbitrage & POD Blueprint (Digital + Setup)"
+      :category "Systems"
+      :supplier "Desirable Solutions · Instant Delivery"
+      :retail 250
+      :blank-cost 0
+      :shipping 0
+      :platform-fee 8
+      :lead-days "Instant"
+      :badge "AGENCY SYSTEM"
+      :margin-note "Net $242/unit · 96.8% margin"
+      :description "Complete EDN schema, SCOUT-ANALYST-LISTER-MARKETER prompts, and TCO calculator wired to your store."}]
+    :swarm-agents
+    [{:id "scout"
+      :step "01"
+      :role "SCOUT"
+      :title "Sourcing Agent"
+      :tools ["DSers AI Supplier Optimization" "Accio Work Sourcing" "Printify / Printful Catalogs" "1688 / AliExpress Feeds"]
+      :input "Niche query, target retail band, and local-fulfillment filter"
+      :output "Shortlist of compliant POD blanks & verified price-gap candidates (excluding prohibited retail dropship SKUs)"
+      :rule "Never auto-list Amazon/Walmart retail-arbitrage items; enforce authorized POD or wholesale supplier boundary."}
+     {:id "analyst"
+      :step "02"
+      :role "ANALYST"
+      :title "TCO & Margin Agent"
+      :tools ["Repricer.com" "Tactical Arbitrage" "Landed Cost Formula" "1688 -> AliExpress Delta Check"]
+      :input "Candidate SKU, blank cost, express shipping rate, platform fees, and expected return buffer"
+      :output "True landed cost, net dollar margin, and cash-flow inversion clearance score"
+      :rule "Reject any SKU with >7 day China-to-US shipping or <40% net margin after fees."}
+     {:id "lister"
+      :step "03"
+      :role "LISTER"
+      :title "Deployment Agent"
+      :tools ["DSers MCP" "Vibe-Seller Browser Automation" "Shopify / Etsy / TikTok Shop API" "EDN Catalog Sync"]
+      :input "Approved SKU + margin spec + brand copy"
+      :output "SEO-structured titles, tags, variant tables, and bulk store drafts awaiting human sign-off"
+      :rule "Stage as draft for 60-second human review so token/API hallucinations never hit live checkout."}
+     {:id "marketer"
+      :step "04"
+      :role "MARKETER"
+      :title "Content & Distribution Agent"
+      :tools ["Accio Work Content Skills" "Nano-Creator Seed Tracker" "Reddit Bio & Subculture Loop" "Pinterest / Short-Form Scripts"]
+      :input "Winning product URL + UGC asset rights + niche community map"
+      :output "Short-form video scripts, non-spammy community posts, and nano-creator outreach briefs"
+      :rule "Never spam links in comments; route attention via profile bio, seeded UGC, and event activations."}]
+    :sourcing-mechanics
+    [{:step "01"
+      :title "Zero-Cost Closet Seed"
+      :tag "PHASE 0 · $0 RISK"
+      :summary "List items you already own on eBay, Poshmark, or Mercari before spending $1. Learn photography, shipping weights, and buyer support with zero capital at risk."}
+     {:step "02"
+      :title "Cash-Flow Inversion (Sell First, Buy Second)"
+      :tag "CORE ENGINE"
+      :summary "Publish the POD listing at retail price. Only after customer payment clears do you trigger supplier fulfillment using those exact funds."}
+     {:step "03"
+      :title "Online-First Demand Validation"
+      :tag "FLASH / CLEARANCE"
+      :summary "SCOUT monitors flash sales and authorized clearance catalogs, but purchases are strictly gated behind a confirmed customer order."}
+     {:step "04"
+      :title "Exploit the 1688 -> AliExpress Price Gap"
+      :tag "SCALE STAGE"
+      :summary "An item retailing at $8.99 on AliExpress frequently clears ¥12–20 ($1.70–$2.80) on 1688 in small bulk. Validate on POD/AliExpress first, then shift to 1688 bulk only from realized profits."}]
+    :calculator-defaults
+    {:retail-price 48
+     :ali-price 8.99
+     :bulk-1688-usd 2.25
+     :pod-blank 14
+     :express-shipping 5
+     :platform-fee-pct 10
+     :return-buffer-pct 3}
+    :marketing-tactics
+    [{:id "ugc-seeding"
+      :title "Seed Nano-Creators, Not Paid Ads"
+      :metric "$14 blank vs. $500 ad test"
+      :summary "Gift 10 discounted POD samples to creators with 1K–10K followers. Secure usage rights to their raw UGC and deploy it across organic reels and product pages."}
+     {:id "borrowed-attention"
+      :title "Point Existing Attention at One Product"
+      :metric "Zero ad spend"
+      :summary "Audit the attention you already hold—a niche subreddit, LinkedIn feed, Discord, or local circle—and place one sharp product in front of it."}
+     {:id "reddit-protocol"
+      :title "Reddit Subculture Protocol"
+      :metric "Bio-link only"
+      :summary "Never drop store links inside comments. Put your URL in your profile bio and contribute genuinely entertaining or useful posts so the subculture adopts the brand."}
+     {:id "event-crashing"
+      :title "Crash Physical & Digital Events"
+      :metric "1-week sellout pattern"
+      :summary "Take handmade posters and QR drops directly to niche Discord servers, trade shows, or local markets where buyers already congregate."}]
+    :guardrails
+    [{:level "CRITICAL"
+      :title "No Prohibited Retail Dropshipping"
+      :detail "eBay and Amazon explicitly ban buying from Amazon/Walmart and shipping directly to buyers. Always use compliant Print-on-Demand or authorized wholesale fulfillment where you are the designer/seller of record."}
+     {:level "OPERATIONAL"
+      :title "Human-Orchestrated Swarm (Not Autopilot)"
+      :detail "Fully autonomous store agents hit token-cost walls and drift on product quality. Keep a human approval gate between LISTER drafts and live storefront publication."}
+     {:level "CONVERSION"
+      :title "Express Local Fulfillment Only"
+      :detail "20-day overseas shipping destroys conversion and spikes chargebacks. Enforce AliExpress Standard/Express or domestic Printful/Printify hubs (2–5 day delivery)."}]}
+   :schema
+   {:badge :string
+    :title :string
+    :subtitle :string
+    :subroutes [:vector {:path :string :label :string :code :string}]
+    :kpis [:vector {:label :string :value :number :prefix :string :suffix :string :note :string}]
+    :products [:vector {:id :string :sku :string :name :string :category :string :supplier :string :retail :number :blank-cost :number :shipping :number :platform-fee :number :lead-days :string :badge :string :margin-note :string :description :string}]
+    :swarm-agents [:vector {:id :string :step :string :role :string :title :string :tools [:vector :string] :input :string :output :string :rule :string}]
+    :sourcing-mechanics [:vector {:step :string :title :string :tag :string :summary :string}]
+    :calculator-defaults {:retail-price :number :ali-price :number :bulk-1688-usd :number :pod-blank :number :express-shipping :number :platform-fee-pct :number :return-buffer-pct :number}
+    :marketing-tactics [:vector {:id :string :title :string :metric :string :summary :string}]
+    :guardrails [:vector {:level :string :title :string :detail :string}]}
+   :data
+   {:adapter "edn"
+    :source "confs/store.edn"}}
   :story {
     :props {
       :section {

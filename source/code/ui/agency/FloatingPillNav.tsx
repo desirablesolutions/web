@@ -15,6 +15,7 @@ import {
   Palette,
   Scale,
   ShieldCheck,
+  ShoppingBag,
   Sparkles,
   Sun,
   Volume2,
@@ -42,7 +43,7 @@ export interface NavItem {
   id: string;
   label: string;
   href: string;
-  icon: 'work' | 'services' | 'lexicon' | 'pricing' | 'legal' | 'atlas' | 'humanitarian' | 'account';
+  icon: 'work' | 'services' | 'lexicon' | 'pricing' | 'store' | 'legal' | 'atlas' | 'humanitarian' | 'account';
 }
 
 interface FloatingPillNavProps {
@@ -57,6 +58,7 @@ const ICONS: Record<NavItem['icon'], React.ReactNode> = {
   services: <Sparkles className="w-3.5 h-3.5 shrink-0" />,
   lexicon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
   pricing: <CreditCard className="w-3.5 h-3.5 shrink-0" />,
+  store: <ShoppingBag className="w-3.5 h-3.5 shrink-0" />,
   legal: <Scale className="w-3.5 h-3.5 shrink-0" />,
   atlas: <Compass className="w-3.5 h-3.5 shrink-0" />,
   humanitarian: <HeartHandshake className="w-3.5 h-3.5 shrink-0" />,
