@@ -18,13 +18,15 @@ async function main() {
     throw new Error(`Unexpected H1: ${h1}`);
   }
 
-  // 2. Trilingual switcher (EN -> FR -> HT)
-  await page.getByRole('button', { name: 'ht', exact: true }).click();
+  // 2. Trilingual dropdown switcher (EN -> HT -> EN)
+  await page.getByRole('button', { name: 'Select language' }).click();
+  await page.getByRole('button', { name: /Kreyòl Ayisyen/i }).click();
   const htH1 = await page.locator('h1').textContent();
   if (!htH1?.includes('reponn apèl la')) {
     throw new Error(`Kreyòl switch failed: ${htH1}`);
   }
-  await page.getByRole('button', { name: 'en', exact: true }).click();
+  await page.getByRole('button', { name: 'Select language' }).click();
+  await page.getByRole('button', { name: /English/i }).click();
 
   // 3. Work filter
   await page.getByRole('button', { name: 'humanitarian', exact: true }).click();
