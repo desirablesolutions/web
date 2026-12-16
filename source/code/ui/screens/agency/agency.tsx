@@ -30,8 +30,9 @@ import { ParallaxMediaLayer } from '@/ui/agency/ParallaxMediaLayer';
 import { AestheticCursor } from '@/ui/agency/AestheticCursor';
 import { LexiconStudio } from '@/ui/agency/LexiconStudio';
 import { ResourcesCascade } from '@/ui/agency/ResourcesCascade';
+import { PricingCalculator } from '@/ui/agency/PricingCalculator';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
-import { KineticHeadline } from '@/ui/agency/ReactBitsEffects';
+import { KineticHeadline, ShinyText } from '@/ui/agency/ReactBitsEffects';
 import { GlassButton, GlassCard } from '@/ui/liquid-glass';
 import { HolidayOrnaments } from '@/ui/components/holiday-ornaments';
 import { useHolidayStore } from '@/stores/holiday';
@@ -314,9 +315,11 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
       {conf.marketComparison && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {conf.marketComparison.map((row) => (
-            <div
+            <GlassCard
               key={row.id}
-              className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5"
+              blur={5}
+              tint={0.7}
+              className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white p-6 sm:p-7 flex flex-col justify-between space-y-5 text-zinc-100 light:text-zinc-950"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -329,7 +332,9 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                 </div>
                 <h3 className="ds-display text-2xl text-zinc-50 light:text-zinc-950">{row.service}</h3>
                 <div className="flex items-baseline gap-4 pt-1">
-                  <span className="ds-display text-4xl text-[#2563eb]">{row.ourPrice}</span>
+                  <span className="ds-display text-4xl sm:text-5xl text-[#2563eb]">
+                    <ShinyText text={row.ourPrice} />
+                  </span>
                   <span className="ds-mono text-sm text-zinc-400 light:text-zinc-600 line-through">
                     Market: {row.marketPrice}
                   </span>
@@ -343,10 +348,12 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                   </li>
                 ))}
               </ul>
-            </div>
+            </GlassCard>
           ))}
         </div>
       )}
+
+      <PricingCalculator />
     </section>
   );
 
@@ -474,7 +481,16 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
     }
 
     if (routePath === '/work') return <main>{renderWorkSection()}</main>;
-    if (routePath === '/services') return <main>{renderServicesSection()}</main>;
+    if (routePath === '/services') {
+      return (
+        <main>
+          {renderServicesSection()}
+          <section className="pb-16 px-4 sm:px-8 max-w-7xl mx-auto">
+            <PricingCalculator />
+          </section>
+        </main>
+      );
+    }
     if (routePath === '/pricing') return <main>{renderPricingSection()}</main>;
     if (routePath === '/lexicon') return <main><LexiconStudio /></main>;
     if (routePath === '/legal') return <main>{renderLegalSection()}</main>;
