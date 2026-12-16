@@ -105,9 +105,10 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
             <section className="relative pt-10 sm:pt-14 pb-16 px-4 sm:px-8 overflow-hidden">
               <div className="max-w-5xl mx-auto text-center space-y-6">
                 <div className="inline-flex flex-wrap items-center justify-center gap-3">
-                  <GlassBadge className="bg-[#0d1340] text-[#ffc21a] ds-mono text-[11px] uppercase tracking-[0.18em]">
+                  <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#ffc21a]/40 bg-[#0d1340]/80 backdrop-blur-md text-[#ffc21a] ds-mono text-[11px] uppercase tracking-[0.18em]">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#16c7a8]" />
                     50% Below Market · Sevalla Edge
-                  </GlassBadge>
+                  </span>
                   <span className="ds-mono text-[11px] uppercase tracking-[0.2em] text-[#f1ead9]/75">
                     {t.heroKicker}
                   </span>

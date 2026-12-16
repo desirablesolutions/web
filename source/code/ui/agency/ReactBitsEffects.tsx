@@ -13,7 +13,7 @@ interface BlurTextProps {
 export const BlurText: React.FC<BlurTextProps> = ({ text, className = '', delay = 0 }) => {
   const words = text.split(' ');
   return (
-    <span className={`inline-flex flex-wrap justify-center ${className}`}>
+    <span className={`inline-flex flex-wrap justify-center gap-x-[0.28em] ${className}`}>
       {words.map((word, idx) => (
         <React.Fragment key={`${word}-${idx}`}>
           <motion.span
@@ -28,7 +28,7 @@ export const BlurText: React.FC<BlurTextProps> = ({ text, className = '', delay 
           >
             {word}
           </motion.span>
-          {idx < words.length - 1 ? '\u00A0' : null}
+          {idx < words.length - 1 ? <span className="sr-only"> </span> : null}
         </React.Fragment>
       ))}
     </span>
@@ -47,7 +47,7 @@ interface KineticHeadlineProps {
 export const KineticHeadline: React.FC<KineticHeadlineProps> = ({ text, className = '' }) => {
   const words = text.split(' ');
   return (
-    <span className={`inline-flex flex-wrap justify-center ${className}`}>
+    <span className={`inline-flex flex-wrap justify-center gap-x-[0.28em] ${className}`}>
       {words.map((word, wIdx) => (
         <React.Fragment key={`${word}-${wIdx}`}>
           <span className="inline-flex overflow-hidden py-1">
@@ -64,7 +64,7 @@ export const KineticHeadline: React.FC<KineticHeadlineProps> = ({ text, classNam
               {word}
             </motion.span>
           </span>
-          {wIdx < words.length - 1 ? ' ' : null}
+          {wIdx < words.length - 1 ? <span className="sr-only"> </span> : null}
         </React.Fragment>
       ))}
     </span>
