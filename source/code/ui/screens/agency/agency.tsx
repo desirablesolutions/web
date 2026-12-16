@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useStore } from '@nanostores/react';
 import {
   ArrowLeft,
@@ -31,8 +32,18 @@ import { AestheticCursor } from '@/ui/agency/AestheticCursor';
 import { LexiconStudio } from '@/ui/agency/LexiconStudio';
 import { ResourcesCascade } from '@/ui/agency/ResourcesCascade';
 import { PricingCalculator } from '@/ui/agency/PricingCalculator';
+import { NewsletterSection } from '@/ui/agency/NewsletterSection';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
-import { KineticHeadline, ShinyText } from '@/ui/agency/ReactBitsEffects';
+import {
+  BlurText,
+  CountUpStat,
+  DecryptedText,
+  GradientBorderCard,
+  KineticHeadline,
+  MagneticPill,
+  ShinyText,
+  TiltedCard,
+} from '@/ui/agency/ReactBitsEffects';
 import { GlassButton, GlassCard } from '@/ui/liquid-glass';
 import { HolidayOrnaments } from '@/ui/components/holiday-ornaments';
 import { useHolidayStore } from '@/stores/holiday';
@@ -139,35 +150,40 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredCases.map((c) => (
-          <SpotlightCard
-            key={c.id}
-            className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white overflow-hidden flex flex-col justify-between hover:border-[#2563eb] transition-colors"
-          >
-            <div className="relative h-44 overflow-hidden">
-              <GenerativeCanvas shader={c.shader} palette={c.palette} />
-              <div className="absolute top-3 left-3 ds-mono text-[10px] px-2.5 py-1 rounded-full bg-zinc-950/85 text-zinc-100 border border-white/15">
-                {c.place} · {c.year}
+          <TiltedCard key={c.id}>
+            <SpotlightCard
+              className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white overflow-hidden flex flex-col justify-between hover:border-[var(--ds-accent,#2563eb)] transition-colors h-full"
+            >
+              <div className="relative h-44 overflow-hidden">
+                <GenerativeCanvas shader={c.shader} palette={c.palette} />
+                <MagneticPill className="absolute top-3 left-3 ds-mono text-[10px] px-2.5 py-1 rounded-full bg-zinc-950/85 text-zinc-100 border border-white/15">
+                  {c.place} · {c.year}
+                </MagneticPill>
               </div>
-            </div>
-            <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
-              <div>
-                <h3 className="ds-display text-2xl text-zinc-50 light:text-zinc-950">{c.title}</h3>
-                <p className="text-xs sm:text-sm text-zinc-300 light:text-zinc-700 mt-2 leading-relaxed">
-                  {c.summary}
-                </p>
+              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                <div>
+                  <h3 className="ds-display text-2xl text-zinc-50 light:text-zinc-950">
+                    <DecryptedText text={c.title} />
+                  </h3>
+                  <p className="text-xs sm:text-sm text-zinc-300 light:text-zinc-700 mt-2 leading-relaxed">
+                    {c.summary}
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-zinc-800 light:border-zinc-200 flex items-center justify-between">
+                  <span className="ds-mono text-[11px] text-[var(--ds-accent,#2563eb)]">
+                    <ShinyText text={c.outcome.split('·')[0]} />
+                  </span>
+                  <a
+                    href={`/work/${c.id}`}
+                    onClick={() => soundFX.piano()}
+                    className="text-xs ds-mono text-[var(--ds-accent,#2563eb)] font-semibold hover:underline"
+                  >
+                    Inspect Case →
+                  </a>
+                </div>
               </div>
-              <div className="pt-4 border-t border-zinc-800 light:border-zinc-200 flex items-center justify-between">
-                <span className="ds-mono text-[11px] text-[#2563eb]">{c.outcome.split('·')[0]}</span>
-                <a
-                  href={`/work/${c.id}`}
-                  onClick={() => soundFX.pop()}
-                  className="text-xs ds-mono text-[#2563eb] font-semibold hover:underline"
-                >
-                  Inspect Case →
-                </a>
-              </div>
-            </div>
-          </SpotlightCard>
+            </SpotlightCard>
+          </TiltedCard>
         ))}
       </div>
     </section>
@@ -530,7 +546,118 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
       );
     }
 
-    if (routePath === '/work') return <main>{renderWorkSection()}</main>;
+    if (routePath === '/work' || routePath === '/works') return <main>{renderWorkSection()}</main>;
+    if (routePath === '/blog' || routePath.startsWith('/blog/')) {
+      const posts = [
+        {
+          slug: 'edn-blackprint-architecture',
+          date: 'Dec 2026',
+          title: 'EDN Blackprint & Single Catch-Route Architecture',
+          summary: 'How encoding every route, service, and 100+ resources in pure EDN eliminates template bloat.',
+        },
+        {
+          slug: 'half-market-economics',
+          date: 'Dec 2026',
+          title: 'Half-Market Economics: Why Agency Fees Should Be Cut in Half',
+          summary: 'Automated case start/closure pipelines, Sevalla edge hosting, and reusable ViewConfIR schemas.',
+        },
+        {
+          slug: 'isolated-clerk-cms',
+          date: 'Dec 2026',
+          title: 'Zero Public Case Exposure: Clerk JWT + GitHub App CMS',
+          summary: 'Connecting client sites like Dr. Kait Whitcomb, LLC to an isolated multi-tenant broker.',
+        },
+      ];
+      return (
+        <main className="py-16 px-4 sm:px-8 max-w-6xl mx-auto space-y-10">
+          <div className="space-y-2">
+            <MagneticPill className="px-3 py-1 rounded-full bg-[var(--ds-accent,#2563eb)]/15 text-[var(--ds-accent,#2563eb)] ds-mono text-xs">
+              EDITORIAL BLOG
+            </MagneticPill>
+            <h1 className="ds-display text-4xl sm:text-6xl text-zinc-50 light:text-zinc-950">
+              <BlurText text="Field Notes & Architectural Essays" />
+            </h1>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {posts.map((post) => (
+              <TiltedCard key={post.slug}>
+                <GradientBorderCard className="h-full">
+                  <div className="space-y-3">
+                    <span className="ds-mono text-[10px] text-[var(--ds-accent,#2563eb)]">{post.date}</span>
+                    <h2 className="ds-display text-2xl text-zinc-50 light:text-zinc-950">
+                      <DecryptedText text={post.title} />
+                    </h2>
+                    <p className="text-xs sm:text-sm text-zinc-300 light:text-zinc-700">{post.summary}</p>
+                    <a
+                      href={`/blog/${post.slug}`}
+                      onClick={() => soundFX.piano()}
+                      className="inline-block pt-2 ds-mono text-xs text-[var(--ds-accent,#2563eb)] hover:underline"
+                    >
+                      Read Dispatch →
+                    </a>
+                  </div>
+                </GradientBorderCard>
+              </TiltedCard>
+            ))}
+          </div>
+        </main>
+      );
+    }
+    if (routePath === '/newsletter') return <main><NewsletterSection /></main>;
+    if (routePath === '/team' || routePath === '/creators') {
+      return (
+        <main className="py-16 px-4 sm:px-8 max-w-6xl mx-auto space-y-10">
+          <div className="space-y-3">
+            <MagneticPill className="px-3 py-1 rounded-full bg-[var(--ds-accent,#2563eb)]/15 text-[var(--ds-accent,#2563eb)] ds-mono text-xs">
+              TEAM &amp; CREATORS
+            </MagneticPill>
+            <h1 className="ds-display text-4xl sm:text-6xl text-zinc-50 light:text-zinc-950">
+              <BlurText text="Atlanta ⇄ Port-au-Prince ⇄ Paris" />
+            </h1>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              { name: 'Arepo', role: 'Principal Systems Architect', hub: 'Atlanta', focus: 'EDN, ClojureScript, Multi-Tenant CMS' },
+              { name: 'Étienne Laurent', role: 'Creative & Type Director', hub: 'Paris', focus: 'Editorial Broadsheet & Brand Systems' },
+              { name: 'Atelier Solidarité', role: 'Humanitarian Field Unit', hub: 'Port-au-Prince', focus: 'Kreyòl-First & 72h Crisis Kits' },
+            ].map((m) => (
+              <TiltedCard key={m.name}>
+                <GradientBorderCard>
+                  <div className="space-y-2">
+                    <span className="ds-mono text-[10px] text-[var(--ds-accent,#2563eb)]">{m.hub}</span>
+                    <h2 className="ds-display text-2xl text-zinc-50 light:text-zinc-950">{m.name}</h2>
+                    <div className="text-xs font-semibold text-zinc-200 light:text-zinc-800">{m.role}</div>
+                    <p className="text-xs text-zinc-400 light:text-zinc-600">{m.focus}</p>
+                  </div>
+                </GradientBorderCard>
+              </TiltedCard>
+            ))}
+          </div>
+          <WorldMap nodes={conf.worldNodes || []} />
+        </main>
+      );
+    }
+    if (routePath === '/website') {
+      return (
+        <main className="py-16 px-4 sm:px-8 max-w-6xl mx-auto space-y-10">
+          <div className="space-y-3">
+            <MagneticPill className="px-3 py-1 rounded-full bg-[var(--ds-accent,#2563eb)]/15 text-[var(--ds-accent,#2563eb)] ds-mono text-xs">
+              WEBSITE ARCHITECTURE
+            </MagneticPill>
+            <h1 className="ds-display text-4xl sm:text-6xl text-zinc-50 light:text-zinc-950">
+              <BlurText text="Sovereign Web Stack & Liquid Glass" />
+            </h1>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <CountUpStat value="120fps" label="Framer Motion Cursor" />
+            <CountUpStat value="50%" label="Below Market Rate" />
+            <CountUpStat value="158" label="LOVE-UI Templates" />
+            <CountUpStat value="100+" label="EDN Resources" />
+          </div>
+          {renderPricingSection()}
+        </main>
+      );
+    }
     if (routePath === '/services') {
       return (
         <main>
@@ -626,11 +753,18 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                 </a>
               </GlassButton>
             </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 max-w-3xl mx-auto">
+              <CountUpStat value="50%" label="Market Cost Cut" />
+              <CountUpStat value="158" label="LOVE-UI Templates" />
+              <CountUpStat value="100+" label="EDN Resources" />
+              <CountUpStat value="10d" label="Practice Launch" />
+            </div>
           </div>
         </section>
 
         {renderWorkSection()}
         {renderPricingSection()}
+        <NewsletterSection />
 
         <section className="py-12 px-4 sm:px-8 max-w-7xl mx-auto">
           <WorldMap nodes={conf.worldNodes || []} />
@@ -656,7 +790,14 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
           onLocaleChange={setLocale}
         />
 
-        {renderPageContent()}
+        <motion.div
+          key={routePath}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {renderPageContent()}
+        </motion.div>
 
         {/* Taller Multi-Column Icon-Backed Footer + Metadata + Holiday Button + WE SOLVE PROBLEMS. */}
         <footer className="border-t border-zinc-800 light:border-zinc-200 bg-zinc-950/95 light:bg-zinc-100/95 pt-20 pb-10 px-4 sm:px-8 overflow-hidden">
@@ -666,9 +807,13 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                 <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Studio</div>
                 <ul className="space-y-2.5 text-zinc-200 light:text-zinc-800">
                   <li><a href="/work" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Briefcase className="w-3.5 h-3.5 text-[#2563eb]" />Selected Work</a></li>
+                  <li><a href="/works" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Briefcase className="w-3.5 h-3.5 text-[#2563eb]" />Works Archive</a></li>
+                  <li><a href="/team" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Users className="w-3.5 h-3.5 text-[#2563eb]" />Our Team</a></li>
+                  <li><a href="/website" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Globe className="w-3.5 h-3.5 text-[#2563eb]" />Website Stack</a></li>
+                  <li><a href="/blog" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><FileText className="w-3.5 h-3.5 text-[#2563eb]" />Editorial Blog</a></li>
+                  <li><a href="/newsletter" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Sparkles className="w-3.5 h-3.5 text-[#2563eb]" />Newsletter</a></li>
                   <li><a href="/atlas" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Compass className="w-3.5 h-3.5 text-[#2563eb]" />World Atlas</a></li>
                   <li><a href="/humanitarian" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><HeartHandshake className="w-3.5 h-3.5 text-[#2563eb]" />Atelier Solidarité</a></li>
-                  <li><a href="/creators" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Users className="w-3.5 h-3.5 text-[#2563eb]" />Creators</a></li>
                 </ul>
               </div>
               <div className="space-y-3">
@@ -733,10 +878,10 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
               </button>
             </div>
 
-            {/* Big All-Caps Watermark */}
+            {/* Big All-Caps Interactive Watermark with Hover Effect */}
             <div
-              aria-hidden="true"
-              className="select-none text-center ds-display uppercase tracking-[0.06em] leading-[0.86] text-[clamp(2.4rem,9vw,8.5rem)] text-zinc-50/[0.06] light:text-zinc-950/[0.06] pt-2"
+              onClick={() => soundFX.chime()}
+              className="select-none text-center ds-display uppercase tracking-[0.06em] leading-[0.84] text-[clamp(3rem,12vw,11.5rem)] text-zinc-50/[0.08] light:text-zinc-950/[0.08] hover:text-[var(--ds-accent,#2563eb)]/40 hover:tracking-[0.09em] transition-all duration-500 pt-2 cursor-pointer"
             >
               WE SOLVE PROBLEMS.
             </div>

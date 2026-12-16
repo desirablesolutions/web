@@ -30,6 +30,24 @@ const {
   schemaType={schemaType}
 >
   <Fragment slot="head">
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('logos-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+            document.documentElement.classList.toggle('light', t === 'light');
+            document.documentElement.classList.toggle('dark', t === 'dark');
+          }
+          var s = localStorage.getItem('ds-season');
+          var accents = { winter: '#2563eb', spring: '#10b981', summer: '#f59e0b', autumn: '#ea580c' };
+          if (s && accents[s]) {
+            document.documentElement.setAttribute('data-season', s);
+            document.documentElement.style.setProperty('--ds-accent', accents[s]);
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

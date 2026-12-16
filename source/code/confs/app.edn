@@ -1,8 +1,8 @@
 {
   :meta {
     :schema-version "1.0.0"
-    :generated-at "2026-12-16T15:12:12.417Z"
-    :hash "266269a5506c7aea2810dd0b764c93c885c2d771ea66c61f64e361317f78743e"
+    :generated-at "2026-12-16T15:31:22.927Z"
+    :hash "6aebb538ec65748947e1493fdcd0281abb7ccad9504dd9e8c70df24a18f23a17"
     :module-count 61
   }
   :about {
@@ -12740,6 +12740,14 @@
         :title "Legal & Case Governance — Desirable Solutions"
         :description "Master Services Agreement, sovereign IP assignment, multi-tenant Clerk isolation, and automated case start & closure terms."
       }
+      {:id "works"                  :path "/works"                  :name "agency" :layout "agency" :schema-type "WebPage" :title "Works & Portfolio — Desirable Solutions" :description "Complete portfolio index and case studies."}
+      {:id "blog"                   :path "/blog"                   :name "agency" :layout "agency" :schema-type "WebPage" :title "Editorial Blog — Desirable Solutions" :description "Essays on EDN-first architecture, half-market economics, and isolated multi-tenant CMS."}
+      {:id "blog-edn-blackprint"    :path "/blog/edn-blackprint-architecture" :name "agency" :layout "agency" :schema-type "WebPage" :title "EDN Blackprint Architecture — Blog // Desirable Solutions" :description "Why single catch-route EDN configuration eliminates agency bloat."}
+      {:id "blog-half-market"       :path "/blog/half-market-economics"       :name "agency" :layout "agency" :schema-type "WebPage" :title "Half-Market Economics — Blog // Desirable Solutions" :description "How automated case pipelines cut agency pricing by 50%."}
+      {:id "blog-isolated-cms"      :path "/blog/isolated-clerk-cms"          :name "agency" :layout "agency" :schema-type "WebPage" :title "Isolated Clerk + GitHub App CMS — Blog // Desirable Solutions" :description "Zero public case exposure with per-tenant Clerk JWTs and GitHub App tokens."}
+      {:id "team"                   :path "/team"                   :name "agency" :layout "agency" :schema-type "WebPage" :title "Our Team — Desirable Solutions" :description "The polymath architects, designers, and systems engineers behind Desirable Solutions."}
+      {:id "website"                :path "/website"                :name "agency" :layout "agency" :schema-type "WebPage" :title "Website Architecture — Desirable Solutions" :description "Inside our Astro, React, Framer Motion, Liquid Glass, and Sevalla edge stack."}
+      {:id "newsletter"             :path "/newsletter"             :name "agency" :layout "agency" :schema-type "WebPage" :title "Newsletter & Dispatches — Desirable Solutions" :description "Subscribe to monthly architectural and pricing dispatches."}
       {:id "resources" :path "/resources" :name "agency" :layout "agency" :schema-type "WebPage" :title "100+ Resource Cascades — Desirable Solutions" :description "EDN configuration guides, LOVE-UI templates, and agency onboarding handbooks."}
       {:id "goals"     :path "/goals"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Agency Goals & Foundation Formula — Desirable Solutions" :description "Our 50% market-rate mission, sovereign infrastructure, and automated case formula."}
       {:id "products"  :path "/products"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Products & Cases CMS — Desirable Solutions" :description "Central Cases CMS, LOVE-UI, and sovereign client tooling."}

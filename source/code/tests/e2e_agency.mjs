@@ -33,7 +33,7 @@ async function main() {
   await page.getByRole('button', { name: 'all', exact: true }).click();
 
   // 4. Subroutes & isolated account route (no public case management)
-  for (const route of ['/work', '/atlas', '/services', '/lexicon', '/pricing', '/legal', '/humanitarian', '/account', '/dashboard']) {
+  for (const route of ['/work', '/works', '/blog', '/team', '/website', '/newsletter', '/atlas', '/services', '/lexicon', '/pricing', '/legal', '/humanitarian', '/account', '/dashboard']) {
     const r = await page.goto(`${BASE}${route}`, { waitUntil: 'domcontentloaded' });
     if (!r || r.status() !== 200) throw new Error(`GET ${route} returned ${r?.status()}`);
   }
@@ -42,7 +42,7 @@ async function main() {
   if (errors.length > 0) {
     throw new Error(`Page errors: ${errors.join('; ')}`);
   }
-  console.log('E2E PASS: /, trilingual i18n, filters, /work, /atlas, /services, /lexicon, /pricing, /legal, /humanitarian, /account, /dashboard');
+  console.log('E2E PASS: /, trilingual i18n, filters, /work, /works, /blog, /team, /website, /newsletter, /atlas, /services, /lexicon, /pricing, /legal, /humanitarian, /account, /dashboard');
 }
 
 main().catch((err) => {
