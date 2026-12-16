@@ -15,12 +15,16 @@ import {
   ShieldCheck,
   Sparkles,
   Sun,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { useStore } from '@nanostores/react';
 import { GlassLayer } from '@/ui/liquid-glass';
 import { applyTheme, themeStore } from '@/stores/theme';
 import { useHolidayStore } from '@/stores/holiday';
+import { useAudioStore } from '@/stores/audio';
+import { Audio } from '@/services/Audio';
 import { soundFX } from '@/ui/agency/SoundEffects';
 import type { LocaleCode } from '@/ui/agency/types';
 
@@ -73,6 +77,24 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
   const [selectedLangLabel, setSelectedLangLabel] = useState<string>(locale.toUpperCase());
   const theme = useStore(themeStore);
   const holiday = useHolidayStore((s) => s.holiday);
+  const { isMuted, toggleGlobalMute } = useAudioStore();
+
+  useEffect(() => {
+    soundFX.setEnabled(!isMuted);
+  }, [isMuted]);
+
+  const handleToggleMute = () => {
+    const nextMuted = !isMuted;
+    toggleGlobalMute();
+    soundFX.setEnabled(!nextMuted);
+    try {
+      const audio = Audio.getInstance() as unknown as { setMuted?: (m: boolean) => void };
+      audio.setMuted?.(nextMuted);
+    } catch {
+      // ignore if AudioContext not yet initialized
+    }
+    if (!nextMuted) soundFX.pop(560);
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -237,6 +259,22 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
               )}
             </div>
 
+            {/* Audio Mute / Unmute Button */}
+            <button
+              type="button"
+              onClick={handleToggleMute}
+              aria-pressed={isMuted}
+              aria-label={isMuted ? 'Unmute site audio' : 'Mute site audio'}
+              title={isMuted ? 'Unmute audio' : 'Mute audio'}
+              className={`p-2 rounded-full border transition-colors cursor-pointer ${
+                isMuted
+                  ? 'border-red-500/40 bg-red-500/10 text-red-400'
+                  : 'border-white/15 light:border-zinc-900/15 bg-white/5 light:bg-zinc-900/5 text-zinc-200 light:text-zinc-800 hover:border-[#2563eb]'
+              }`}
+            >
+              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+            </button>
+
             {/* Theme Toggle */}
             <button
               type="button"
@@ -267,25 +305,90 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
         </nav>
       </div>
 
-      {/* Mobile-First Drawer */}
+      {/* Robust Mobile-First Sidebar Drawer */}
       {mobileOpen && (
-        <div className="pointer-events-auto lg:hidden max-w-md mx-auto mt-2 rounded-3xl border border-white/20 light:border-zinc-900/15 bg-zinc-950/95 light:bg-white/95 backdrop-blur-xl p-4 shadow-2xl space-y-3">
-          <div className="grid grid-cols-2 gap-2">
-            {items.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-2 px-3 py-2.5 rounded-2xl text-xs font-medium border transition-colors ${
-                  activePath === item.href
-                    ? 'border-[#2563eb] bg-[#2563eb] text-white'
-                    : 'border-white/10 light:border-zinc-900/10 bg-white/5 light:bg-zinc-900/5 text-zinc-100 light:text-zinc-900'
-                }`}
-              >
-                <span>{ICONS[item.icon]}</span>
-                <span>{item.label}</span>
-              </a>
-            ))}
+        <div className="pointer-events-auto lg:hidden fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-xs h-full bg-zinc-950 light:bg-white border-l border-white/15 light:border-zinc-900/15 p-5 flex flex-col justify-between overflow-y-auto shadow-2xl">
+            <div className="space-y-5">
+              <div className="flex items-center justify-between border-b border-white/10 light:border-zinc-900/10 pb-3">
+                <a href="/" className="inline-flex items-center gap-2" onClick={() => setMobileOpen(false)}>
+                  <img src="/ds.svg" alt="" className="w-6 h-6 light:invert" />
+                  <span className="ds-display text-base uppercase tracking-[0.12em] text-zinc-50 light:text-zinc-950">
+                    Desirable Solutions
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen(false)}
+                  aria-label="Close navigation menu"
+                  className="p-2 rounded-full border border-white/15 light:border-zinc-900/15 text-zinc-200 light:text-zinc-800 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 gap-1.5">
+                {items.map((item) => (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    onClick={() => {
+                      soundFX.click();
+                      setMobileOpen(false);
+                    }}
+                    className={`flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-xs font-medium border transition-colors ${
+                      activePath === item.href
+                        ? 'border-[#2563eb] bg-[#2563eb] text-white'
+                        : 'border-white/10 light:border-zinc-900/10 bg-white/5 light:bg-zinc-900/5 text-zinc-100 light:text-zinc-900'
+                    }`}
+                  >
+                    <span>{ICONS[item.icon]}</span>
+                    <span>{item.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-white/10 light:border-zinc-900/10 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={handleToggleMute}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-white/15 light:border-zinc-900/15 text-xs ds-mono text-zinc-200 light:text-zinc-800 cursor-pointer"
+                >
+                  {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 text-[#2563eb]" />}
+                  <span>{isMuted ? 'Muted' : 'Audio On'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl border border-white/15 light:border-zinc-900/15 text-xs ds-mono text-zinc-200 light:text-zinc-800 cursor-pointer"
+                >
+                  {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                  <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1 justify-center">
+                {LANGUAGES.map((lang) => (
+                  <button
+                    key={lang.code}
+                    type="button"
+                    onClick={() => {
+                      setSelectedLangLabel(lang.code);
+                      onLocaleChange(lang.native);
+                      soundFX.click();
+                    }}
+                    className={`px-2.5 py-1 rounded-full text-[10px] ds-mono cursor-pointer ${
+                      selectedLangLabel === lang.code
+                        ? 'bg-[#2563eb] text-white'
+                        : 'border border-white/10 light:border-zinc-900/10 text-zinc-400 light:text-zinc-600'
+                    }`}
+                  >
+                    {lang.code}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       )}
