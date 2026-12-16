@@ -38,11 +38,34 @@ async function main() {
     if (!r || r.status() !== 200) throw new Error(`GET ${route} returned ${r?.status()}`);
   }
 
-  // 5. Verify /store interactive storefront
+  // 5. Verify /store interactive storefront & desktop header Store link + subroutes dropdown
   await page.goto(`${BASE}/store`, { waitUntil: 'networkidle' });
   const storeH1 = await page.locator('h1').textContent();
   if (!storeH1?.includes('The Sovereign Store')) {
     throw new Error(`Unexpected /store H1: ${storeH1}`);
+  }
+  const desktopStoreVisible = await page.locator('header nav a[href="/store"]').first().isVisible();
+  if (!desktopStoreVisible) {
+    throw new Error('Desktop header Store link is not visible');
+  }
+  await page.getByRole('button', { name: 'Toggle store subroutes' }).click();
+  const subPodVisible = await page.locator('header nav a[href="/store/pod"]').first().isVisible();
+  if (!subPodVisible) {
+    throw new Error('Desktop Store subroutes dropdown did not show /store/pod');
+  }
+
+  // 6. Verify mobile left-aligned sidebar drawer
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole('button', { name: 'Toggle navigation menu' }).click();
+  const drawer = page.locator('aside[aria-label="Mobile navigation drawer"]');
+  await drawer.waitFor({ state: 'visible' });
+  const box = await drawer.boundingBox();
+  if (!box || box.x > 5) {
+    throw new Error(`Mobile drawer expected on left edge (x <= 5), got x=${box?.x}`);
+  }
+  const mobileStoreVisible = await drawer.locator('a[href="/store"]').isVisible();
+  if (!mobileStoreVisible) {
+    throw new Error('Mobile drawer missing /store link');
   }
 
   await browser.close();
