@@ -49,7 +49,7 @@ interface CaseRecord {
 
 const DEFAULT_CASES_API =
   (typeof import.meta !== 'undefined' && (import.meta.env?.PUBLIC_CASES_API_URL as string | undefined)) ||
-  'https://cases-desirablesolutions.vercel.app';
+  'https://cases-desirablesolutions.sevalla.app';
 
 const SEED_KAIT_CASE: CaseRecord = {
   caseId: 'DS-2022-0701-KW',

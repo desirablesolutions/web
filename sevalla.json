@@ -1,0 +1,10 @@
+{
+  "platform": "sevalla",
+  "project": "desirable-solutions-4amoz",
+  "companyId": "7e04cbe7-dde3-4d53-b9da-bdc7e3e124f5",
+  "serviceType": "static-site",
+  "rootDirectory": "source",
+  "installCommand": "bun install",
+  "buildCommand": "bun run build",
+  "publishDirectory": "source/dist"
+}

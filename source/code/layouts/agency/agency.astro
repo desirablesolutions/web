@@ -25,6 +25,7 @@ const {
 <Layout
   title={title}
   description={description}
+  ogImage="/assets/og-desirablesolutions.png"
   route={route}
   schemaType={schemaType}
 >
@@ -32,12 +33,12 @@ const {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Instrument+Sans:wght@400;500;600;700&family=Italiana&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style is:global>
       :root {
-        --ds-void: #070a26;
+        --ds-void: #050714;
         --ds-navy: #0d1340;
         --ds-indigo: #131a56;
         --ds-blue: #2a45ff;
@@ -45,10 +46,25 @@ const {
         --ds-gold: #ffc21a;
         --ds-teal: #16c7a8;
         --ds-bone: #f1ead9;
-        --ds-font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
-        --ds-font-serif-editorial: 'Cormorant Garamond', Georgia, serif;
+        --ds-font-display: 'Italiana', 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+        --ds-font-serif-editorial: 'Cormorant Garamond', 'Bodoni Moda', Georgia, serif;
         --ds-font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
         --ds-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      .ds-broadsheet-rule {
+        border-top: 1px solid rgba(241, 234, 217, 0.24);
+        border-bottom: 3px double rgba(241, 234, 217, 0.22);
+      }
+
+      .ds-dropcap::first-letter {
+        font-family: var(--ds-font-display);
+        float: left;
+        font-size: 3.4rem;
+        line-height: 0.82;
+        padding-right: 0.55rem;
+        padding-top: 0.2rem;
+        color: var(--ds-gold);
       }
 
       .ds-shell {

@@ -15,9 +15,9 @@ import { BuntingDivider, SpotlightCard, VeveRosette } from '@/ui/agency/Motifs';
 import { HaitiAtlas } from '@/ui/agency/HaitiAtlas';
 import { ClerkPortalProvider } from '@/ui/agency/ClerkPortalProvider';
 import { IsolatedAccountWorkspace } from '@/ui/agency/IsolatedAccountWorkspace';
-import { PerlinBackground } from '@/ui/agency/PerlinBackground';
+import { ParallaxMediaLayer } from '@/ui/agency/ParallaxMediaLayer';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
-import { BlurText, ShinyText } from '@/ui/agency/ReactBitsEffects';
+import { KineticHeadline, ShinyText } from '@/ui/agency/ReactBitsEffects';
 import { GlassBadge, GlassButton, GlassCard } from '@/ui/liquid-glass';
 import type { AgencyCase, AgencyProps, LocaleCode } from '@/ui/agency/types';
 
@@ -78,8 +78,8 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
     sectorFilter === 'all' ? conf.cases : conf.cases.filter((c) => c.sector === sectorFilter);
 
   return (
-    <div id="top" className="relative min-h-screen bg-[#070a26] text-slate-100">
-      <PerlinBackground />
+    <div id="top" className="relative min-h-screen bg-[#050714] text-slate-100 pb-10">
+      <ParallaxMediaLayer />
 
       <div className="relative z-10">
         <FloatingPillNav
@@ -99,91 +99,110 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
           </main>
         ) : (
           <main>
-            {/* Hero Section */}
-            <section className="relative pt-14 sm:pt-20 pb-20 px-4 sm:px-8 overflow-hidden">
-              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div className="lg:col-span-7 space-y-6">
-                  <div className="inline-flex items-center gap-2.5">
-                    <GlassBadge className="bg-[#0d1340] text-[#ffc21a] ds-mono text-[11px] uppercase tracking-[0.18em]">
-                      50% Below Market · EDN-First
-                    </GlassBadge>
-                    <span className="ds-mono text-xs text-slate-300">{t.heroKicker}</span>
-                  </div>
-
-                  <h1 className="ds-display text-5xl sm:text-7xl lg:text-[5.25rem] font-bold leading-[0.98] text-[#f1ead9] tracking-tight">
-                    <BlurText text={t.heroTitle} />
-                  </h1>
-
-                  <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
-                    {t.heroSub}
-                  </p>
-
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
-                    <GlassButton
-                      asChild
-                      material="tinted"
-                      size="lg"
-                      className="bg-[#ffc21a] text-[#070a26] font-semibold"
-                    >
-                      <a href="/account">
-                        <Lock className="w-4 h-4" />
-                        <span>{t.ctaOpen}</span>
-                      </a>
-                    </GlassButton>
-                    <GlassButton
-                      asChild
-                      material="clear"
-                      size="lg"
-                      className="text-white"
-                    >
-                      <a href="/pricing">
-                        <span>Compare 1/2 Pricing</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </a>
-                    </GlassButton>
-                  </div>
+            {/* Centered Broadsheet Newspaper Hero */}
+            <section className="relative pt-10 sm:pt-14 pb-16 px-4 sm:px-8 overflow-hidden">
+              <div className="max-w-5xl mx-auto text-center space-y-6">
+                <div className="inline-flex flex-wrap items-center justify-center gap-3">
+                  <GlassBadge className="bg-[#0d1340] text-[#ffc21a] ds-mono text-[11px] uppercase tracking-[0.18em]">
+                    50% Below Market · Sevalla Edge
+                  </GlassBadge>
+                  <span className="ds-mono text-[11px] uppercase tracking-[0.2em] text-[#f1ead9]/75">
+                    {t.heroKicker}
+                  </span>
                 </div>
 
-                {/* Right Regal Liquid Glass Card */}
-                <div className="lg:col-span-5">
+                <h1 className="ds-display text-5xl sm:text-7xl lg:text-[6.25rem] font-normal leading-[0.94] text-[#f1ead9] uppercase tracking-[0.02em]">
+                  <KineticHeadline text={t.heroTitle} />
+                </h1>
+
+                <p className="ds-editorial text-lg sm:text-2xl text-[#f1ead9]/85 max-w-3xl mx-auto leading-relaxed italic">
+                  {t.heroSub}
+                </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-4 pt-3">
+                  <GlassButton
+                    asChild
+                    material="tinted"
+                    size="lg"
+                    className="bg-[#ffc21a] text-[#050714] font-semibold"
+                  >
+                    <a href="/account">
+                      <Lock className="w-4 h-4" />
+                      <span>{t.ctaOpen}</span>
+                    </a>
+                  </GlassButton>
+                  <GlassButton
+                    asChild
+                    material="clear"
+                    size="lg"
+                    className="text-[#f1ead9]"
+                  >
+                    <a href="/pricing">
+                      <span>Compare 1/2 Pricing</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </GlassButton>
+                </div>
+
+                {/* 3-Column Broadsheet Dispatch Ledger */}
+                <div className="pt-8">
                   <GlassCard
                     live
-                    blur={5}
-                    tint={0.68}
-                    className="p-6 sm:p-8 border border-white/20 bg-[#0d1340]/70 text-white space-y-5"
+                    blur={6}
+                    tint={0.7}
+                    className="border border-[#f1ead9]/20 bg-[#050714]/75 text-[#f1ead9] p-6 sm:p-8 text-left"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="ds-mono text-[11px] uppercase tracking-[0.2em] text-[#16c7a8]">
-                        Sovereign CMS Architecture
-                      </span>
-                      <VeveRosette className="w-8 h-8 text-[#ffc21a]" />
-                    </div>
-                    <div className="ds-display text-3xl font-semibold text-[#f1ead9] leading-tight">
-                      <ShinyText text="One Central CMS. Isolated Client Repos." />
-                    </div>
-                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                      Every client receives a Clerk-protected <code className="text-[#ffc21a]">/account</code>{' '}
-                      workspace, signed invite acceptance, memorabilia receipts, and automated GitHub App
-                      publishing—zero public case exposure.
-                    </p>
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 ds-mono text-[11px]">
-                      <div>
-                        <div className="text-slate-400">COST CUT</div>
-                        <div className="text-[#ffc21a] font-semibold">50% OFF</div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#f1ead9]/15 gap-6 md:gap-0">
+                      <div className="md:pr-6 space-y-2">
+                        <div className="ds-mono text-[10px] uppercase tracking-[0.22em] text-[#ffc21a]">
+                          DISPATCH I · ARCHITECTURE
+                        </div>
+                        <div className="ds-display text-2xl text-[#f1ead9]">
+                          <ShinyText text="Isolated Client CMS" />
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed ds-dropcap">
+                          Every client receives a Clerk-protected account workspace, signed invite URL, memorabilia
+                          receipts, and GitHub App publishing—zero public case exposure.
+                        </p>
                       </div>
-                      <div>
-                        <div className="text-slate-400">ISOLATION</div>
-                        <div className="text-[#16c7a8] font-semibold">Clerk JWT</div>
+                      <div className="pt-5 md:pt-0 md:px-6 space-y-2">
+                        <div className="ds-mono text-[10px] uppercase tracking-[0.22em] text-[#16c7a8]">
+                          DISPATCH II · ECONOMICS
+                        </div>
+                        <div className="ds-display text-2xl text-[#f1ead9]">
+                          Market Rate Cut in Half
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                          Deterministic EDN routing, reusable Astro/TypeScript/ClojureScript modules, and lean Sevalla
+                          infrastructure eliminate agency bloat and cut fees by 50%.
+                        </p>
                       </div>
-                      <div>
-                        <div className="text-slate-400">DEPLOY</div>
-                        <div className="text-white font-semibold">Vercel/CF</div>
+                      <div className="pt-5 md:pt-0 md:pl-6 space-y-2">
+                        <div className="ds-mono text-[10px] uppercase tracking-[0.22em] text-[#f1ead9]/70">
+                          DISPATCH III · SOVEREIGNTY
+                        </div>
+                        <div className="ds-display text-2xl text-[#f1ead9]">
+                          100% Client IP Ownership
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                          Full repository ownership, trilingual EN / FR / HT readiness, and automated case closure with
+                          tamper-evident receipt archival.
+                        </p>
                       </div>
                     </div>
                   </GlassCard>
                 </div>
               </div>
             </section>
+
+            {/* Editorial Diamond Divider */}
+            <div className="max-w-6xl mx-auto px-4 sm:px-8 py-2 flex items-center gap-4 text-[#ffc21a]/75">
+              <div className="flex-1 h-px bg-[#f1ead9]/20" />
+              <svg className="w-5 h-5 shrink-0" aria-hidden="true">
+                <use href="#ds-diamond-ornament" />
+              </svg>
+              <div className="flex-1 h-px bg-[#f1ead9]/20" />
+            </div>
 
             {/* Marquee */}
             <div className="border-y border-white/10 bg-[#0d1340]/60 backdrop-blur-md py-3 overflow-hidden">
