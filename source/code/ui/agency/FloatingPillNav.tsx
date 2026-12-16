@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import {
+  BookOpen,
   Briefcase,
   Compass,
   CreditCard,
@@ -20,7 +21,7 @@ export interface NavItem {
   id: string;
   label: string;
   href: string;
-  icon: 'work' | 'services' | 'pricing' | 'legal' | 'atlas' | 'humanitarian' | 'account';
+  icon: 'work' | 'services' | 'lexicon' | 'pricing' | 'legal' | 'atlas' | 'humanitarian' | 'account';
 }
 
 interface FloatingPillNavProps {
@@ -35,6 +36,7 @@ interface FloatingPillNavProps {
 const ICONS: Record<NavItem['icon'], React.ReactNode> = {
   work: <Briefcase className="w-3.5 h-3.5 shrink-0" />,
   services: <Sparkles className="w-3.5 h-3.5 shrink-0" />,
+  lexicon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
   pricing: <CreditCard className="w-3.5 h-3.5 shrink-0" />,
   legal: <Scale className="w-3.5 h-3.5 shrink-0" />,
   atlas: <Compass className="w-3.5 h-3.5 shrink-0" />,

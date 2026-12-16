@@ -1,0 +1,56 @@
+{
+  :props {
+    :title "Design & Logic Lexicon · 158 App Meta-Templates"
+    :subtitle "Style is a token system. Architecture is a data flow. Scripts are pure functions composed into effects."
+    :styles [
+      {:id "editorial-broadsheet" :name "Editorial Broadsheet" :mood "Tall Didone serif, hairline rules, authoritative luxury" :best-for "Flagship agencies, executive suites, publications" :forbidden "Generic sans headings, noisy drop shadows"}
+      {:id "liquid-glass" :name "Liquid Glass" :mood "Fluid WebGL2 optical refraction, specular rim" :best-for "Premium platforms, interactive controls" :forbidden "Flat white backdrops, >3 stacked layers"}
+      {:id "minimal-clean" :name "Minimal Clean" :mood "Clear, confident, frictionless" :best-for "SaaS, productivity, B2B" :forbidden "Shadows > 8px, gradient backgrounds"}
+      {:id "bento-grid" :name "Bento Grid" :mood "Modular, asymmetric editorial tiles" :best-for "Feature showcases, portfolios, dashboards" :forbidden "Equal-sized cells, overfilled tiles"}
+      {:id "brutalism" :name "Brutalism / Data Brutalism" :mood "Raw, systematic, information-first" :best-for "Analytics, developer consoles, cultural institutions" :forbidden "Rounded corners, soft blur shadows"}
+      {:id "glassmorphism" :name "Glassmorphism" :mood "Layered translucent depth" :best-for "AI interfaces, modern dashboards" :forbidden "Low-contrast text on dark glass"}
+      {:id "dark-mode-refined" :name "Dark Mode Refined" :mood "Elevation via lightness steps, zero eye strain" :best-for "Code editors, dev tools, media players" :forbidden "Pure #000000 black, 100% white text"}
+      {:id "neumorphism" :name "Neumorphism" :mood "Soft, extruded, tactile controls" :best-for "Audio UIs, smart home panels" :forbidden "Data-heavy screens, high saturation"}
+      {:id "claymorphism" :name "Claymorphism" :mood "Friendly, rounded, 3D-lite depth" :best-for "Consumer onboarding, mobile apps" :forbidden "Sharp corners, flat shadows"}
+    ]
+    :architectures [
+      {:id "functional-core" :name "Functional Core / Imperative Shell" :flow "Data -> Pure Core -> Effect Plan -> Shell" :summary "All business logic lives in pure functions; side effects are returned as data and executed at the edges."}
+      {:id "unidirectional-mvu" :name "Unidirectional (MVU / Elm / re-frame)" :flow "State -> View -> Event -> Update -> New State" :summary "Single immutable app-db; views subscribe and dispatch events without ever mutating state."}
+      {:id "layered-subscriptions" :name "Layered Subscriptions ViewModel" :flow "Raw DB -> Derived Subs -> View-Ready Data" :summary "Pure subscription graph replaces stateful ViewModels; controller is absorbed into event dispatch."}
+      {:id "hexagonal-clean" :name "Hexagonal / Clean Architecture" :flow "Adapters -> Ports -> Pure Domain" :summary "Dependencies point inward; domain logic knows nothing of frameworks, databases, or HTTP."}
+      {:id "cqrs-event-sourcing" :name "CQRS & Event Sourcing" :flow "Commands -> Immutable Events -> Read Projections" :summary "Write and read models separated; current state is a deterministic fold over an immutable event log."}
+    ]
+    :scripts [
+      {:id "comp" :name "Pure Composition (comp)" :rule "Build complex transformations from small, named pure functions." :example "(def calculate-total (comp #(* % 1.08) sum-line-items))"}
+      {:id "threading" :name "Threading Macros (-> / ->>)" :rule "Make linear data pipelines explicit and agent-readable." :example "(->> transactions (filter paid?) (map :amount) (reduce +))"}
+      {:id "higher-order" :name "Higher-Order & juxt" :rule "Compose map, filter, reduce, partial, and juxt for parallel fan-out." :example "((juxt :revenue :margin :savings) case-ledger)"}
+      {:id "transducers" :name "Transducers" :rule "Collection-agnostic pipelines with zero intermediate allocation." :example "(def paid-xf (comp (filter paid?) (map :amount)))"}
+      {:id "immutability" :name "Immutability First" :rule "State transitions are values; undo/redo and audit logs emerge naturally." :example "(assoc-in db [:cases id :status] :confirmed)"}
+    ]
+    :sectors [
+      {:id "dev-engineering" :name "01 · Development & Engineering" :count 15 :apps ["001 IDE / Code Editor" "002 Terminal Emulator" "003 API Client" "004 Database GUI" "005 Git Client" "006 DevOps Dashboard" "007 Log Viewer" "008 Regex Tester" "009 JSON/YAML Explorer" "010 Schema Designer" "011 CI/CD Pipeline Monitor" "012 Package Manager UI" "013 Code Review Tool" "014 Documentation Browser" "015 Diff / Merge Tool"]}
+      {:id "creative-design" :name "02 · Creative & Design" :count 18 :apps ["016 Raster Image Editor" "017 Vector Editor" "018 Video Editor" "019 Audio DAW" "020 3D Modeling" "021 Motion Graphics" "022 UI Design Tool" "023 Font Manager" "024 Color Palette Tool" "025 Photo Culling" "026 Storyboard" "027 Animation Timeline" "028 Texture Generator" "029 Generative Art Studio" "030 Print Layout" "031 Presentation Designer" "032 Moodboard" "033 Brand Kit Manager"]}
+      {:id "productivity-office" :name "03 · Productivity & Office" :count 18 :apps ["034 Word Processor" "035 Spreadsheet" "036 Presentation App" "037 Note-Taking" "038 Task Manager" "039 Calendar" "040 Email Client" "041 Kanban Board" "042 Gantt Chart" "043 Wiki" "044 Whiteboard" "045 Form Builder" "046 PDF Annotator" "047 Mind Map" "048 Focus Timer" "049 Habit Tracker" "050 Clipboard Manager" "051 OCR Scanner"]}
+      {:id "communication-social" :name "04 · Communication & Social" :count 15 :apps ["052 Chat / Messenger" "053 Video Conferencing" "054 Voice Call" "055 Social Feed" "056 Forum / Community" "057 Microblog" "058 Community Server" "059 Newsletter Studio" "060 Contact Center" "061 Live Chat Widget" "062 Poll / Survey" "063 Event Invite" "064 Dating App" "065 Professional Network" "066 Live Stream Chat"]}
+      {:id "media-entertainment" :name "05 · Media & Entertainment" :count 16 :apps ["067 Music Player" "068 Video Player" "069 Podcast Player" "070 Streaming Catalog" "071 Radio" "072 Audiobook Player" "073 Photo Gallery" "074 Movie Ticket Booking" "075 Game Launcher" "076 Game HUD" "077 Karaoke" "078 Live Sports" "079 Comic Reader" "080 E-book Reader" "081 Vinyl / Collection" "082 Soundboard"]}
+      {:id "commerce-finance" :name "06 · Commerce & Finance" :count 18 :apps ["083 POS" "084 E-commerce Storefront" "085 Product Detail" "086 Cart & Checkout" "087 Marketplace" "088 Banking" "089 Trading" "090 Crypto Wallet" "091 Invoicing" "092 Expense Tracker" "093 Payroll" "094 Subscription Manager" "095 CRM" "096 Inventory" "097 Procurement" "098 Tax Filing" "099 Loyalty / Rewards" "100 Auction"]}
+      {:id "education-learning" :name "07 · Education & Learning" :count 14 :apps ["101 LMS" "102 Course Player" "103 Flashcard" "104 Quiz" "105 Language Learning" "106 Math Solver" "107 Citation Manager" "108 Plagiarism Checker" "109 Virtual Classroom" "110 Gradebook" "111 Coding Bootcamp" "112 Music Tutor" "113 Exam Proctor" "114 Study Planner"]}
+      {:id "health-wellness" :name "08 · Health & Wellness" :count 14 :apps ["115 Fitness Tracker" "116 Workout Planner" "117 Meditation" "118 Sleep Tracker" "119 Nutrition Log" "120 Medical Records" "121 Telemedicine" "122 Symptom Checker" "123 Therapy Journal" "124 Medication Reminder" "125 Period Tracker" "126 Vitals Dashboard" "127 Lab Results" "128 Hospital Ops"]}
+      {:id "science-research" :name "09 · Science & Research" :count 12 :apps ["129 Lab Notebook" "130 Data Analysis" "131 Statistical Workbench" "132 Bioinformatics" "133 Chemistry Simulator" "134 Physics Simulator" "135 Astronomy Map" "136 Climate Dashboard" "137 Survey Research" "138 Peer Review" "139 Grant Manager" "140 Experiment Scheduler"]}
+      {:id "governance-civic" :name "10 · Governance & Civic" :count 12 :apps ["141 Voting" "142 Public Records" "143 Constituent Casework" "144 Legislative Tracker" "145 Budget Transparency" "146 Permit Application" "147 Court Docket" "148 Census Dashboard" "149 Petition" "150 Open Data Portal" "151 Emergency Alerts" "152 Community Reporting"]}
+      {:id "operations-logistics" :name "11 · Operations & Logistics" :count 6 :apps ["153 Fleet Management" "154 Dispatch" "155 Warehouse" "156 Route Planner" "157 Field Service" "158 Maintenance"]}
+    ]
+  }
+  :schema {
+    :title {:type "string"}
+    :subtitle {:type "string"}
+    :styles {:type "array"}
+    :architectures {:type "array"}
+    :scripts {:type "array"}
+    :sectors {:type "array"}
+  }
+  :data {
+    :adapter "edn"
+    :source "confs/lexicon.edn"
+  }
+}

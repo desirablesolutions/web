@@ -16,6 +16,7 @@ import { HaitiAtlas } from '@/ui/agency/HaitiAtlas';
 import { ClerkPortalProvider } from '@/ui/agency/ClerkPortalProvider';
 import { IsolatedAccountWorkspace } from '@/ui/agency/IsolatedAccountWorkspace';
 import { ParallaxMediaLayer } from '@/ui/agency/ParallaxMediaLayer';
+import { LexiconStudio } from '@/ui/agency/LexiconStudio';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
 import { KineticHeadline, ShinyText } from '@/ui/agency/ReactBitsEffects';
 import { GlassBadge, GlassButton, GlassCard } from '@/ui/liquid-glass';
@@ -67,6 +68,7 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
   const navItems: NavItem[] = [
     { id: 'work', label: t.navWork || 'Work', href: '/work', icon: 'work' },
     { id: 'services', label: t.navServices || 'Services', href: '/services', icon: 'services' },
+    { id: 'lexicon', label: 'Lexicon', href: '/lexicon', icon: 'lexicon' },
     { id: 'pricing', label: t.navPricing || 'Pricing', href: '/pricing', icon: 'pricing' },
     { id: 'legal', label: t.navLegal || 'Legal', href: '/legal', icon: 'legal' },
     { id: 'atlas', label: t.navAtlas || 'Atlas', href: '/atlas', icon: 'atlas' },
@@ -379,6 +381,9 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                 </div>
               </div>
             </section>
+
+            {/* Agency Lexicon & 158 App Meta-Templates Commission Studio */}
+            <LexiconStudio />
 
             {/* 1/2 Market Price Comparison */}
             <section id="pricing" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-10">

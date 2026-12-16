@@ -67,6 +67,15 @@
       :description "Transparent 1/2 market rate pricing across brand, sovereign web systems, multi-tenant CMS, and automated case stewardship."
     }
     {
+      :id "lexicon"
+      :path "/lexicon"
+      :name "agency"
+      :layout "agency"
+      :schema-type "WebPage"
+      :title "Design & Logic Lexicon · 158 App Meta-Templates — Desirable Solutions"
+      :description "Agent-executable UI style contracts, functional core architectures, pure script forms, and 158 sector app meta-templates."
+    }
+    {
       :id "legal"
       :path "/legal"
       :name "agency"

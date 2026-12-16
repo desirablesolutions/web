@@ -1,0 +1,41 @@
+@Namespace[agency:lexicon:master
+  [:date <::date 2026-12-09>]
+  [:intent <::text A precise, agent-executable vocabulary for UI styles, application architecture, view-model patterns, functional script forms, and 158+ sector app meta-templates.>]
+  [:philosophy <::text Style is a token system. Architecture is a data flow. Scripts are pure functions composed into effects.>]
+  [:typology [:order 1]]]
+
+@::agency:styles :: <::form [
+  [:minimal-clean {:mood "Clear, confident, frictionless" :best-for "SaaS, productivity, B2B"}]
+  [:neumorphism {:mood "Soft, extruded, tactile" :best-for "Audio UIs, smart home, settings"}]
+  [:bento-grid {:mood "Modular, editorial, scannable" :best-for "Feature showcases, portfolios, dashboards"}]
+  [:brutalism {:mood "Raw, confrontational, anti-corporate" :best-for "Creative portfolios, cultural institutions"}]
+  [:claymorphism {:mood "Friendly, rounded, tactile, 3D-lite" :best-for "Consumer onboarding, mobile apps"}]
+  [:glassmorphism {:mood "Layered depth, translucent surfaces" :best-for "Dashboards, AI interfaces, premium SaaS"}]
+  [:dark-mode-refined {:mood "Focused, elevation via lightness" :best-for "Dev tools, editors, media players"}]
+  [:liquid-glass {:mood "Fluid optical refraction, Apple-adjacent luxury" :best-for "Flagship agencies, executive suites"}]
+  [:editorial-broadsheet {:mood "Tall Didone serif, hairline rules, authoritative" :best-for "Desirable Solutions flagship & publications"}]
+]>
+
+@::agency:architectures :: <::form [
+  [:functional-core {:contract "Pure core transforms immutable data; imperative shell executes returned effect plans."}]
+  [:unidirectional-mvu {:contract "State -> View -> Event -> Update -> New State (Elm / re-frame)."}]
+  [:viewmodel-subscriptions {:contract "Layered pure subscriptions (raw -> derived -> view-ready); event dispatcher as controller."}]
+  [:hexagonal-clean {:contract "Domain at center; ports define contracts; adapters isolate all I/O."}]
+  [:cqrs-event-sourcing {:contract "Commands produce immutable events; state is a fold over the event stream."}]
+]>
+
+@::agency:scripts :: <::form [
+  [:comp {:rule "Prefer named pure function composition over nested calls."}]
+  [:threading {:rule "Use -> for state threading and ->> for linear collection pipelines."}]
+  [:higher-order {:rule "Compose map, filter, reduce, partial, and juxt for parallel evaluation."}]
+  [:transducers {:rule "Reusable collection-agnostic transformation pipelines with zero intermediate allocation."}]
+  [:immutability {:rule "State transitions are immutable values enabling deterministic agent verification."}]
+]>
+
+@::delegation:template :: <::form [
+  [:style <:"editorial-broadsheet">]
+  [:architecture <:"functional-core">]
+  [:viewmodel <:"layered-subscriptions">]
+  [:script <:"transducers">]
+  [:deliverable <:"A deterministic, EDN-driven client application with isolated Clerk auth and GitHub App publishing.">]
+]>
