@@ -1,10 +1,10 @@
-/* Official LOGOS Triquetra Cursor — the official logo mark (logos.svg path)
- * with the animated-logo writing line (keyframes from logos.animated.svg).
- * Static fallback in every engine = the gradient-filled official glyph. */
-html, body {
-  cursor: url('/assets/cursor-triquetra.svg') 16 16, auto;
-}
-
-a, button, [role="button"], input[type="submit"], input[type="button"], select, input, textarea, .cursor-pointer {
-  cursor: url('/assets/cursor-triquetra-pointer.svg') 17 17, pointer !important;
+/* High-FPS Aesthetic Cursor support: hide native cursor only on fine-pointer desktop when custom cursor is mounted */
+@media (hover: hover) and (pointer: fine) {
+  html.ds-custom-cursor,
+  html.ds-custom-cursor body,
+  html.ds-custom-cursor a,
+  html.ds-custom-cursor button,
+  html.ds-custom-cursor [role="button"] {
+    cursor: none !important;
+  }
 }

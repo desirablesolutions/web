@@ -4,14 +4,17 @@ import React, { useEffect, useState } from 'react';
 import {
   BookOpen,
   Briefcase,
+  ChevronDown,
   Compass,
   CreditCard,
   Globe,
   HeartHandshake,
   Menu,
+  Moon,
   Scale,
   ShieldCheck,
   Sparkles,
+  Sun,
   X,
 } from 'lucide-react';
 import { GlassLayer } from '@/ui/liquid-glass';
@@ -29,8 +32,6 @@ interface FloatingPillNavProps {
   activePath: string;
   locale: LocaleCode;
   onLocaleChange: (loc: LocaleCode) => void;
-  papTime: string;
-  slotsOpen: string;
 }
 
 const ICONS: Record<NavItem['icon'], React.ReactNode> = {
@@ -44,202 +45,222 @@ const ICONS: Record<NavItem['icon'], React.ReactNode> = {
   account: <ShieldCheck className="w-3.5 h-3.5 shrink-0" />,
 };
 
+const LANGUAGES: { code: string; label: string; native: LocaleCode }[] = [
+  { code: 'EN', label: 'English', native: 'en' },
+  { code: 'FR', label: 'Français', native: 'fr' },
+  { code: 'HT', label: 'Kreyòl Ayisyen', native: 'ht' },
+  { code: 'ES', label: 'Español', native: 'en' },
+  { code: 'DE', label: 'Deutsch', native: 'en' },
+  { code: 'PT', label: 'Português', native: 'en' },
+];
+
 /**
- * Center-Style Regal Newspaper Masthead + Sticky Floating Pill Glass Navbar (Mobile-First).
+ * Modern Centered-Logo Sticky Floating Pill Navbar (Mobile-First, Mono B+W + Cobalt).
  */
 export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
   items,
   activePath,
   locale,
   onLocaleChange,
-  papTime,
-  slotsOpen,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
+  const [selectedLangLabel, setSelectedLangLabel] = useState<string>(locale.toUpperCase());
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    if (currentTheme === 'light') setTheme('light');
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const toggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    document.documentElement.classList.toggle('light', next === 'light');
+    document.documentElement.classList.toggle('dark', next === 'dark');
+    try {
+      localStorage.setItem('logos-theme', next);
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const leftItems = items.filter((i) => ['work', 'services', 'lexicon', 'pricing'].includes(i.id));
+  const rightItems = items.filter((i) => ['legal', 'atlas'].includes(i.id));
+
   return (
-    <>
-      {/* Centered Broadsheet Newspaper Masthead (Scrolls naturally above sticky pill) */}
-      <div className="pt-8 pb-3 px-4 sm:px-8 max-w-6xl mx-auto text-center">
-        <div className="ds-broadsheet-rule py-2 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-[11px] ds-mono uppercase tracking-[0.2em] text-[#f1ead9]/75">
-          <span>VOL. IV · NO. 12</span>
-          <span className="text-[#ffc21a]">ATLANTA ✦ PORT-AU-PRINCE ✦ PARIS</span>
-          <span>
-            {slotsOpen} · {papTime}
-          </span>
-        </div>
-
-        <a
-          href="/"
-          className="inline-flex flex-col items-center justify-center gap-2 pt-4 pb-2 group"
+    <header className="sticky top-3 z-50 px-3 sm:px-6 pointer-events-none">
+      <div className="max-w-7xl mx-auto flex justify-center">
+        <nav
+          data-glass-host=""
+          aria-label="Primary studio navigation"
+          className={`pointer-events-auto relative w-full flex items-center justify-between gap-2 px-3 sm:px-5 py-2 rounded-full border transition-all duration-300 ${
+            scrolled
+              ? 'border-white/20 bg-zinc-950/85 light:border-zinc-900/15 light:bg-white/85 shadow-[0_18px_48px_rgba(0,0,0,0.45)] backdrop-blur-xl'
+              : 'border-white/15 bg-zinc-950/70 light:border-zinc-900/15 light:bg-white/75 shadow-[0_10px_28px_rgba(0,0,0,0.25)] backdrop-blur-lg'
+          }`}
         >
-          <img
-            src="/ds.svg"
-            alt="Desirable Solutions Monogram"
-            className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-[0_4px_18px_rgba(255,194,26,0.28)] group-hover:scale-105 transition-transform duration-300"
+          <GlassLayer
+            material="clear"
+            swell={false}
+            optics={{ tintColor: theme === 'light' ? '#ffffff' : '#09090b', tint: 0.65, borderColor: '#2563eb', borderAlpha: 0.28 }}
           />
-          <span className="ds-display text-3xl sm:text-5xl md:text-6xl uppercase tracking-[0.14em] text-[#f1ead9] group-hover:text-[#ffc21a] transition-colors">
-            Desirable Solutions
-          </span>
-          <span className="ds-editorial italic text-xs sm:text-sm tracking-[0.18em] text-[#f1ead9]/70">
-            The Sovereign Creative, Mathematical &amp; Case Systems Gazette
-          </span>
-        </a>
-      </div>
 
-      {/* Centered Sticky Floating Pill Liquid-Glass Navbar */}
-      <header className="sticky top-3 z-50 px-3 sm:px-6 pointer-events-none">
-        <div className="max-w-5xl mx-auto flex justify-center">
-          <nav
-            data-glass-host=""
-            aria-label="Primary studio navigation"
-            className={`pointer-events-auto relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 rounded-full border transition-all duration-300 ${
-              scrolled
-                ? 'border-[#ffc21a]/35 bg-[#050714]/85 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-xl'
-                : 'border-white/15 bg-[#0d1340]/65 shadow-[0_10px_28px_rgba(0,0,0,0.4)] backdrop-blur-lg'
-            }`}
-          >
-            <GlassLayer
-              material="clear"
-              swell={false}
-              optics={{ tintColor: '#050714', tint: 0.62, borderColor: '#ffc21a', borderAlpha: 0.3 }}
-            />
-
-            {/* Compact Monogram when scrolled or on mobile */}
-            <a
-              href="/"
-              className="relative z-10 inline-flex items-center gap-2 pl-1 pr-2 shrink-0"
-              aria-label="Desirable Solutions Home"
-            >
-              <img src="/ds.svg" alt="" className="w-6 h-6 object-contain" />
-              <span className="sm:hidden ds-display text-sm uppercase tracking-[0.12em] text-[#f1ead9]">
-                Desirable
-              </span>
-            </a>
-
-            {/* Centered Desktop Pill Links with Icons */}
-            <div className="relative z-10 hidden lg:flex items-center gap-0.5">
-              {items
-                .filter((i) => i.id !== 'account')
-                .map((item) => {
-                  const isActive = activePath === item.href;
-                  return (
-                    <a
-                      key={item.id}
-                      href={item.href}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
-                        isActive
-                          ? 'bg-[#ffc21a] text-[#050714] font-semibold shadow-sm'
-                          : 'text-[#f1ead9]/85 hover:text-white hover:bg-white/10'
-                      }`}
-                    >
-                      <span className={isActive ? 'text-[#050714]' : 'text-[#ffc21a]'}>
-                        {ICONS[item.icon]}
-                      </span>
-                      <span>{item.label}</span>
-                    </a>
-                  );
-                })}
-            </div>
-
-            {/* Right Controls inside Centered Pill */}
-            <div className="relative z-10 flex items-center gap-1.5">
-              <div
-                className="hidden sm:flex items-center rounded-full border border-white/15 bg-[#050714]/75 p-0.5 ds-mono text-[10px]"
-                role="group"
-                aria-label="Language switcher"
-              >
-                <Globe className="w-3 h-3 text-slate-400 ml-1.5 mr-0.5" />
-                {(['en', 'fr', 'ht'] as LocaleCode[]).map((loc) => (
-                  <button
-                    key={loc}
-                    type="button"
-                    onClick={() => onLocaleChange(loc)}
-                    className={`px-2 py-0.5 rounded-full uppercase transition-colors cursor-pointer ${
-                      locale === loc
-                        ? 'bg-[#2a45ff] text-white font-semibold'
-                        : 'text-slate-300 hover:text-white'
-                    }`}
-                  >
-                    {loc}
-                  </button>
-                ))}
-              </div>
-
-              <a
-                href="/account"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  activePath === '/account' || activePath === '/dashboard'
-                    ? 'bg-[#16c7a8] text-[#050714]'
-                    : 'bg-[#ffc21a] text-[#050714] hover:brightness-110'
-                }`}
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Account</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={() => setMobileOpen((v) => !v)}
-                aria-label="Toggle navigation menu"
-                className="lg:hidden p-2 rounded-full border border-white/15 bg-white/5 text-slate-100 cursor-pointer"
-              >
-                {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-              </button>
-            </div>
-          </nav>
-        </div>
-
-        {/* Mobile-First Centered Pill Drawer */}
-        {mobileOpen && (
-          <div className="pointer-events-auto lg:hidden max-w-md mx-auto mt-2 rounded-3xl border border-[#ffc21a]/25 bg-[#050714]/95 backdrop-blur-xl p-4 shadow-2xl space-y-3">
-            <div className="grid grid-cols-2 gap-2">
-              {items.map((item) => (
+          {/* Left Nav Group (Desktop) */}
+          <div className="relative z-10 hidden lg:flex items-center gap-1 flex-1">
+            {leftItems.map((item) => {
+              const isActive = activePath === item.href || (item.href !== '/' && activePath.startsWith(item.href));
+              return (
                 <a
                   key={item.id}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={`flex items-center gap-2 px-3 py-2.5 rounded-2xl text-xs font-medium border transition-colors ${
-                    activePath === item.href
-                      ? 'border-[#ffc21a]/60 bg-[#ffc21a]/15 text-[#ffc21a]'
-                      : 'border-white/10 bg-white/5 text-[#f1ead9] hover:bg-white/10'
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                    isActive
+                      ? 'bg-[#2563eb] text-white shadow-sm'
+                      : 'text-zinc-300 light:text-zinc-700 hover:text-white light:hover:text-zinc-950 hover:bg-white/10 light:hover:bg-zinc-900/5'
                   }`}
                 >
-                  <span className="text-[#ffc21a]">{ICONS[item.icon]}</span>
+                  <span className={isActive ? 'text-white' : 'text-[#2563eb]'}>{ICONS[item.icon]}</span>
                   <span>{item.label}</span>
                 </a>
-              ))}
-            </div>
-            <div className="flex items-center justify-between pt-2 border-t border-white/10">
-              <span className="ds-mono text-[10px] text-[#16c7a8]">
-                {slotsOpen} · {papTime}
-              </span>
-              <div className="flex items-center gap-1 ds-mono text-[10px]">
-                {(['en', 'fr', 'ht'] as LocaleCode[]).map((loc) => (
-                  <button
-                    key={loc}
-                    type="button"
-                    onClick={() => onLocaleChange(loc)}
-                    className={`px-2 py-0.5 rounded-full uppercase ${
-                      locale === loc ? 'bg-[#2a45ff] text-white' : 'text-slate-400'
+              );
+            })}
+          </div>
+
+          {/* Centered Brand Logo */}
+          <a
+            href="/"
+            className="relative z-10 inline-flex items-center gap-2.5 px-2 shrink-0 group"
+            aria-label="Desirable Solutions Home"
+          >
+            <img
+              src="/ds.svg"
+              alt="Desirable Solutions"
+              className="w-7 h-7 object-contain light:invert transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="ds-display text-lg sm:text-xl uppercase tracking-[0.14em] text-white light:text-zinc-950">
+              Desirable Solutions
+            </span>
+          </a>
+
+          {/* Right Nav Group + Dropdown Language Switcher + Theme Toggle + Account */}
+          <div className="relative z-10 flex items-center justify-end gap-1.5 flex-1">
+            <div className="hidden lg:flex items-center gap-1 mr-1">
+              {rightItems.map((item) => {
+                const isActive = activePath === item.href;
+                return (
+                  <a
+                    key={item.id}
+                    href={item.href}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                      isActive
+                        ? 'bg-[#2563eb] text-white'
+                        : 'text-zinc-300 light:text-zinc-700 hover:text-white light:hover:text-zinc-950 hover:bg-white/10 light:hover:bg-zinc-900/5'
                     }`}
                   >
-                    {loc}
-                  </button>
-                ))}
-              </div>
+                    <span className={isActive ? 'text-white' : 'text-[#2563eb]'}>{ICONS[item.icon]}</span>
+                    <span>{item.label}</span>
+                  </a>
+                );
+              })}
             </div>
+
+            {/* Dropdown Language Switcher */}
+            <div className="relative hidden sm:block">
+              <button
+                type="button"
+                onClick={() => setLangOpen((v) => !v)}
+                aria-expanded={langOpen}
+                aria-label="Select language"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-white/15 light:border-zinc-900/15 bg-white/5 light:bg-zinc-900/5 text-[11px] ds-mono text-zinc-200 light:text-zinc-800 cursor-pointer hover:border-[#2563eb]"
+              >
+                <Globe className="w-3.5 h-3.5 text-[#2563eb]" />
+                <span>{selectedLangLabel}</span>
+                <ChevronDown className="w-3 h-3 opacity-70" />
+              </button>
+              {langOpen && (
+                <div className="absolute right-0 mt-2 w-44 rounded-2xl border border-white/15 light:border-zinc-900/15 bg-zinc-950/95 light:bg-white/95 backdrop-blur-xl p-1.5 shadow-2xl z-50">
+                  {LANGUAGES.map((lang) => (
+                    <button
+                      key={lang.code}
+                      type="button"
+                      onClick={() => {
+                        setSelectedLangLabel(lang.code);
+                        onLocaleChange(lang.native);
+                        setLangOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl text-xs transition-colors cursor-pointer ${
+                        selectedLangLabel === lang.code
+                          ? 'bg-[#2563eb] text-white'
+                          : 'text-zinc-200 light:text-zinc-800 hover:bg-white/10 light:hover:bg-zinc-900/5'
+                      }`}
+                    >
+                      <span>{lang.label}</span>
+                      <span className="ds-mono text-[10px] opacity-75">{lang.code}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+              className="p-2 rounded-full border border-white/15 light:border-zinc-900/15 bg-white/5 light:bg-zinc-900/5 text-zinc-200 light:text-zinc-800 hover:border-[#2563eb] cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
+            <a
+              href="/account"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#2563eb] text-white hover:brightness-110 transition-all"
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Account</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              className="lg:hidden p-2 rounded-full border border-white/15 light:border-zinc-900/15 bg-white/5 light:bg-zinc-900/5 text-zinc-100 light:text-zinc-900 cursor-pointer"
+            >
+              {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
-        )}
-      </header>
-    </>
+        </nav>
+      </div>
+
+      {/* Mobile-First Drawer */}
+      {mobileOpen && (
+        <div className="pointer-events-auto lg:hidden max-w-md mx-auto mt-2 rounded-3xl border border-white/20 light:border-zinc-900/15 bg-zinc-950/95 light:bg-white/95 backdrop-blur-xl p-4 shadow-2xl space-y-3">
+          <div className="grid grid-cols-2 gap-2">
+            {items.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`flex items-center gap-2 px-3 py-2.5 rounded-2xl text-xs font-medium border transition-colors ${
+                  activePath === item.href
+                    ? 'border-[#2563eb] bg-[#2563eb] text-white'
+                    : 'border-white/10 light:border-zinc-900/10 bg-white/5 light:bg-zinc-900/5 text-zinc-100 light:text-zinc-900'
+                }`}
+              >
+                <span>{ICONS[item.icon]}</span>
+                <span>{item.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </header>
   );
 };

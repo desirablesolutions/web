@@ -93,7 +93,7 @@ const SEED_KAIT_CASE: CaseRecord = {
   ],
 };
 
-export const IsolatedAccountWorkspace: React.FC = () => {
+export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ claimantSlug }) => {
   const [inviteToken, setInviteToken] = useState<string>('');
   const [caseData, setCaseData] = useState<CaseRecord>(SEED_KAIT_CASE);
   const [cmsForm, setCmsForm] = useState(SEED_KAIT_CASE.cmsContent);
@@ -109,10 +109,11 @@ export const IsolatedAccountWorkspace: React.FC = () => {
     const inv = params.get('invite') || '';
     if (inv) setInviteToken(inv);
 
-    // Attempt live fetch from central cases/ Vercel API
+    // Attempt live fetch from central cases/ Sevalla API
     const controller = new AbortController();
     setApiStatus('syncing');
-    fetch(`${DEFAULT_CASES_API}/api/cases${inv ? `?invite=${encodeURIComponent(inv)}` : ''}`, {
+    const querySlug = claimantSlug || '';
+    fetch(`${DEFAULT_CASES_API}/api/cases${inv ? `?invite=${encodeURIComponent(inv)}` : querySlug ? `?slug=${encodeURIComponent(querySlug)}` : ''}`, {
       signal: controller.signal,
     })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))

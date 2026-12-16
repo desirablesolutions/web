@@ -36,9 +36,15 @@
       :name "agency"
       :layout "agency"
       :schema-type "WebPage"
-      :title "Selected Cases — Desirable Solutions"
+      :title "Selected Work — Desirable Solutions"
       :description "Filterable portfolio of humanitarian, commercial, and hybrid studio cases across Haiti and the diaspora."
     }
+    {:id "work-lakay-housing"     :path "/work/lakay-housing"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Lakay Housing — Portfolio // Desirable Solutions" :description "Trilingual shelter & family-reunification portal."}
+    {:id "work-bonjou-pay"        :path "/work/bonjou-pay"        :name "agency" :layout "agency" :schema-type "WebPage" :title "Bonjou Pay — Portfolio // Desirable Solutions" :description "Diaspora-to-merchant remittance identity and instant receipt micro-app."}
+    {:id "work-jacmel-biennale"   :path "/work/jacmel-biennale"   :name "agency" :layout "agency" :schema-type "WebPage" :title "Jacmel Papier-Mâché Archive — Portfolio // Desirable Solutions" :description "Living digital archive and exhibition wayfinding."}
+    {:id "work-cap-sante"         :path "/work/cap-sante"         :name "agency" :layout "agency" :schema-type "WebPage" :title "Cap-Haïtien Maternal Pulse — Portfolio // Desirable Solutions" :description "Visual triage cards and clinic locator."}
+    {:id "work-cayes-agro"        :path "/work/cayes-agro"        :name "agency" :layout "agency" :schema-type "WebPage" :title "Les Cayes Vetiver Co-op — Portfolio // Desirable Solutions" :description "Direct-trade export packaging and traceability ledger."}
+    {:id "work-diaspora-dispatch" :path "/work/diaspora-dispatch" :name "agency" :layout "agency" :schema-type "WebPage" :title "Atelier Solidarité Dispatch — Portfolio // Desirable Solutions" :description "Cross-border emergency communications kit."}
     {
       :id "atlas"
       :path "/atlas"
@@ -84,6 +90,10 @@
       :title "Legal & Case Governance — Desirable Solutions"
       :description "Master Services Agreement, sovereign IP assignment, multi-tenant Clerk isolation, and automated case start & closure terms."
     }
+    {:id "resources" :path "/resources" :name "agency" :layout "agency" :schema-type "WebPage" :title "Resources & Guides — Desirable Solutions" :description "EDN configuration guides, LOVE-UI templates, and agency onboarding handbooks."}
+    {:id "goals"     :path "/goals"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Agency Goals & Foundation Formula — Desirable Solutions" :description "Our 50% market-rate mission, sovereign infrastructure, and automated case formula."}
+    {:id "products"  :path "/products"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Products & Open-Core Tools — Desirable Solutions" :description "Cases CMS, LOVE-UI, and LOGOS-OS sovereign tooling."}
+    {:id "creators"  :path "/creators"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Creators & Architect — Desirable Solutions" :description "Meet the polymath systems studio behind Desirable Solutions."}
     {
       :id "humanitarian"
       :path "/humanitarian"
@@ -242,6 +252,9 @@
       :title "Client Account & Case CMS — Desirable Solutions"
       :description "Isolated Clerk-authenticated workspace for case management, invite acceptance, memorabilia receipts, and GitHub-backed CMS publishing."
     }
+    {:id "account-drkaitwhitcomb" :path "/account/drkaitwhitcomb" :name "agency" :layout "agency" :schema-type "WebPage" :title "Dr. Kait Whitcomb, LLC — Case Account // Desirable Solutions" :description "Isolated Clerk-protected case & CMS workspace for Dr. Kait Whitcomb, LLC."}
+    {:id "account-lakay-housing"  :path "/account/lakay-housing"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Lakay Housing — Case Account // Desirable Solutions" :description "Isolated Clerk-protected case & CMS workspace for Lakay Housing."}
+    {:id "account-bonjou-pay"     :path "/account/bonjou-pay"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Bonjou Pay — Case Account // Desirable Solutions" :description "Isolated Clerk-protected case & CMS workspace for Bonjou Pay."}
     {
       :id "account-plan"
       :path "/account/plan"

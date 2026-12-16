@@ -1,25 +1,36 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
+  BookOpen,
+  Briefcase,
   Check,
   Compass,
+  CreditCard,
+  FileText,
+  Globe,
+  HeartHandshake,
   Layers,
   Lock,
+  Package,
   Scale,
   ShieldCheck,
   Sparkles,
+  Target,
+  Users,
 } from 'lucide-react';
 import { loadModule } from '@/configs/loader';
 import { GenerativeCanvas } from '@/ui/agency/GenerativeCanvas';
-import { BuntingDivider, SpotlightCard, VeveRosette } from '@/ui/agency/Motifs';
+import { BuntingDivider, SpotlightCard } from '@/ui/agency/Motifs';
 import { HaitiAtlas } from '@/ui/agency/HaitiAtlas';
 import { ClerkPortalProvider } from '@/ui/agency/ClerkPortalProvider';
 import { IsolatedAccountWorkspace } from '@/ui/agency/IsolatedAccountWorkspace';
 import { ParallaxMediaLayer } from '@/ui/agency/ParallaxMediaLayer';
+import { AestheticCursor } from '@/ui/agency/AestheticCursor';
 import { LexiconStudio } from '@/ui/agency/LexiconStudio';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
 import { KineticHeadline, ShinyText } from '@/ui/agency/ReactBitsEffects';
-import { GlassBadge, GlassButton, GlassCard } from '@/ui/liquid-glass';
+import { GlassButton, GlassCard } from '@/ui/liquid-glass';
 import type { AgencyCase, AgencyProps, LocaleCode } from '@/ui/agency/types';
 
 interface AgencyScreenProps {
@@ -36,7 +47,10 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
   const [papTime, setPapTime] = useState('14:00 PAP');
 
   const t = conf.i18n[locale] || conf.i18n.en;
-  const isAccountRoute = routePath === '/account' || routePath === '/dashboard';
+  const isAccountRoute = routePath === '/account' || routePath === '/dashboard' || routePath.startsWith('/account/');
+  const claimantSlug = routePath.startsWith('/account/') ? routePath.replace('/account/', '').split('/')[0] : undefined;
+  const workSlug = routePath.startsWith('/work/') ? routePath.replace('/work/', '').split('/')[0] : undefined;
+  const activeWorkCase = workSlug ? conf.cases.find((c) => c.id === workSlug) : undefined;
 
   useEffect(() => {
     const updateClock = () => {
@@ -80,7 +94,8 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
     sectorFilter === 'all' ? conf.cases : conf.cases.filter((c) => c.sector === sectorFilter);
 
   return (
-    <div id="top" className="relative min-h-screen bg-[#050714] text-slate-100 pb-10">
+    <div id="top" className="relative min-h-screen bg-[#09090b] text-zinc-100 light:bg-[#fafafa] light:text-zinc-950 pb-10">
+      <AestheticCursor />
       <ParallaxMediaLayer />
 
       <div className="relative z-10">
@@ -89,15 +104,71 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
           activePath={routePath}
           locale={locale}
           onLocaleChange={setLocale}
-          papTime={papTime}
-          slotsOpen={conf.studio.slotsOpen}
         />
 
         {isAccountRoute ? (
           <main className="pb-20">
             <ClerkPortalProvider routePath={routePath}>
-              <IsolatedAccountWorkspace />
+              <div className="max-w-6xl mx-auto px-4 sm:px-8 pt-6 flex flex-wrap gap-2">
+                {[
+                  { slug: 'drkaitwhitcomb', label: 'Dr. Kait Whitcomb, LLC' },
+                  { slug: 'lakay-housing', label: 'Lakay Housing' },
+                  { slug: 'bonjou-pay', label: 'Bonjou Pay' },
+                ].map((c) => (
+                  <a
+                    key={c.slug}
+                    href={`/account/${c.slug}`}
+                    className={`px-3 py-1 rounded-full text-xs ds-mono border transition-colors ${
+                      claimantSlug === c.slug || (!claimantSlug && c.slug === 'drkaitwhitcomb')
+                        ? 'bg-[#2563eb] text-white border-[#2563eb]'
+                        : 'border-white/15 light:border-zinc-900/15 text-zinc-300 light:text-zinc-700 hover:border-[#2563eb]'
+                    }`}
+                  >
+                    /account/{c.slug}
+                  </a>
+                ))}
+              </div>
+              <IsolatedAccountWorkspace claimantSlug={claimantSlug} />
             </ClerkPortalProvider>
+          </main>
+        ) : activeWorkCase ? (
+          <main className="max-w-5xl mx-auto px-4 sm:px-8 py-14 space-y-8">
+            <a
+              href="/work"
+              className="inline-flex items-center gap-2 text-xs ds-mono text-zinc-400 light:text-zinc-600 hover:text-[#2563eb]"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              Back to Selected Work
+            </a>
+            <div className="rounded-3xl border border-white/15 light:border-zinc-900/15 bg-zinc-950/80 light:bg-white/90 overflow-hidden shadow-2xl">
+              <div className="h-64 relative">
+                <GenerativeCanvas shader={activeWorkCase.shader} palette={activeWorkCase.palette} />
+                <div className="absolute top-4 left-4 ds-mono text-xs px-3 py-1 rounded-full bg-zinc-950/80 text-white border border-white/15">
+                  {activeWorkCase.place} · {activeWorkCase.year}
+                </div>
+              </div>
+              <div className="p-8 space-y-5">
+                <h1 className="ds-display text-4xl sm:text-6xl text-white light:text-zinc-950">
+                  {activeWorkCase.title}
+                </h1>
+                <p className="text-base text-zinc-300 light:text-zinc-700 leading-relaxed">
+                  {activeWorkCase.summary}
+                </p>
+                <div className="rounded-2xl border border-[#2563eb]/30 bg-[#2563eb]/10 p-4 ds-mono text-xs text-[#2563eb]">
+                  {activeWorkCase.outcome}
+                </div>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {activeWorkCase.deliverables.map((d) => (
+                    <span
+                      key={d}
+                      className="px-3 py-1 rounded-full border border-white/15 light:border-zinc-900/15 text-xs ds-mono"
+                    >
+                      {d}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </main>
         ) : (
           <main>
@@ -267,13 +338,12 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                       </div>
                       <div className="pt-4 border-t border-white/10 flex items-center justify-between">
                         <span className="ds-mono text-[11px] text-[#16c7a8]">{c.outcome.split('·')[0]}</span>
-                        <button
-                          type="button"
-                          onClick={() => setSelectedCase(c)}
-                          className="text-xs ds-mono text-[#ffc21a] hover:underline cursor-pointer"
+                        <a
+                          href={`/work/${c.id}`}
+                          className="text-xs ds-mono text-[#2563eb] hover:underline"
                         >
-                          Inspect Brief →
-                        </button>
+                          Inspect Case →
+                        </a>
                       </div>
                     </div>
                   </SpotlightCard>
@@ -522,28 +592,62 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
           </main>
         )}
 
-        {/* Footer */}
-        <footer className="border-t border-white/10 bg-[#05071b]/90 py-16 px-4 sm:px-8">
-          <div className="max-w-7xl mx-auto">
-            <div className="ds-display text-4xl sm:text-6xl font-bold text-[#f1ead9] tracking-tight">
-              {conf.studio.footerGreeting}
+        {/* Taller Multi-Column Icon-Backed Footer + Big All-Caps Watermark */}
+        <footer className="border-t border-white/15 light:border-zinc-900/15 bg-zinc-950/95 light:bg-zinc-100/95 pt-20 pb-10 px-4 sm:px-8 overflow-hidden">
+          <div className="max-w-7xl mx-auto space-y-16">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-xs">
+              <div className="space-y-3">
+                <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Studio</div>
+                <ul className="space-y-2 text-zinc-200 light:text-zinc-800">
+                  <li><a href="/work" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Briefcase className="w-3.5 h-3.5 text-[#2563eb]" />Selected Work</a></li>
+                  <li><a href="/atlas" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Compass className="w-3.5 h-3.5 text-[#2563eb]" />Case Atlas</a></li>
+                  <li><a href="/humanitarian" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><HeartHandshake className="w-3.5 h-3.5 text-[#2563eb]" />Atelier Solidarité</a></li>
+                  <li><a href="/creators" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Users className="w-3.5 h-3.5 text-[#2563eb]" />Creators</a></li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Services &amp; Costs</div>
+                <ul className="space-y-2 text-zinc-200 light:text-zinc-800">
+                  <li><a href="/services" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Sparkles className="w-3.5 h-3.5 text-[#2563eb]" />Service Database</a></li>
+                  <li><a href="/pricing" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><CreditCard className="w-3.5 h-3.5 text-[#2563eb]" />50% Market Pricing</a></li>
+                  <li><a href="/lexicon" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><BookOpen className="w-3.5 h-3.5 text-[#2563eb]" />Design Lexicon (158)</a></li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Products &amp; Goals</div>
+                <ul className="space-y-2 text-zinc-200 light:text-zinc-800">
+                  <li><a href="/products" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Package className="w-3.5 h-3.5 text-[#2563eb]" />Products &amp; CMS</a></li>
+                  <li><a href="/goals" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Target className="w-3.5 h-3.5 text-[#2563eb]" />Foundation Goals</a></li>
+                  <li><a href="/resources" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><FileText className="w-3.5 h-3.5 text-[#2563eb]" />Resources &amp; Specs</a></li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Governance &amp; Map</div>
+                <ul className="space-y-2 text-zinc-200 light:text-zinc-800">
+                  <li><a href="/legal" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Scale className="w-3.5 h-3.5 text-[#2563eb]" />Legal &amp; MSA</a></li>
+                  <li><a href="/sitemap" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Globe className="w-3.5 h-3.5 text-[#2563eb]" />Full Sitemap</a></li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <div className="ds-mono uppercase tracking-widest text-zinc-400 light:text-zinc-600">Isolated Account</div>
+                <ul className="space-y-2 text-zinc-200 light:text-zinc-800">
+                  <li><a href="/account" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Lock className="w-3.5 h-3.5 text-[#2563eb]" />Client Portal</a></li>
+                  <li><a href="/account/drkaitwhitcomb" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><ShieldCheck className="w-3.5 h-3.5 text-[#2563eb]" />Dr. Kait Whitcomb</a></li>
+                </ul>
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 pt-8 border-t border-white/10 text-xs ds-mono text-slate-400">
-              <div>
-                <div className="text-white font-semibold">{conf.studio.name}</div>
-                <div className="mt-1">{conf.studio.locations}</div>
-              </div>
-              <div>
-                <div className="text-white font-semibold">Response SLA</div>
-                <div className="mt-1">{conf.studio.responseSla}</div>
-              </div>
-              <div className="flex flex-wrap gap-4 sm:justify-end items-start">
-                <a href="/work" className="hover:text-[#ffc21a]">Work</a>
-                <a href="/services" className="hover:text-[#ffc21a]">Services</a>
-                <a href="/pricing" className="hover:text-[#ffc21a]">Pricing</a>
-                <a href="/legal" className="hover:text-[#ffc21a]">Legal</a>
-                <a href="/account" className="text-[#ffc21a] hover:underline">Client Account</a>
-              </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10 light:border-zinc-900/10 text-xs ds-mono text-zinc-400 light:text-zinc-600">
+              <span>{conf.studio.name} · {conf.studio.locations}</span>
+              <span>{conf.studio.responseSla} · {papTime}</span>
+            </div>
+
+            {/* Big All-Caps Brand Watermark */}
+            <div
+              aria-hidden="true"
+              className="select-none text-center ds-display uppercase tracking-[0.06em] leading-[0.86] text-[clamp(2.4rem,9vw,8.5rem)] text-white/[0.06] light:text-zinc-950/[0.06] pt-4"
+            >
+              DESIRABLE SOLUTIONS
             </div>
           </div>
         </footer>

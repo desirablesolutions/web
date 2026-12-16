@@ -81,7 +81,7 @@ export const ParallaxMediaLayer: React.FC = () => {
 
       {/* Full-bleed Earth & Topographic Contours Parallax Background */}
       <div
-        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#050714]"
+        className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#09090b] light:bg-[#fafafa]"
         aria-hidden="true"
       >
         <picture>
@@ -91,18 +91,17 @@ export const ParallaxMediaLayer: React.FC = () => {
             alt=""
             loading="eager"
             decoding="async"
-            className="w-full h-[122vh] object-cover object-center opacity-55 will-change-transform"
+            className="w-full h-[122vh] object-cover object-center opacity-40 light:opacity-15 will-change-transform"
             style={{
               transform: `translate3d(0, ${-bgShift}px, 0) scale(1.06)`,
             }}
           />
         </picture>
-        {/* Editorial obsidian vignette for high-contrast broadsheet legibility */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 light:hidden"
           style={{
             background:
-              'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(7, 10, 38, 0.35) 0%, rgba(5, 7, 20, 0.84) 72%, rgba(5, 7, 20, 0.96) 100%)',
+              'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.86) 72%, rgba(9, 9, 11, 0.98) 100%)',
           }}
         />
       </div>
@@ -110,7 +109,7 @@ export const ParallaxMediaLayer: React.FC = () => {
       {/* Top Sticky Theme-Compliant SVG Sprite Parallax Ribbon */}
       <div
         aria-hidden="true"
-        className="fixed top-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-[#ffc21a]/75 light:text-[#804fb7]/75"
+        className="fixed top-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-zinc-400/50 light:text-zinc-700/40"
       >
         <svg
           className="w-[115%] h-full -ml-[7.5%] will-change-transform"
@@ -123,7 +122,7 @@ export const ParallaxMediaLayer: React.FC = () => {
       {/* Bottom Sticky Theme-Compliant SVG Sprite Parallax Ribbon + Reading Progress */}
       <div
         aria-hidden="true"
-        className="fixed bottom-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-[#ffc21a]/70 light:text-[#804fb7]/70"
+        className="fixed bottom-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-zinc-400/45 light:text-zinc-700/35"
       >
         <svg
           className="w-[115%] h-full -ml-[7.5%] rotate-180 will-change-transform"
@@ -132,7 +131,7 @@ export const ParallaxMediaLayer: React.FC = () => {
           <use href="#ds-contour-rule" />
         </svg>
         <div
-          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#ffc21a] via-[#f1ead9] to-[#16c7a8] transition-[width] duration-100"
+          className="absolute bottom-0 left-0 h-[2px] bg-[#2563eb] transition-[width] duration-100"
           style={{ width: `${Math.round(scrollPct * 100)}%` }}
         />
       </div>
