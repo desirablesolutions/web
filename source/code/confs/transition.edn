@@ -1,0 +1,85 @@
+{
+  :props {
+    :transition {
+      :cols 7
+      :rows 7
+      :duration-ms 444
+      :label "#[var:brand:dotted]"
+      :sublabel "Compiling..."
+      :prefix ""
+    }
+    :morph-paths {
+      :initial "M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z"
+      :mid "M 0 0 L 100 0 L 100 72 Q 50 108 0 72 Z"
+      :final "M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z"
+    }
+    :palette {
+      :cells ["#a9abb6" "#082f49" "#[var:colors:slate-deep]" "#b952d8d5" "#042f2e"]
+      :stroke "rgba(56,189,248,0.18)"
+      :stroke-width 0.05
+    }
+    :grid {
+      :cell-padding 0.18
+      :stagger-max 0.14
+      :jitter-modulus 10
+      :jitter-scale 0.06
+    }
+    :filter {
+      :morph-radius 2.5
+      :turbulence-type "fractalNoise"
+      :turbulence-frequency 0.08
+      :turbulence-octaves 1
+      :displacement-scale 10
+      :x-channel-selector "R"
+      :y-channel-selector "G"
+    }
+    :motion {
+      :path-duration 0.28
+      :cell-duration 0.18
+      :badge-duration 0.22
+      :exit-fade-duration 0.14
+      :navigate-delay-ms 230
+      :path-ease [0.22 1 0.36 1]
+      :cell-ease [0.16 1 0.3 1]
+      :badge-ease "easeOut"
+    }
+    :gradient {
+      :from "#[var:colors:void]"
+      :from-opacity 0.96
+      :mid "#083344"
+      :mid-opacity 0.92
+      :to "#[var:colors:void]"
+      :to-opacity 0.96
+    }
+  }
+  :schema {
+    :transition {
+      :type "object"
+    }
+    :morph-paths {
+      :type "object"
+    }
+    :palette {
+      :type "object"
+    }
+    :grid {
+      :type "object"
+    }
+    :filter {
+      :type "object"
+    }
+    :motion {
+      :type "object"
+    }
+    :gradient {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "transition"
+    :api {
+      :retrieve {}
+    }
+  }
+}

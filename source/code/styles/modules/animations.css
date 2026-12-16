@@ -1,0 +1,277 @@
+/* Scroll-Driven Organic Blur and Float In Animations */
+.scroll-reveal {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, filter, transform;
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  filter: blur(0px);
+  transform: translateY(0) scale(1);
+}
+
+@keyframes rainbowBorder {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+.animate-rainbow {
+  animation: rainbowBorder 12s linear infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(3deg); }
+}
+
+@keyframes floatMedium {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-24px) rotate(-4deg); }
+}
+
+@keyframes floatFast {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatMedium 6s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: floatFast 4.5s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 16s linear infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes magicFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* ── Graceful Text-Only Locale Switch Fade ──────────────────────────
+   Signifies a language change by softly fading text elements only while
+   keeping backgrounds, glass panels, and WebGL/canvas layers completely steady. */
+@keyframes localeTextFade {
+  0% { opacity: 1; }
+  40% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+
+html[data-locale-transition="true"] h1,
+html[data-locale-transition="true"] h2,
+html[data-locale-transition="true"] h3,
+html[data-locale-transition="true"] h4,
+html[data-locale-transition="true"] h5,
+html[data-locale-transition="true"] h6,
+html[data-locale-transition="true"] p,
+html[data-locale-transition="true"] span,
+html[data-locale-transition="true"] a,
+html[data-locale-transition="true"] button,
+html[data-locale-transition="true"] li,
+html[data-locale-transition="true"] td,
+html[data-locale-transition="true"] th,
+html[data-locale-transition="true"] label,
+html[data-locale-transition="true"] blockquote {
+  animation: localeTextFade 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-locale-transition="true"] * {
+    animation: none !important;
+  }
+}
+
+/* ── Mobile sidebar slide-in ────────────────────────────────────────
+   Used by components/navigation/MobileSidebar.tsx. Kept transform-only so it
+   stays on the compositor and never triggers layout. */
+@keyframes slideInRight {
+  from { transform: translate3d(100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fadeInScrim {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*='animate-[slideInRight'],
+  [class*='animate-[fadeIn'],
+  .animate-star-breathe,
+  .animate-star-corona,
+  .animate-star-rays,
+  .animate-cosmic-float-1,
+  .animate-cosmic-float-2,
+  .animate-cosmic-float-3,
+  .animate-cosmic-spin-slow {
+    animation: none !important;
+  }
+}
+
+/* ── Living Star Triquetra Hardware Compositor Keyframes ── */
+@keyframes livingStarBreathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.06) rotate(3.5deg);
+  }
+}
+
+@keyframes livingStarCorona {
+  0%, 100% {
+    transform: scale(1.15);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.26);
+    opacity: 0.55;
+  }
+}
+
+@keyframes livingStarRays {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-star-breathe {
+  animation: livingStarBreathe 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-star-corona {
+  animation: livingStarCorona 4.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-star-rays {
+  animation: livingStarRays 36s linear infinite;
+  will-change: transform;
+}
+
+/* ── Cosmic Floating Vector Bounce & Levitation ── */
+@keyframes cosmicFloatBob1 {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg) scale(1);
+  }
+  33% {
+    transform: translate3d(8px, -20px, 0) rotate(3deg) scale(1.025);
+  }
+  66% {
+    transform: translate3d(-6px, 14px, 0) rotate(-2.5deg) scale(0.975);
+  }
+}
+
+@keyframes cosmicFloatBob2 {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translate3d(-10px, 18px, 0) rotate(-3.5deg) scale(0.97);
+  }
+  70% {
+    transform: translate3d(8px, -22px, 0) rotate(4deg) scale(1.035);
+  }
+}
+
+@keyframes cosmicFloatBob3 {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg) scale(1);
+  }
+  45% {
+    transform: translate3d(12px, -26px, 0) rotate(-4.5deg) scale(1.04);
+  }
+  80% {
+    transform: translate3d(-8px, 12px, 0) rotate(2deg) scale(0.98);
+  }
+}
+
+@keyframes cosmicSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-cosmic-float-1 {
+  animation: cosmicFloatBob1 11s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-cosmic-float-2 {
+  animation: cosmicFloatBob2 15s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-cosmic-float-3 {
+  animation: cosmicFloatBob3 19s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  will-change: transform;
+}
+
+.animate-cosmic-spin-slow {
+  animation: cosmicSpinSlow 48s linear infinite;
+  will-change: transform;
+}
+
+
+/* ── Hero floating widgets: 3D hover tilt (compositor-only) ── */
+.hero-widget {
+  perspective: 900px;
+}
+
+.hero-widget-card {
+  transform-style: preserve-3d;
+  transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.hero-widget:hover .hero-widget-card,
+.hero-widget:focus-within .hero-widget-card {
+  transform: rotateX(var(--rx, -10deg)) rotateY(var(--ry, 22deg)) translateZ(24px) scale(1.06);
+  filter: drop-shadow(0 18px 28px rgba(56, 189, 248, 0.28));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-widget-card {
+    transition: none;
+  }
+  .hero-widget:hover .hero-widget-card {
+    transform: none;
+  }
+}

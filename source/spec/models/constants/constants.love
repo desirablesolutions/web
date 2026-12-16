@@ -1,0 +1,9 @@
+[#constant brand]
+@:: [:brand 
+  [:colors [<::color[hex] #804FB7>
+            <::color #360D91>
+            <::color #C999B4>]
+            <::color #3E7F60>
+            <::color #6C123F>
+            <::color #FFACEC>
+            <::color #E9E9E7>]]

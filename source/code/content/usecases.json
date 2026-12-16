@@ -1,0 +1,52 @@
+{
+  "cases": [
+    {
+      "slug": "pkm",
+      "code": "UC-01",
+      "title": "Personal Knowledge & Research (PKM)",
+      "replaces": "Obsidian · Notion · Roam · Evernote",
+      "summary": "Build a permanent, ad-free, offline-first knowledge graph anchored to verified primary citations — owned locally for life.",
+      "workflows": [
+        "Link notes, PDFs, and citations into a Peircean truth DAG with zero cloud rent.",
+        "Sync study graphs peer-to-peer over local Wi-Fi or encrypted URI channels.",
+        "Export clean Markdown/EDN anytime with zero vendor lock-in."
+      ]
+    },
+    {
+      "slug": "crm-ops",
+      "code": "UC-02",
+      "title": "Cooperative CRM & Business Operations",
+      "replaces": "Salesforce · HubSpot · Monday · Asana · Jira",
+      "summary": "Run small businesses, worker co-ops, and mutual-aid teams on deterministic local-first CRDT boards and Contracts of Desire.",
+      "workflows": [
+        "Replace $150/seat CRM tolls with consent-gated patron & partner URI channels.",
+        "Track tasks, inventory, and double-entry mutual credit in one unified workspace.",
+        "Keep 100% of customer and operational data on your own hardware."
+      ]
+    },
+    {
+      "slug": "office-suite",
+      "code": "UC-03",
+      "title": "Sovereign Workspace & Family Mainframe",
+      "replaces": "Google Workspace · Microsoft 365 · Apple iCloud · Dropbox",
+      "summary": "Host docs, photos, family archives, and private local AI on a solar-powered LOGOS Home Mainframe with zero monthly cloud rent.",
+      "workflows": [
+        "Collaborate on encrypted docs and spreadsheets across family or team devices.",
+        "Back up generations of photos and medical records to your own solar-powered node.",
+        "Eliminate surveillance telemetry from daily writing, mail, and calendars."
+      ]
+    },
+    {
+      "slug": "crisis-mesh",
+      "code": "UC-04",
+      "title": "Offline Crisis & Human-Rights Coordination",
+      "replaces": "WhatsApp · Slack · Centralized Aid Portals",
+      "summary": "Coordinate neighborhood watch, clinic triage, and safe transit corridors even during total telecom and power grid blackouts.",
+      "workflows": [
+        "Relay encrypted alerts over LoRa and Wi-Fi Direct with zero cell towers.",
+        "Sign and timestamp civilian witness documentation locally against erasure.",
+        "Balance neighborhood solar micro-grid power and water points transparently."
+      ]
+    }
+  ]
+}

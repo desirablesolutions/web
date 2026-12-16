@@ -1,0 +1,253 @@
+{
+  :props {
+    :globals {
+      :container "max-w-6xl mx-auto px-4 sm:px-6"
+      :container-wide "max-w-7xl mx-auto px-4 sm:px-6"
+      :panel "rounded-2xl surface backdrop-blur-xl border border-slate-700/70"
+      :card "rounded-2xl surface backdrop-blur-lg border border-slate-700/60 hover:border-slate-400/50 transition-all duration-200"
+      :badge-pill "inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/85 surface light:bg-slate-100/95 border border-slate-600/50 text-slate-200 font-mono text-[11px] uppercase tracking-[0.16em]"
+      :display-h1 "font-['Cinzel',serif] text-3xl sm:text-5xl lg:text-[3.75rem] font-black tracking-tight text-slate-100 leading-[1.04]"
+      :display-h2 "font-['Cinzel',serif] text-2xl sm:text-3xl font-bold tracking-tight text-slate-100 leading-[1.12]"
+      :prose-lead "font-serif text-base sm:text-lg text-slate-300 leading-relaxed"
+      :mono-meta "font-mono text-[11px] uppercase tracking-wider text-slate-400"
+      :btn-primary "inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-100 text-slate-950 font-mono text-xs font-bold uppercase tracking-wider hover:bg-white active:translate-y-px transition-all cursor-pointer"
+      :btn-ghost "inline-flex items-center gap-2 px-5 py-2.5 rounded-xl surface border border-slate-700/75 hover:border-slate-400/60 text-slate-200 hover:text-white font-mono text-xs uppercase tracking-wider transition-all cursor-pointer"
+      :filter-bar "px-4 py-2.5 rounded-2xl surface backdrop-blur-xl border border-slate-700/70"
+    }
+    :views {
+      :hero {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16"
+        :shell "relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16"
+        :accent "from-cyan-300 via-sky-200 to-amber-300"
+      }
+      :story {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :shell "relative max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :accent "from-cyan-400 to-amber-300"
+      }
+      :features {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :shell "relative max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :accent "from-cyan-300 via-sky-200 to-amber-300"
+      }
+      :pricing {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :shell "relative max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :accent "from-amber-300 to-cyan-300"
+      }
+      :testimonials {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :shell "relative max-w-6xl mx-auto px-4 sm:px-6 py-16"
+        :accent "from-cyan-300 to-amber-300"
+      }
+      :faq {
+        :outer "relative w-full"
+        :inner "max-w-5xl mx-auto px-4 sm:px-6 py-16"
+        :shell "relative max-w-5xl mx-auto px-4 sm:px-6 py-16"
+        :accent "from-cyan-300 to-sky-200"
+      }
+      :about {
+        :outer "relative w-full"
+        :inner "max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-24"
+        :shell "max-w-5xl mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-24"
+        :accent "from-cyan-300 to-amber-300"
+      }
+      :architecture {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-sky-200 to-indigo-300"
+      }
+      :economy {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24 relative"
+        :accent "from-amber-300 via-rose-300 to-cyan-300"
+      }
+      :updates {
+        :outer "relative w-full"
+        :inner "max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-sky-200 to-amber-300"
+      }
+      :manifesto {
+        :outer "relative w-full"
+        :inner "max-w-4xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-4xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-rose-300 via-amber-300 to-cyan-300"
+      }
+      :journal {
+        :outer "relative w-full"
+        :inner "max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-sky-200 to-amber-300"
+      }
+      :account {
+        :outer "relative w-full"
+        :inner "max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 to-amber-300"
+      }
+      :quotes {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-amber-300 via-rose-300 to-cyan-300"
+      }
+      :git {
+        :outer "relative w-full"
+        :inner "max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-7xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :org-shell "max-w-5xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 to-emerald-300"
+      }
+      :theory {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-sky-200 to-amber-300"
+      }
+      :world {
+        :outer "relative w-full"
+        :inner "pt-4 sm:pt-6 pb-24"
+        :shell "pt-4 sm:pt-6 pb-24"
+        :header-shell "max-w-6xl mx-auto px-4 sm:px-6"
+        :accent "from-rose-400 via-amber-300 to-cyan-300"
+      }
+      :roles {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-slate-100 via-cyan-300 to-amber-300"
+      }
+      :merch {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-400 via-amber-300 to-rose-400"
+      }
+      :governance {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-emerald-300 to-amber-300"
+      }
+      :competitors {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-rose-400 via-amber-300 to-cyan-300"
+      }
+      :usecases {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-sky-200 to-emerald-300"
+      }
+      :action {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-rose-400 via-amber-300 to-emerald-300"
+      }
+      :sectors {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-purple-300 to-amber-300"
+      }
+      :agents {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-emerald-300 to-amber-300"
+      }
+      :platform {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-300 via-sky-200 to-amber-300"
+      }
+      :contributors {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-400 via-emerald-300 to-amber-300"
+      }
+      :brand {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-400 via-purple-300 to-amber-300"
+      }
+      :media {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-400 via-amber-300 to-rose-400"
+      }
+      :roadmap {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-400 via-purple-300 to-amber-300"
+      }
+      :funding {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-emerald-400 via-cyan-300 to-amber-300"
+      }
+      :finance {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-cyan-400 via-emerald-300 to-amber-300"
+      }
+      :movement {
+        :outer "relative w-full"
+        :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :shell "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+        :accent "from-rose-400 via-amber-300 to-cyan-300"
+      }
+      :header {
+        :outer "px-3 sm:px-6 transition-all duration-300"
+        :inner "rounded-full surface backdrop-blur-2xl border border-cyan-500/30"
+        :shell "sticky z-header inset-x-0 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300"
+        :accent "border-cyan-500/30"
+      }
+      :footer {
+        :outer "pt-20 pb-10 border-t border-slate-800/80"
+        :inner "max-w-7xl mx-auto px-4 sm:px-6"
+        :shell "relative pt-20 pb-12 overflow-hidden z-20 border-t border-slate-800/80"
+        :accent "border-cyan-500/20"
+      }
+      :banner {
+        :outer "px-2 sm:px-4"
+        :inner "rounded-full surface border border-rose-500/45"
+        :shell "sticky top-2 sm:top-3 inset-x-0 z-banner flex justify-center px-2 sm:px-4 pointer-events-none"
+        :accent "border-rose-500/45"
+      }
+    }
+  }
+  :schema {
+    :globals {
+      :type "object"
+    }
+    :views {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "styles"
+    :api {
+      :retrieve {}
+    }
+  }
+}

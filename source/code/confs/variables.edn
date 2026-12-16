@@ -1,0 +1,60 @@
+{
+  :brand {
+    :name "Desirable Solutions"
+    :dotted "D.E.S.I.R.A.B.L.E"
+    :author "Desirable Solutions"
+    :organization "Desirable Solutions"
+    :handle "@desirablesolutions"
+    :version "DS-v1.0.0"
+    :kernel-arch "SOLIDARITE"
+    :tagline "Design that answers the call."
+    :title "Desirable Solutions — Studio & Case Portal"
+    :description "A creative studio for brands, institutions and humanitarian work. Every project is a case, tracked with care from first hello to last handover."
+  }
+  :urls {
+    :site "https://desirablesolutions.com"
+    :space "https://portal.desirablesolutions.com"
+    :gofundme "https://desirablesolutions.com/humanitarian"
+    :github "https://github.com/desirablesolutions"
+    :twitter "https://x.com/desirablesol"
+    :youtube "https://youtube.com/@desirablesolutions"
+    :discord "https://discord.gg/desirablesolutions"
+    :linkedin "https://linkedin.com/company/desirable-solutions"
+    :same-as ["https://desirablesolutions.com" "https://github.com/desirablesolutions" "https://linkedin.com/company/desirable-solutions"]
+  }
+  :paths {
+    :home "/"
+    :work "/work"
+    :atlas "/atlas"
+    :services "/services"
+    :humanitarian "/humanitarian"
+    :register "/register"
+    :portal "/portal"
+    :about "/about"
+    :architecture "/architecture"
+    :economy "/economy"
+    :updates "/updates"
+    :manifesto "/manifesto"
+    :journal "/journal"
+    :quotes "/quotes"
+    :git "/git"
+    :theory "/theory"
+    :world "/world"
+    :roles "/roles"
+    :sitemap "/sitemap"
+  }
+  :media {
+    :logo "/assets/logos.svg"
+    :logo-2x "/assets/logos.2x.png"
+    :chopin "/assets/sounds/chopin-9.wav"
+  }
+  :colors {
+    :cyan "#16c7a8"
+    :slate-deep "#0d1340"
+    :void "#070a26"
+    :blue "#2a45ff"
+    :red "#ec1c40"
+    :gold "#ffc21a"
+    :bone "#f1ead9"
+  }
+}

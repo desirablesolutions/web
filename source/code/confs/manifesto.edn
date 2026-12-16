@@ -1,0 +1,78 @@
+{
+  :props {
+          :badge "MY PEACE TREATISE"
+          :title-lead "A"
+          :title-accent "Manifesto"
+          :subtitle "Why a cognitive operating system and a celestial micro-universe were coded from pure love to preserve a single human life."
+          :epoch "OCTOBER 2026"
+          :author "AREPO DESIRE"
+          :status "STATUS: DRAFT"
+          :cta-title "For Posterity"
+          :cta-subtitle "This manifesto is gnite a star beacon in the Galaxy o"
+          :items [
+                  {
+                   :num "I"
+                   :title " Locality"
+                   :principle "Compute belongs to the user, not the server."
+                   :description "Cognitive state, thoughts, queries, and intents must remain strictly local. No telemetry, no centralized harvesting, no middleman surveillance."
+                   }
+                  {
+                   :num "II"
+                   :title " Navigation"
+                   :principle "Solve backwards from authentic human vitality."
+                   :description "A tool must not maximize time spent inside itself; it must maximize the depth, beauty, and sovereignty of the human life outside itself."
+                   }
+                  {
+                   :num "III"
+                   :title "Dopamine "
+                   :principle "Eradicate infinite loops and variable rewards."
+                   :description "Slot-machine feeds and algorithmic engagement hooks are hostile cognitive pollutants. LOGOS-OS is structured as clear, intentional, bounded manifolds."
+                   }
+                  {
+                   :num "IV"
+                   :title "Preservation"
+                   :principle "Technology has no meaning without the human heart."
+                   :description "Every byte of this architecture was built in the shadow of medical vulnerability. We do not code for valuations; we code to keep each other alive."
+                   }
+                  ]
+          }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :epoch {
+      :type "text"
+    }
+    :author {
+      :type "text"
+    }
+    :status {
+      :type "text"
+    }
+    :cta-title {
+      :type "text"
+    }
+    :cta-subtitle {
+      :type "text"
+    }
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "manifesto"
+    :api {
+      :retrieve {}
+    }
+  }
+}

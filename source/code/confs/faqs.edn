@@ -1,0 +1,60 @@
+{
+  :props {
+    :items [
+      {
+        :id "faq-1"
+        :category "getting-started"
+        :question "What are Logio-Ontic Observables?"
+        :answer "Logio-Ontic Observables are vectorized information primitives that bridge raw sensory/computational inputs with structured ontological meaning. Instead of treating text or files as dumb static bytes, LOGOS treats every object as an active coordinate in a semantic state manifold."
+      }
+      {
+        :id "faq-2"
+        :category "getting-started"
+        :question "How quickly can I get started?"
+        :answer "You can calibrate your first cognitive node in under 60 seconds. Simply launch the web application, import your initial data streams via natural language command, and watch the teleological graph self-organize."
+      }
+      {
+        :id "faq-3"
+        :category "getting-started"
+        :question "What is Teleomata Planning?"
+        :answer "Teleomata is our cybernetic goal-first planner. Rather than forcing you to manually micromanage tasks forward through time, it computes the backward gradient from your desired future state, generating optimal daily geodesics."
+      }
+      {
+        :id "faq-4"
+        :category "connected-minds"
+        :question "How does the Economy of Desires work?"
+        :answer "The Economy of Desires balances cognitive supply and collective attention. It prevents attention cannibalization by prioritizing serotonergic long-term alignment over dopaminergic distraction, allocating compute based on mutual teleological convergence."
+      }
+      {
+        :id "faq-5"
+        :category "connected-minds"
+        :question "Can I connect with other minds for shared goals?"
+        :answer "Yes. Through the Value Alignment Protocol, multiple autonomous nodes can link their state trees into an encrypted cognitive mesh, achieving real-time cryptographic consensus without centralized intermediaries."
+      }
+      {
+        :id "faq-6"
+        :category "technical"
+        :question "How does Command Language work?"
+        :answer "Command Language compiles natural linguistic syntax into formal Turing transforms (L(P*)). It treats grammatical parts of speech as semantic operators, giving natural speech the deterministic guarantees of formal code."
+      }
+      {
+        :id "faq-7"
+        :category "technical"
+        :question "Is LOGOS security robust for my data?"
+        :answer "Absolute sovereignty is fundamental to our design. All thoughts, observables, and telemetry are end-to-end encrypted with zero-knowledge keys and archived to content-addressable storage. Only you hold the decryption secrets."
+      }
+    ]
+  }
+  :schema {
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "faqs"
+    :api {
+      :retrieve {}
+    }
+  }
+}

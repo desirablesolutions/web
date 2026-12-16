@@ -1,0 +1,76 @@
+/*
+ * NO-WRAP POLICY
+ * --------------
+ * LOGOS is a HUD-heavy, terminal-aesthetic interface. Labels, badges, nav
+ * items, stat readouts and button copy are treated as single visual tokens:
+ * they must never break onto a second line, at any viewport width.
+ *
+ * This is scoped to UI chrome. Long-form article prose (.prose / <p> inside
+ * articles) is deliberately EXCLUDED so blog copy stays readable instead of
+ * running off the right edge of the screen.
+ */
+
+/* 1. Responsive default: text wraps naturally. */
+html {
+  white-space: normal;
+}
+
+/* 2. Re-enable wrapping for headings and prose */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+figcaption {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* 3. Explicitly opt long-form copy back in */
+.prose p,
+.prose li,
+.prose blockquote,
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+/* 4. Anything that legitimately holds running text opts in with this class. */
+.wrap-text {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* 5. Chrome tokens: where wrapping WOULD happen, clip gracefully instead of
+      ever showing a second line. */
+.truncate-token {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* 6. Buttons / badges / inline tokens that must stay on one line */
+.badge-nowrap,
+.chip-nowrap {
+  white-space: nowrap;
+}
+
+/* 8. Prevent long unbroken strings (URLs, hashes, ids) from forcing the page
+      wider than the viewport while still allowing prose to wrap elsewhere. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}

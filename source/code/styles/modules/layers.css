@@ -1,0 +1,45 @@
+/**
+ * LAYER SYSTEM — the app's single stacking ladder.
+ * -----------------------------------------------
+ * One order of magnitude per responsibility; never invent ad-hoc `z-[N]`
+ * values in views again. NOTE on stacking contexts: the mobile sidebar renders
+ * INSIDE the header element, so it rides the header's context — the ladder is
+ * therefore arranged so `banner < header` guarantees the sidebar (any child of
+ * chrome) always paints above the banner without hoisting.
+ *
+ *   z-decor   10   in-flow decor above the canvas (glass overlay, art fields)
+ *   z-rail    20   fixed navigation rail (scroll rail, waypoints)
+ *   z-banner  30   announcement banner (always UNDER chrome/sidebars)
+ *   z-header  40   navbar chrome — the ceiling for everything inside it
+ *   z-plate   50   dropdown plates *inside* chrome (lang, profile, sidebar)
+ *   z-hud     55   fixed HUD readouts (scroll progress scanline)
+ *   z-overlay 70   full-viewport app veils (page transition morph)
+ */
+
+@utility z-decor {
+  z-index: 10;
+}
+
+@utility z-rail {
+  z-index: 20;
+}
+
+@utility z-banner {
+  z-index: 30;
+}
+
+@utility z-header {
+  z-index: 40;
+}
+
+@utility z-plate {
+  z-index: 50;
+}
+
+@utility z-hud {
+  z-index: 55;
+}
+
+@utility z-overlay {
+  z-index: 70;
+}

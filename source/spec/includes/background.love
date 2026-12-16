@@ -1,0 +1,17 @@
+@Namespace[spec:includes:background]
+
+[#include background
+ [:intent <::text Deep celestial space stack with parallax vector field, ambient galaxy canvas, dust overlay, and triquetra watermark.>]
+ [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/ui/background.astro>]
+ [:config <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/confs/vectorfield.edn>]]
+
+@::model:schema :: [
+    :ambient Boolean
+    :layers List[:id :src :depth :opacity]
+    :watermark [:src :alt :rotation-speed :pulse-speed]
+]
+
+@::data :: [
+    :adapter "edn"
+    :module "vectorfield"
+]

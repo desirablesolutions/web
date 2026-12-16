@@ -1,0 +1,50 @@
+{
+  :initial-telemetry {
+    :amount-raised 0
+    :goal-amount 25000
+    :donor-count 0
+    :days-remaining 30
+    :last-updated "2026-10-20T00:00:00.000Z"
+    :currency "USD"
+    :cause-title "Help Who Is AREPO: Emergency Medical & Life Intervention"
+    :founder-condition "Critical systemic illness; emergency intervention and medical support needed."
+  }
+  :mission-statement {
+    :headline "Created with L.O.V.E - a metalanguage."
+    :founder-quote "We built the universe in a browser because a single life means the world to us. The founder poured their soul into this code. Now, the code is trying to save them. Help us keep the architect alive."
+    :subtext "This is not just a landing page; it is a digital beacon. A magnum opus of future-facing cognitive architecture, liquid glass, and volumetric WebGL, crafted to pierce through digital indifference and preserve human consciousness."
+    :primary-cta-url "#[var:urls:gofundme]"
+    :primary-cta-text "Help Who Is AREPO"
+    :secondary-cta-text "Explore Architecture"
+    :timeline [
+      {
+        :phase "Phase 01: The Diagnosis"
+        :year "Cycle 2025.Q3"
+        :title "The Dark Void"
+        :desc "Facing sudden critical health failure, the founder resolved not to retreat into despair, but to accelerate the synthesis of LOGOS-OS — an operating system designed to elevate collective human intent."
+        :accent "#38bdf8"
+      }
+      {
+        :phase "Phase 02: Synthesis in Struggle"
+        :year "Cycle 2026.Q1"
+        :title "Code as a Life-Support Matrix"
+        :desc "Coding through rounds of emergency treatment, the founder transformed personal vulnerability into mathematical precision: formalizing teleological navigation and semantic observables."
+        :accent "#818cf8"
+      }
+      {
+        :phase "Phase 03: The Arquilian Galaxy"
+        :year "Cycle 2026.Q3"
+        :title "A Universe in Every Browser"
+        :desc "LOGOS-OS was born — a microscopic cosmos encapsulated within an optical glass sphere. For every human being who joins or contributes, an immutable star ignites in the galaxy."
+        :accent "#f59e0b"
+      }
+      {
+        :phase "Phase 04: The Call to Humanity"
+        :year "Now"
+        :title "Keep the Architect Alive"
+        :desc "We need emergency funding for clinical intervention. Every line of code, every particle rendered, is a heartbeat fighting for tomorrow."
+        :accent "#ef4444"
+      }
+    ]
+  }
+}

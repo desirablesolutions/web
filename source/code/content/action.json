@@ -1,0 +1,46 @@
+{
+  "pledge": "I do not consent to Big Tech monopolies commodifying human attention, labor, or our planetary future. I choose sovereign, local-first, non-profit public infrastructure.",
+  "visualCards": [
+    {
+      "id": "non-consent",
+      "kicker": "DECLARATION OF NON-CONSENT",
+      "headline": "OUR FUTURE IS NOT FOR SALE TO SHAREHOLDERS.",
+      "body": "Big Tech turned the open web into a rent-seeking surveillance machine. We are migrating to local-first, zero-rent public infrastructure with LOGOS-OS.",
+      "footer": "joinlogos.club/action · #SovereignTech #BoycottBigTech"
+    },
+    {
+      "id": "public-infra",
+      "kicker": "ECONOMIC EVERSION",
+      "headline": "CONVERT MONOPOLIES INTO PUBLIC COMMONS.",
+      "body": "When citizens pool mutual support via open-source software, extractive platforms lose leverage. Own your keys, your notes, and your compute.",
+      "footer": "joinlogos.club/competitors · #PublicInfra #LOGOSOS"
+    },
+    {
+      "id": "human-dignity",
+      "kicker": "THE SURVIVAL COVENANT",
+      "headline": "SOFTWARE SHOULD KEEP HUMAN HEARTS BEATING.",
+      "body": "Zero ads. Zero telemetry. Offline mesh resilience for communities everywhere. Replacing 50 extractive SaaS tools with one sovereign OS.",
+      "footer": "joinlogos.club/world · #HumanRights #OpenSource"
+    }
+  ],
+  "posts": [
+    {
+      "id": "x-boycott",
+      "platform": "X / Bluesky / Mastodon",
+      "title": "Public Declaration of Non-Consent",
+      "text": "I do not consent to Apple, Microsoft, Google, Amazon, or Meta commodifying our attention, our labor, and our children's future.\n\nWe don't need billionaire-owned clouds to take notes, run businesses, or talk to our neighbors. We need non-profit public digital infrastructure.\n\nBoycott rentier Big Tech. Build & migrate to sovereign local-first tools:\nhttps://joinlogos.club/competitors"
+    },
+    {
+      "id": "linkedin-coops",
+      "platform": "LinkedIn / Business",
+      "title": "For Founders & Teams Leaving SaaS Rent",
+      "text": "Small businesses and nonprofits are bleeding thousands every year to Salesforce, Microsoft 365, Google Workspace, Notion, and Slack — while feeding surveillance monopolies.\n\nLOGOS-OS maps out a 50-app open-source replacement path: local-first CRDT workspaces, zero-fee mutual-credit ledgers, and solar home/office mainframes you actually own.\n\nExplore the full replacement matrix & DCO governance charter:\nhttps://joinlogos.club/competitors"
+    },
+    {
+      "id": "instagram-community",
+      "platform": "Instagram / Threads / Group Chat",
+      "title": "Neighbors & Citizens Call to Action",
+      "text": "Every time we pay rent to Big Tech, we fund supply-chain exploitation, AI data-center emissions, and algorithmic outrage.\n\nThere is a peaceful, practical exit: local-first tools that work offline, cost $0 in rent, and belong to the people using them.\n\nRead the cited dossier & join the peaceful transition to public infrastructure:\nhttps://joinlogos.club/action"
+    }
+  ]
+}

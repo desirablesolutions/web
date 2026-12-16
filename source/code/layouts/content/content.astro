@@ -1,0 +1,298 @@
+---
+import Page from '@/layouts/page/page.astro';
+import { ShareDropdown } from '@/ui/components/share-dropdown';
+
+interface Props {
+	title: string;
+	description: string;
+	pubDate: string;
+	isoDate: string;
+	category: string;
+	tags: string[];
+	author: string;
+	readingMinutes: number;
+	heroImage?: string;
+	updatedDate?: string;
+}
+
+const {
+	title,
+	description,
+	pubDate,
+	isoDate,
+	category,
+	tags,
+	author,
+	readingMinutes,
+	heroImage,
+	updatedDate,
+} = Astro.props;
+---
+
+<Page
+	title={`${title} // LOGOS-OS Journal`}
+	description={description}
+	route={Astro.url.pathname}
+	schemaType="CreativeWork"
+	mainClass="relative z-10 w-full overflow-x-clip pt-24 sm:pt-28 pb-20"
+>
+	<article class="max-w-3xl mx-auto px-4 sm:px-6">
+				<!-- ── Entry header ─────────────────────────────── -->
+				<header class="text-center mb-10">
+					<div class="flex flex-wrap items-center justify-center gap-2 mb-5 whitespace-nowrap">
+						<a
+							href="/journal"
+							class="px-3 py-1 rounded-full surface border border-slate-800 font-mono text-[10px] uppercase tracking-widest text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors whitespace-nowrap"
+						>
+							← JOURNAL
+						</a>
+						<span class="px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 font-mono text-[10px] uppercase tracking-widest text-cyan-300 whitespace-nowrap">
+							{category}
+						</span>
+					</div>
+
+					<h1 class="font-['Cinzel',serif] text-3xl sm:text-5xl font-black tracking-tight text-slate-100 leading-[1.1]">
+						{title}
+					</h1>
+
+					<p class="wrap-text mt-4 text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl mx-auto">
+						{description}
+					</p>
+
+					<div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] text-slate-400 whitespace-nowrap">
+						<span>{author}</span>
+						<span class="text-slate-700">•</span>
+						<time datetime={isoDate}>{pubDate}</time>
+						<span class="text-slate-700">•</span>
+						<span>{readingMinutes} MIN READ</span>
+						{
+							updatedDate && (
+								<>
+									<span class="text-slate-700">•</span>
+									<span class="text-amber-400">UPDATED {updatedDate}</span>
+								</>
+							)
+						}
+					</div>
+
+					<div class="mt-5 flex justify-center">
+						<ShareDropdown
+							title={title}
+							text={description}
+							path={Astro.url.pathname}
+							label="Share Post"
+							align="right"
+							client:load
+						/>
+					</div>
+				</header>
+
+				<!-- ── Hero ─────────────────────────────────────── -->
+				{
+					heroImage && (
+						<div class="relative rounded-[2rem] overflow-hidden border border-slate-800 mb-10">
+							<img
+								src={heroImage}
+								alt=""
+								class="w-full h-56 sm:h-72 object-cover opacity-70"
+							/>
+							<div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/40 to-transparent" />
+						</div>
+					)
+				}
+
+				<!-- ── Prose (wrapping allowed here by design) ───── -->
+				<div
+					class="journal-prose text-[15px] sm:text-base leading-[1.85] text-slate-300"
+				>
+					<slot />
+				</div>
+
+				<!-- ── Tags + back link ─────────────────────────── -->
+				<footer class="mt-12 pt-8 border-t border-slate-800/80">
+					{
+						tags.length > 0 && (
+							<div class="flex flex-wrap items-center gap-2 mb-8 whitespace-nowrap">
+								<span class="font-mono text-[10px] uppercase tracking-widest text-slate-500">
+									TAGS
+								</span>
+								{tags.map((tag) => (
+									<span class="px-2.5 py-1 rounded-full bg-slate-900/70 border border-slate-800 font-mono text-[10px] text-slate-400">
+										#{tag}
+									</span>
+								))}
+							</div>
+						)
+					}
+					<div class="flex flex-wrap items-center justify-between gap-4">
+						<a
+							href="/journal"
+							class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full surface border border-cyan-500/40 font-mono text-xs text-cyan-300 hover:bg-slate-800/80 hover:border-cyan-400 transition-all whitespace-nowrap"
+						>
+							← BACK TO JOURNAL
+						</a>
+						<ShareDropdown
+							title={title}
+							text={description}
+							path={Astro.url.pathname}
+							label="Share Post"
+							align="right"
+							client:load
+						/>
+					</div>
+				</footer>
+	</article>
+</Page>
+
+<style is:global>
+	/*
+	 * Journal prose. `.journal-prose` is explicitly opted out of the global
+	 * no-wrap policy: long-form copy MUST wrap to stay readable.
+	 */
+	.journal-prose {
+		white-space: normal;
+		overflow-wrap: break-word;
+		word-break: normal;
+		hyphens: auto;
+	}
+
+	/*
+	 * Headings and list items inside article copy are genuine prose, so they
+	 * must opt back into wrapping even though the global no-wrap policy makes
+	 * every heading and li in the chrome non-wrapping.
+	 */
+	.journal-prose h1,
+	.journal-prose h2,
+	.journal-prose h3,
+	.journal-prose h4,
+	.journal-prose h5,
+	.journal-prose h6,
+	.journal-prose li,
+	.journal-prose p,
+	.journal-prose blockquote,
+	.journal-prose dd,
+	.journal-prose dt {
+		white-space: normal;
+		overflow-wrap: break-word;
+		word-break: normal;
+	}
+
+	.journal-prose > * + * {
+		margin-top: 1.35em;
+	}
+
+	.journal-prose h2 {
+		font-family: 'Cinzel', serif;
+		font-size: 1.55em;
+		font-weight: 800;
+		line-height: 1.2;
+		color: rgb(226 232 240);
+		margin-top: 2.2em;
+		margin-bottom: 0.7em;
+		letter-spacing: -0.01em;
+	}
+
+	.journal-prose h3 {
+		font-family: 'Cinzel', serif;
+		font-size: 1.25em;
+		font-weight: 700;
+		color: rgb(203 213 225);
+		margin-top: 1.9em;
+		margin-bottom: 0.6em;
+	}
+
+	.journal-prose strong {
+		color: rgb(226 232 240);
+		font-weight: 700;
+	}
+
+	.journal-prose em {
+		color: rgb(203 213 225);
+	}
+
+	.journal-prose a {
+		color: rgb(34 211 238);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		text-decoration-thickness: 1px;
+	}
+
+	.journal-prose a:hover {
+		color: rgb(103 232 249);
+	}
+
+	.journal-prose ul,
+	.journal-prose ol {
+		padding-left: 1.5em;
+		list-style: revert;
+	}
+
+	.journal-prose ul {
+		list-style: disc;
+	}
+
+	.journal-prose ol {
+		list-style: decimal;
+	}
+
+	.journal-prose li + li {
+		margin-top: 0.5em;
+	}
+
+	.journal-prose li::marker {
+		color: rgb(34 211 238);
+	}
+
+	.journal-prose blockquote {
+		border-left: 3px solid rgb(34 211 238);
+		padding: 0.2em 0 0.2em 1.25em;
+		font-style: italic;
+		color: rgb(148 163 184);
+		background: linear-gradient(
+			to right,
+			rgb(34 211 238 / 0.06),
+			transparent 70%
+		);
+		border-radius: 0 0.75rem 0.75rem 0;
+	}
+
+	.journal-prose code {
+		font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+		font-size: 0.86em;
+		padding: 0.15em 0.4em;
+		border-radius: 0.35rem;
+		background: rgb(30 41 59);
+		color: rgb(103 232 249);
+		white-space: normal;
+	}
+
+	.journal-prose pre {
+		padding: 1em 1.25em;
+		border-radius: 1rem;
+		background: rgb(2 6 23);
+		border: 1px solid rgb(30 41 59);
+		overflow-x: auto;
+	}
+
+	.journal-prose pre code {
+		background: none;
+		padding: 0;
+		color: rgb(203 213 225);
+	}
+
+	.journal-prose hr {
+		border: none;
+		height: 1px;
+		margin: 2.5em 0;
+		background: linear-gradient(
+			to right,
+			transparent,
+			rgb(51 65 85),
+			transparent
+		);
+	}
+
+	.journal-prose img {
+		border-radius: 1rem;
+	}
+</style>

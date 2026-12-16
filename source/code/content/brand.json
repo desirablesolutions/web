@@ -1,0 +1,37 @@
+{
+  "geometry": {
+    "markName": "The LOGOS Triquetra",
+    "meaning": "Three interlocked arcs representing Peirce's Sign–Object–Interpretant triad and Lacan's Borromean Real–Symbolic–Imaginary knot held by the Sinthome.",
+    "minSizePx": "24px digital / 10mm print",
+    "clearSpace": "Minimum 0.5× mark width clear-space on all four sides.",
+    "aspectRatio": "1:1 square bounding box; never stretch, skew, or crop arcs."
+  },
+  "palette": [
+    { "name": "Void Obsidian", "hex": "#020617", "role": "Primary cosmic canvas" },
+    { "name": "Sovereign Cyan", "hex": "#38BDF8", "role": "Primary interactive & signal accent" },
+    { "name": "Amethyst Kernel", "hex": "#804FB7", "role": "Neuro-symbolic & Mach-version accent" },
+    { "name": "Midnight Topos", "hex": "#360D91", "role": "Deep structural gradient anchor" },
+    { "name": "Jade Commons", "hex": "#3E7F60", "role": "Verification, ecology & healthy state" },
+    { "name": "Amber Covenant", "hex": "#F59E0B", "role": "Economic eversion & highlight accent" },
+    { "name": "Alabaster Ink", "hex": "#E9E9E7", "role": "High-contrast primary typography" }
+  ],
+  "typography": [
+    { "family": "Cinzel / Cinzel Decorative", "role": "Monumental display headings & brand lockups", "weights": "600–900" },
+    { "family": "Cormorant Garamond", "role": "Long-form treatises, quotes, and editorial prose", "weights": "600–700 (regular & italic)" },
+    { "family": "JetBrains Mono", "role": "Telemetry, coordinates, URLs, badges, and code", "weights": "400–700" },
+    { "family": "Atkinson Hyperlegible", "role": "High-accessibility UI reading fallback", "weights": "400–700" }
+  ],
+  "rules": {
+    "permitted": [
+      "Non-commercial educational, journalistic, and community attribution with link to logos.whoisarepo.space.",
+      "Community forks and local-first deployments clearly labeled as community-maintained derivatives.",
+      "Press coverage and academic citations referencing LOGOS-OS, L.O.V.E., or WHOISAREPO?."
+    ],
+    "prohibited": [
+      "Commercial appropriation, trademark squatting, or deceptive endorsement by Big Tech / FAANG+M entities.",
+      "Altering the Triquetra geometry to imply proprietary ownership or surveillance-backed products.",
+      "Removing copyright, copyleft, or prior-art provenance notices from redistributed brand or code assets."
+    ]
+  },
+  "legalNotice": "LOGOS-OS, the Triquetra mark, L.O.V.E. metalanguage specifications, and WHOISAREPO? identity assets are protected by timestamped public prior-art commits, defensive trademark use, and open-source copyleft terms."
+}

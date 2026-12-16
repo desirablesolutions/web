@@ -1,0 +1,121 @@
+---
+/**
+ * Desirable Solutions Agency Layout Shell
+ * Uses Bodoni Moda & Cormorant Garamond (tall regal serif display), Instrument Sans (body),
+ * and JetBrains Mono (telemetry/ledger), with the #070a26 / #0d1340 / #2a45ff / #ec1c40 / #ffc21a / #16c7a8 / #f1ead9 palette.
+ */
+import Layout from '@/layouts/layout/layout.astro';
+import type { SchemaType } from '@/configs/confs';
+
+interface Props {
+  title: string;
+  description: string;
+  route?: string;
+  schemaType?: SchemaType;
+}
+
+const {
+  title,
+  description,
+  route = '/',
+  schemaType = 'WebPage',
+} = Astro.props;
+---
+
+<Layout
+  title={title}
+  description={description}
+  route={route}
+  schemaType={schemaType}
+>
+  <Fragment slot="head">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style is:global>
+      :root {
+        --ds-void: #070a26;
+        --ds-navy: #0d1340;
+        --ds-indigo: #131a56;
+        --ds-blue: #2a45ff;
+        --ds-red: #ec1c40;
+        --ds-gold: #ffc21a;
+        --ds-teal: #16c7a8;
+        --ds-bone: #f1ead9;
+        --ds-font-display: 'Bodoni Moda', 'Cormorant Garamond', Georgia, serif;
+        --ds-font-serif-editorial: 'Cormorant Garamond', Georgia, serif;
+        --ds-font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+        --ds-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      }
+
+      .ds-shell {
+        background-color: var(--ds-void);
+        color: #f8fafc;
+        font-family: var(--ds-font-sans);
+        min-height: 100vh;
+        overflow-x: clip;
+      }
+
+      .ds-display {
+        font-family: var(--ds-font-display);
+        letter-spacing: -0.03em;
+        font-optical-sizing: auto;
+      }
+
+      .ds-editorial {
+        font-family: var(--ds-font-serif-editorial);
+      }
+
+      .ds-mono {
+        font-family: var(--ds-font-mono);
+      }
+
+      @keyframes ds-marquee {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(-50%); }
+      }
+      .ds-marquee-track {
+        display: flex;
+        width: max-content;
+        animation: ds-marquee 26s linear infinite;
+      }
+      .ds-marquee-track:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes ds-spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      .ds-spin-slow {
+        animation: ds-spin-slow 48s linear infinite;
+      }
+
+      @keyframes ds-taptap {
+        0% { transform: translateX(-18%); }
+        100% { transform: translateX(118%); }
+      }
+      .ds-taptap {
+        animation: ds-taptap 18s linear infinite;
+      }
+
+      @keyframes ds-shine {
+        0% { background-position: 200% 0; }
+        100% { background-position: -200% 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .ds-marquee-track, .ds-spin-slow, .ds-taptap {
+          animation: none !important;
+        }
+      }
+    </style>
+  </Fragment>
+
+  <div class="ds-shell selection:bg-[#ffc21a] selection:text-[#070a26]">
+    <slot />
+  </div>
+</Layout>

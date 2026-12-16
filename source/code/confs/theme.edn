@@ -1,0 +1,84 @@
+;; THEME SUBSYSTEM CATALOG — confs/theme.edn
+;; -------------------------------------------------------------
+;; Every theme value lives in one flat module so the palette is a closed,
+;; typed set and a brand/seasonal variant can be added by THIS file alone
+;; (no TS change). The special form `#sym <name>` yields a distinct EnumSymbol
+;; token (aliases `#enum`) so pickers can iterate the catalog without
+;; stringly-typed constants — match with isEnumSymbol(name) / EnumSymbol.
+;;
+;; Shape (top-level value IS the theme catalog):
+;;   :default        EnumSymbol   variant id committed before first paint (SSR)
+;;   :storage-key    String       localStorage key where the user's choice persists
+;;   :dom-attr       String       data-<attr> on <html>/<body>
+;;   :variants       Vector       every selectable variant
+;;
+;; Add a variant (e.g. :christmas) by dropping another :variant map here —
+;; the theme module's `themes` record and the `ThemeName`/`ThemeId` unions
+;; derive from this map, so the whole app picks up the new choice automatically.
+
+{
+  ;; The variant committed before first paint (SSR default on <html>).
+  :default            (#sym dark)
+
+  ;; Storage key where the user's chosen variant id persists.
+  :storage-key        "logos_theme"
+
+  ;; Where the chosen id lives on the DOM root (data-<attr>="dark" | "light").
+  :dom-attr           "data-theme"
+
+  ;; Every selectable variant. :id is a #sym so pickers can iterate the
+  ;; catalog without stringly-typed constants.
+  :variants
+  [
+    {
+      :id             (#sym dark)
+      :label          "Deep Space"
+      ;; CSS class toggled on <html>/<body> so Tailwind's `dark:` variant fires.
+      :class          "dark"
+      ;; Accent palette (hex). Drives glow, controls and confetti in the UI.
+      :palette
+      {
+        :primary      "#38bdf8"   ; cyan  — the LOGOS core
+        :secondary    "#818cf8"   ; indigo
+        :accent       "#f59e0b"   ; amber — Beacons / donors
+        :highlight    "#ec4899"   ; pink  — celebration
+        ;; ordered [primary, secondary, accent, highlight, white]
+        :celebration
+        [
+          "#38bdf8"
+          "#818cf8"
+          "#f59e0b"
+          "#ec4899"
+          "#ffffff"
+        ]
+        :flares       ["#38bdf8" "#a855f7" "#fbbf24"]
+      }
+      ;; Ambient galaxy backdrop asset name (in confs/assets.edn).
+      :ambient        "milky-way"
+      :description    "The signature celestial dark canvas."
+    }
+    {
+      :id             (#sym light)
+      :label          "Daylight Halo"
+      :class          "light"
+      :palette
+      {
+        :primary      "#0891b2"
+        :secondary    "#6366f1"
+        :accent       "#d97706"
+        :highlight    "#db2777"
+        :celebration
+        [
+          "#0891b2"
+          "#6366f1"
+          "#d97706"
+          "#db2777"
+          "#0f172a"
+        ]
+        :flares       ["#0891b2" "#7c3aed" "#d97706"]
+      }
+      :ambient        "milky-way"
+      :description    "The re-tinted canvas for bright viewing."
+    }
+  ]
+}

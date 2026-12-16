@@ -1,0 +1,5 @@
+@Namespace[spec:ui:components:tilt-card]
+
+[#module tilt-card
+ [:role ::View]
+ [:intent <::text Shared pointer-tracked 3D perspective rotate-on-hover card with radial glare and prefers-reduced-motion compliance used by Merch and Platform cards.>]]

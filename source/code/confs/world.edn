@@ -1,0 +1,63 @@
+{
+  :props {
+    :badge "GLOBAL RESOURCE & HUMAN RIGHTS HEATMAP"
+    :title-lead "WORLD"
+    :title-accent "SAFETY NET"
+    :subtitle "An interactive bitmap heatmap of the world's acute resource crises and human rights emergencies — and how sovereign, offline-first LOGOS infrastructure empowers communities on the ground, anchored by Haiti as our strongest living example."
+    :flagship-badge "FLAGSHIP EXAMPLE · HAITI"
+    :flagship-title "Haiti: Neighborhood Watch, Anti-Gang Resilience & Community Infra Makers"
+    :flagship-subtitle "Where central institutions fail and armed gangs sever roads, power, and cell networks, local-first sovereign software turns every neighborhood into an unbreakable mutual-aid mesh."
+    :flagship-cards [
+      {
+        :icon "radio"
+        :title "Anti-Gang Mesh Watch"
+        :description "Peer-to-peer neighborhood alerts over local Wi-Fi/Bluetooth mesh — no cell towers or ISP required — helping families avoid armed blockades in real time."
+      }
+      {
+        :icon "wrench"
+        :title "Community Infra Makers"
+        :description "Offline blueprints, shared tool inventories, and cooperative maintenance logs for neighborhood solar micro-grids, cistern filtration, and clinic generators."
+      }
+      {
+        :icon "shield"
+        :title "Tamper-Evident Witness"
+        :description "Cryptographically signed citizen records of human rights violations and aid deliveries that cannot be altered or erased by corrupt actors."
+      }
+    ]
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :flagship-badge {
+      :type "text"
+    }
+    :flagship-title {
+      :type "text"
+    }
+    :flagship-subtitle {
+      :type "text"
+    }
+    :flagship-cards {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "world"
+    :collection "world"
+    :source "content/world.json"
+    :api {
+      :retrieve {}
+    }
+  }
+}

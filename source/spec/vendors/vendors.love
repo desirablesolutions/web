@@ -1,0 +1,5 @@
+@Namespace[spec:vendors]
+
+[#module vendors
+ [:role ::Model]
+ [:intent <::text Vendored zero-dependency EDN parser and schema validation primitives mirroring code/vendors/.>]]

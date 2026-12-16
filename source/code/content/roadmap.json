@@ -1,0 +1,62 @@
+{
+  "simulationDefaults": {
+    "fiberCount": 24,
+    "twistP": 3,
+    "twistQ": 2,
+    "speed": 0.65,
+    "convergence": 0.72,
+    "loomRadius": 132
+  },
+  "milestones": [
+    {
+      "id": "m1-kernel",
+      "phase": "PHASE 01 · MACH 1",
+      "status": "ACTIVE",
+      "agent": "Kernel & Spec Agents",
+      "title": "Neuro-Symbolic Kernel & L.O.V.E. Spec",
+      "target": "Q2–Q3 2026",
+      "progress": 84,
+      "summary": "Deterministic EDN ViewConfIR surface, .love metaprogramming syntax, local-first Merkle-CRDT state, and zero-telemetry web/desktop foundation."
+    },
+    {
+      "id": "m2-apps",
+      "phase": "PHASE 02 · SUITE",
+      "status": "IN PROGRESS",
+      "agent": "App & UX Convergence Agents",
+      "title": "50-App Replacement Suite Alpha",
+      "target": "Q4 2026",
+      "progress": 56,
+      "summary": "Sovereign PKM, cooperative CRM/Ops boards, offline office suite, and encrypted crisis-mesh client replacing Big Tech SaaS tolls."
+    },
+    {
+      "id": "m3-mesh",
+      "phase": "PHASE 03 · MESH",
+      "status": "QUEUED",
+      "agent": "Federated Mesh & Security Agents",
+      "title": "Global P2P Sheaf & Crisis Relief Mesh",
+      "target": "Q1–Q2 2027",
+      "progress": 32,
+      "summary": "Offline-first LoRa + Wi-Fi Direct community relays for neighborhood watch, mutual aid, and blackout-resilient communications."
+    },
+    {
+      "id": "m4-hardware",
+      "phase": "PHASE 04 · HARDWARE",
+      "status": "QUEUED",
+      "agent": "Open Hardware & Solar Agents",
+      "title": "Solar Home Mainframes & Sovereign Laptops",
+      "target": "Q3–Q4 2027",
+      "progress": 18,
+      "summary": "Repairable open-hardware laptops and solar family mainframes that turn households into independent cloud-free compute nodes."
+    },
+    {
+      "id": "m5-commons",
+      "phase": "PHASE 05 · CONVERGENCE",
+      "status": "HORIZON",
+      "agent": "DCO Governance & Public Infra Agents",
+      "title": "Non-Profit Public Digital Infrastructure",
+      "target": "2028+",
+      "progress": 10,
+      "summary": "Full DCO stewardship where core digital utilities operate as transparent, user-owned public infrastructure with zero shareholder extraction."
+    }
+  ]
+}

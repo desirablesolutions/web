@@ -1,0 +1,90 @@
+@Namespace[desirablesolutions]
+
+[#job 00
+  [:status ::done]
+  [:subagents ::true]
+  [:targets [web:code [<::path /home/arepo/Documents/SOFTWARE/DESIRABLESOLUTIONS/desirablesolutions/source/code>]]]
+  [:goal <::prompt BOOTSTRAP astro-website + landing-page + templatable EDN/schema portal for Desirable Solutions agency.>]]
+
+@::rules :: [
+  @rule[always:verify-builds]
+  @rule[always:edn-schema-driven]
+  @rule[never:hardcode-content]
+]
+
+@::context :: [
+  :code_mock [<::path /home/arepo/Documents/SOFTWARE/DESIRABLESOLUTIONS/desirablesolutions/context.html>]
+  :react_bits [<::url https://reactbits.dev>]
+  :love_core [<::path /home/arepo/Documents/SOFTWARE/LOVE-METALANG/love/source/love/server/mcp.clj>]
+  :design_mock [<::path /home/arepo/Documents/SOFTWARE/DESIRABLESOLUTIONS/desirablesolutions/DESIRABLESOLUTIONS.png>]
+  :templates_ds [<::path /home/arepo/Documents/SOFTWARE/DESIRABLESOLUTIONS/templates>]
+]
+
+@::antememes :: [
+  :kinds [::assertion ::creation ::selection ::transformation ::definition]
+  :aspects [::inside ::outside ::space ::time]
+]
+
+@::pipelines :: [
+  @pipeline:assertions[
+    @atom:assert[love:core:no-job-keywords <::invariant Core lexer/PEGN free of hardcoded job keywords; orthogonal sigils #! #@ ## #$ #% #^ #& #* active>]
+    @atom:assert[edn:schema:parity <::invariant Every conf/*.edn validates against schema and matches app.edn>]
+    @atom:assert[site:build:clean <::invariant astro check, bun test, astro build, and Playwright E2E pass>]
+  ]
+  @pipeline:creation[
+    @atom:create[love:solid:mcp <::target /home/arepo/Documents/SOFTWARE/LOVE-METALANG/love/source/love/server/mcp/>]
+    @atom:create[agent:obs:sqlite <::target .agents/db/observe.bb>]
+    @atom:create[ci:bb:pipeline <::target scripts/ci.bb>]
+    @atom:create[ds:agency:pages <::target source/code/pages/>]
+  ]
+  @pipeline:selection[
+    @atom:select[locale:tri <::options [en fr ht]>]
+    @atom:select[work:filter <::options [all humanitarian commercial hybrid]>]
+    @atom:select[atlas:place <::options [pap jacmel cap cayes gonaives jeremie diaspora]>]
+  ]
+  @pipeline:transformation[
+    @atom:transform[love:compile:data <::flag --data --target love --level 0>]
+    @atom:transform[html:to:astro <::from context.html ::to source/code/ui/>]
+    @atom:transform[edn:to:app <::from source/code/confs/*.edn ::to source/code/confs/app.edn>]
+  ]
+  @pipeline:definition[
+    @atom:define[field:case <::fields [id title sector place year summary stack outcome]>]
+    @atom:define[field:service <::fields [id title lane deliverables timeline pricing]>]
+    @atom:define[field:portal <::fields [caseId client status progress messages files]>]
+  ]
+]
+
+@::steps :: [
+  @step:process:post[mcp:learning [:action <::prompt UPDATE /love skill and SOLID server/mcp modules, orthogonal sigils #!#@#$%^&* without hardcoded job keywords, --data/--target love --level 0, dark-pink ASCII, and .agents/db/thoughts.sqlite observability.>]]
+  @step[integrate:framework:astro [:action <::prompt Bootstrap Astro project in source/code with structured Babashka CI in scripts/ci.bb configured by build/build.edn.>]]
+  @step[update:spec [:action <::prompt Update source/spec and source/code/confs/*.edn + app.edn to reflect Desirable Solutions agency strategy and schema integrity.>]]
+  @step:defer[backfill [:action <::prompt Backfill job.love with atomized parallel pipelines (assertions, creation, selection, transformation, definition) and antememe aspects (inside/outside, space/time).>]]
+  @step[integrate:design [:action <::prompt Construct full routing and design from DESIRABLESOLUTIONS.png and context.html using EDN confs, generative canvases, Haiti/Diaspora Atlas, Case Portal, and interactive React Bits-inspired components.>]]
+  @step:finally[conclude [:action <::prompt Run unit and E2E test suites until pass, rebuild, verify dev server, log observability, and report.>]]
+]
+
+[#job 01
+  [:status ::done]
+  [:subagents ::false]
+  [:targets [templates:lib [<::path /home/arepo/Documents/SOFTWARE/DESIRABLESOLUTIONS/templates>]
+             web:portal    [<::path /home/arepo/Documents/SOFTWARE/DESIRABLESOLUTIONS/desirablesolutions/source/code/ui/agency>]]]
+  [:goal <::prompt Bootstrap functional Babashka first-typed templates + Bocker EDN containment + LOVE treeshaker + JSON API registry, apply to desirablesolutions artifacts, strategize programmatic centralization, and wire Clerk auth into /portal.>]
+  @::steps :: [
+    @step[bootstrap:templates:typed-core [:status ::done] [:action <::prompt Construct functional Babashka first-typed library (src/ds/typed.clj, src/ds/pods.clj) with :: denoted type annotations and JSON Schema emission in #[context:templates_ds].>]]
+    @step[bootstrap:templates:bocker-edn [:status ::done] [:action <::prompt Implement Bocker translated Clojure/Babashka subsystem (src/ds/bocker.clj) for EDN-defined Linux namespace/rootfs containment with rootless fallback.>]]
+    @step[bootstrap:templates:treeshaker-api [:status ::done] [:action <::prompt Implement LOVE-precision treeshaker (src/ds/treeshake.clj), auto-updating EDN/JSON registry (src/ds/registry.clj), HTTP JSON API (src/ds/api.clj), CLI (bin/ds-tpl), and curl Linux installer (scripts/install).>]]
+    @step[treeshake:desirablesolutions [:status ::done] [:action <::prompt Apply ds-tpl treeshake to desirablesolutions/source/code artifacts (CasePortal, ClerkPortalProvider, HaitiAtlas, GenerativeCanvas, Motifs, CaseDetailView, AgencyScreen, types, loader) into parameterized templates/modules/ and sync registry.>]]
+    @step[integrate:clerk [:status ::done] [:action <::prompt Install @clerk/clerk-react and wire ClerkPortalProvider into /portal route (CasePortal in AgencyScreen) with graceful demo fallback when PUBLIC_CLERK_PUBLISHABLE_KEY is unset.>]]
+    @step[strategize:centralization [:status ::done] [:action <::prompt Document programmatic centralization architecture for prompts, skills, LOVE jobs, and assets in templates/docs/CENTRALIZATION_STRATEGY.md and backfill job.love.>]]
+  ]]
+
+[#job 02
+  [:status ::todo]
+  [:goal <::prompt Centralize prompts, SKILL.md bundles, LOVE jobs, and content-addressed assets into templates/modules/{prompts,skills,assets} and harden Clerk server-side JWT auth.>]
+  @::steps :: [
+    @step[centralize:prompts-skills [:status ::todo] [:action <::prompt Extend ds.treeshake to classify and index SKILL.md, *.love jobs, and parameterized prompt templates into modules/skills and modules/prompts with ds-tpl sync-skills.>]]
+    @step[centralize:assets-manifest [:status ::todo] [:action <::prompt Add SHA-256 content-addressed asset registry (modules/assets + assets.edn) for SVGs, shaders, and audio cues.>]]
+    @step[ci:love-grammar-gate [:status ::todo] [:action <::prompt Add love check gate to templates bb ci task so every indexed .love template passes PEGN validation.>]]
+    @step[clerk:server-jwt [:status ::todo] [:action <::prompt Wire Clerk JWT session verification into /api/account.json.ts and persist authenticated Case Portal threads.>]]
+    @step[publish:remote-registry [:status ::todo] [:action <::prompt Publish static registry/index.json and raw scripts/install curl endpoint for zero-config multi-machine bootstrap.>]]
+  ]]

@@ -1,0 +1,166 @@
+@Namespace[logos-os:web
+          [:uses [specs <::path ../source/spec/main/main.love>]
+                 [commands <::path ./agent/commands/commands.love>]
+                 [jobs <::path ./agent/jobs/update-ui/*>]
+                 [designs <::path ./designs/topology.mermaid>]]]
+
+;; ─────────────────────────────────────────────────────────────────────────────
+;; logos-os.web — THE METAPROGRAM OF THE WEB PROGRAM
+;;
+;; This file is the single consolidated `#system` node for the website
+;; (`web/source` codebase). Where the app's `/confs` talk to COMPONENTS,
+;; this file talks to the WHOLE PROGRAM: identity, theming contract, audio
+;; mute authority, asset addressing, conf registry, profile archetype, routes
+;; and tiers. Agents read this FIRST; code stays subordinate to these rules.
+;; ─────────────────────────────────────────────────────────────────────────────
+
+[#system web-logos-os
+  [:target "MACH-1 // ORION"]
+  [:date <::date 02-11-2026>]
+  [:semver <::semver 0.0.1>]
+  [:stack [:astro :react :threejs :pixi :lenis :tailwind-v4 :zustand :smol-toml :yaml]]
+  [:architecture :strict-mvc
+    [:models <::path source/code/models>          ;; confs (TOML) + configs + data (YAML) + stores + types + content + assets
+     <::path source/code/controllers>             ;; services (API/DI), hooks, utils, db
+     <::path source/code/views>                   ;; ui, components, layouts, includes, widgets, styles (all in-folders)
+     <::path source/code/routes>                  ;; pages.ts / data.ts — route resolution & api specs
+     <::path source/code/pages>]]                 ;; single catch-all [...slug].astro, journal/[slug].astro, 404, rss, api/
+  [:cause :save-the-founder]
+  [:entry <::path source/code/views/layouts/layout/layout.astro>]
+  [:registry <::path source/code/controllers/utils/registry.ts
+              :doc views/ui/<id>/<id>.tsx default export resolves to the views layer>]
+  [:status :operational]]
+
+@::production-rules :: [
+  ;; ── Strict Typology & Views Hygiene (No Dangling Files) ──
+  [:rule :components
+    [:transform :models -> :controllers -> :views -> :routes -> :pages]
+    [:constraint :no-dangling-files :every-unit-in-its-typology-folder]
+    [:views-structure
+      [:ui         <::path source/code/views/ui/*/*>]
+      [:components <::path source/code/views/components/*/*>]
+      [:layouts    <::path source/code/views/layouts/*/*>]
+      [:includes   <::path source/code/views/includes/*/*>]
+      [:widgets    <::path source/code/views/widgets/*/*>]
+      [:styles     <::path source/code/views/styles/global.css>]]
+    [:constraint :single-file-lowercase-names :all-subcomponents-exported :default-export-is-the-view]
+    [:constraint :no-switch-statements :prefer-composable-objects]]
+
+  ;; ── Configuration & Rich Data Backbone (TOML + YAML + DI API) ──
+  [:rule :data-and-di
+    [:confs <::path source/code/models/confs/*.toml :doc "Static human-edited copy & infrastructure configuration">]
+    [:data  <::path source/code/models/data/**/*.yaml :doc "Rich structured data in YAML, no raw JSON">]
+    [:yaml-loader <::path source/code/controllers/utils/yaml.ts :doc "Memoized loadYaml utility">]
+    [:services-api <::path source/code/controllers/services/api.ts :doc "Central DI API Service Container">
+      [:services :AccountService :NewsletterService :DonationFunnel :AudioController :ConfettiController]]
+    [:client-hooks <::path source/code/controllers/hooks/>
+      [:hooks :useAccount :usePayment :useNewsletter :useAudioFeedback :useConf :useLocaleInit :useNavLinks :usePhaneron]]
+    [:api-endpoints <::path source/code/pages/api/ :endpoints [:account.json :payment.json :share.json :telemetry.json]]]]
+
+  ;; ── Aggressive Parametrization (Zero Hardcoding) ──
+  [:rule :parametrization
+    [:contract :zero-hardcoded-links-or-labels]
+    [:donation-url <::path source/code/models/confs/site.toml :social.donation>]
+    [:social-links <::path source/code/models/confs/site.toml :social.*>]
+    [:pricing-data <::path source/code/models/data/pricing.yaml>]
+    [:navigation   <::path source/code/models/confs/routes.toml>]]
+
+  ;; ── Route Collapsing: Catch-all [...slug].astro ──
+  [:rule :routing
+    [:catchall <::path source/code/pages/[...slug].astro :doc "Single catch-all route rendering all routes.toml rows with views">]
+    [:routes-spec <::path source/code/models/confs/routes.toml>]
+    [:pages-table <::path source/code/routes/pages.ts>]
+    [:detail-routes <::path source/code/pages/journal/[slug].astro>]]
+
+  ;; ── Asset Addressing: name & tag, never raw paths ──
+  [:rule :assets
+    [:manifest <::path source/code/models/confs/assets.toml>]
+    [:resolver asset('name') assetsByTag('tag') frame(index)]
+    [:guard npm run check:assets ;; wired into `npm run build`
+      <::path source/scripts/check-assets.mjs>]]
+
+  ;; ── Audio: Single Chopin track, dual master/lens mute authority, spacey synth ──
+  [:rule :audio
+    [:controller ::AudioController <::path source/code/controllers/services/AudioController.ts>]
+    [:tracks [:music "chopin-9.wav"] [:redundant-removed "ambient.mp3"]]
+    [:mute :dual-tier
+      [:global-mute :master-mute-authority :controller.toggleMute :triggered-by-header-button]
+      [:music-lens  :music-audio-mute-lens :controller.toggleMusicMute :triggered-by-story-sound-button]
+      [:api isMuted isMusicMuted toggleMute toggleMusicMute onMuteChange onMusicMuteChange registerTrack applyMute]
+      [:store ::useAudioStore <::path source/code/models/stores/useAudioStore.ts>]]
+    [:synthesis :web-audio-api
+      [:spacey-effects :playGlassClick :playChirp :playWarp :playToggle :playTick :playHoverChime :playCelebrationChime]]]
+
+  ;; ── Theming: one black canvas, theme re-skins SURFACES only ──
+  [:rule :theming
+    [:canvas [:bg "#020617" :base-ink "#f8fafc"] [:both-modes]]
+    [:surface-utility <::path source/code/views/styles/modules/surface.module.css
+                       :doc `surface` = fill + ink; light re-tints panels white,
+                       descendants get scoped ink/chip/rims remaps
+                       [:fills :dark-obsidian-glass ↔ :light-white-panels]
+                       [:contrast :dark-ink-on-light-inside :light-ink-on-dark-outside]]]
+    [:variants :data-theme-attribute-strategy :custom-variant-light-dark-in-global.css]
+    [:chrome :navbar-stays-obsidian-glass-in-both-modes]]
+
+  ;; ── Navigation: active rail styling ──
+  [:rule :navigation
+    [:route-conf <::path source/code/models/confs/routes.toml :nav-rows-own-label-short-order-icon>]
+    [:icons <::path source/code/views/components/icons/icons.tsx :lucide-by-name>]
+    [:active :exact-match-for-slash :prefix-match-elsewhere
+             [:style :persistent-hairline-underline :calm-icon-glow :brighter-ink :single-beacon-dot]]]
+]
+
+@::routes:convenue :: [
+  ;; The route (navbar) rail — order & icons come from routes.toml nav rows.
+  [:home "/"              [:views ["hero" "story" "features" "leaders" "pricing" "testimonials" "faq"]]]
+  [:about "/about"        [:icon compass]   [:short ABT]  [:views ["about"]]]
+  [:architecture "/architecture" [:icon layers] [:short ARCH] [:views ["architecture"]]]
+  [:economy "/economy"    [:icon coins]     [:short ECON] [:views ["economy"]]]
+  [:updates "/updates"    [:icon satellite] [:short UPDT] [:views ["journal"]]]
+  [:manifesto "/manifesto"[:icon scroll]    [:short MANI] [:views ["manifesto"]]]
+  [:journal "/journal"    [:icon book]      [:short JRNL] [:views ["journal"]]]
+]
+
+@::profile:archetype :: [
+  ;; The sign-in pill — conf-driven mock until a real auth backend exists.
+  [:kind :sign-in-pill]
+  [:conf <::path source/code/models/confs/profile.toml>]
+  [:service <::path source/code/controllers/services/AccountService.ts>]
+  [:hook <::path source/code/controllers/hooks/useAccount.ts>]
+  [:view <::path source/code/views/includes/profile/profile.tsx>]
+  [:shape [:container :icon [:status :indicator :name] +dropdown [:plan :member-status :version :help]]]
+  [:member [:name "arepo" :handle "@whoisarepo" :plan "Founder Tier" :tier :tenet :status :member]]
+]
+
+@::tier:system :: [
+  ;; Monetization rate card — mirrors pricing.toml & pricing.yaml (keep in lockstep).
+  ;; NOTE: :tenet has price 0 (matches `[tenet] model free-open-core` inference rule)
+  [:tiers [
+    [:tenet [:price 0]   [:model :free-open-core]]
+    [:sator [:price 10]  [:model :personal-seed]]
+    [:arepo [:price 22]  [:model :architect-runtime]]
+    [:rotas [:price 48]  [:model :collective-studio]]
+    [:opera [:price 100] [:model :sovereign-patron]]
+  ]]
+  [:distribution :log-linear]
+]
+
+@::verification :: [
+  ;; The standing smoke-and-push pattern for any code change:
+  [:check npx astro check            ;; 0 errors, 0 warnings
+   <::cwd source>]
+  [:build npm run build              ;; includes check:assets guard (51 assets OK)
+   <::cwd source>]
+  [:smoke npx astro preview --port 4322 && curl route/status checks]
+  [:commit :detailed-message then push origin main
+   [:repo "https://github.com/logos-os/web.git"]]
+]
+
+@::notes :: [
+  ;; Subsystem index stored beside this metaprogram (topology discipline):
+  ;;   designs/    mermaid topology + header/filetree/footer
+  ;;   mocks/      excalidraw header, banner, index
+  ;;   agent/      context.love, commands.love, jobs/*
+  ;;   screenshots/ d-* paint, h-* hover, k-* focus, m-* mobile evidence
+  ;; Do NOT re-home these — agents resolve paths from this node.
+]

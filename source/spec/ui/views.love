@@ -1,0 +1,20 @@
+@Namespace[spec:ui:views]
+
+[#module views
+ [:intent <::text All route-registered screen modules under source/code/ui/screens/. Default values live in :props, compile-time types in :schema, and loading method metadata in :data.>]
+ [:screens [
+    [:hero         {:typology ::DocumentViewIR   :conf "confs/hero.edn"           :props-keys [:chip :headline :subtitle :cta :who-are-you :metrics :metric-values :proof]}]
+    [:story        {:typology ::DocumentViewIR   :conf "confs/story.edn"          :props-keys [:section :controls :chapters :energy]}]
+    [:features     {:typology ::DocumentViewIR   :conf "confs/features.edn"       :props-keys [:core-features :use-cases]}]
+    [:pricing      {:typology ::DocumentViewIR   :conf "confs/pricing.edn"        :props-keys [:header :title :billing :card :membership :tiers]}]
+    [:testimonials {:typology ::CollectionViewIR :conf "confs/star-witnesses.edn" :props-keys [:items]}]
+    [:faq          {:typology ::CollectionViewIR :conf "confs/faqs.edn"           :props-keys [:items]}]
+    [:about        {:typology ::DocumentViewIR   :conf "confs/about.edn"          :props-keys [:badge :title :subtitle :genesis :pillars-section :mission :cta]}]
+    [:architecture {:typology ::DocumentViewIR   :conf "confs/architecture.edn"   :props-keys [:badge :title-lead :title-accent :quote :benchmarks-title :benchmarks-subtitle :download-title :download-subtitle :layers :benchmarks]}]
+    [:economy      {:typology ::CollectionViewIR :conf "confs/economy.edn"        :props-keys [:badge :title-lead :title-accent :subtitle :simulator-badge :simulator-title :pillars-title :pillars-subtitle :tiers-title :items]}]
+    [:manifesto    {:typology ::CollectionViewIR :conf "confs/manifesto.edn"      :props-keys [:badge :title-lead :title-accent :subtitle :epoch :author :status :cta-title :cta-subtitle :items]}]
+    [:updates      {:typology ::CollectionViewIR :conf "confs/updates.edn"        :props-keys [:badge :title-lead :title-accent :subtitle :search-placeholder :items]}]
+    [:journal      {:typology ::DocumentViewIR   :conf "confs/journal.edn"        :props-keys [:badge :title-lead :title-accent :subtitle :search-placeholder]}]
+    [:account      {:typology ::DocumentViewIR   :conf "confs/account.edn"        :props-keys [:badge :title-lead :title-accent :subtitle :tabs :plan-details :status-details :version-details :help-details]}]
+    [:quotes       {:typology ::CollectionViewIR :conf "confs/star-witnesses.edn" :props-keys [:items]}]
+ ]]]

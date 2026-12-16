@@ -1,0 +1,130 @@
+────────────────────────────────────────
+
+{:ir/version "1.0.0-MACH1"
+ :ir/job :refactor-website
+ :ir/namespace "logos-os:web:system:jobs"
+ :ir/compiler {:engine :antigravity-pegn-edn
+               :pass :production-lowering
+               :status :compiled}
+
+ :ir/context
+ {:spec {:main "spec/main/main.love"
+         :routes "spec/routes/routes.love"
+         :includes "spec/includes/includes.love"
+         :data "spec/data/data.love"
+         :styles "spec/styles/styles.love"
+         :constants "spec/constants/constants.love"}
+  :source {:root "source/src"
+           :dist "source/dist"
+           :public "source/public"}}
+
+ :ir/tasks
+ [
+  ;; ── Subtask 1: Coordination & Concurrency Isolation ───────────────────────
+  {:task/id :subtask-01-foremerge-mcp
+   :task/role :system-infrastructure
+   :task/action "Install and configure foremerge MCP server in .system/ and workspace"
+   :task/thought "Ensure agents coordinate asynchronously without collisions across git common-dir"
+   :task/context {:binary "/home/arepo/.local/bin/foremerge"
+                  :config [".system/mcp.json" ".system/mcp_config.json" "~/.gemini/config/mcp_config.json"]
+                  :status :installed-and-verified}}
+
+  ;; ── Subtask 2: Typography & Brand Assets ────────────────────────────────────
+  {:task/id :subtask-02-typography-and-assets
+   :task/role :design-compiler
+   :task/action "Load Cinzel Decorative & Awesome Lathusca with resilient fallback strategies; bundle .system/images/*.svg"
+   :task/thought "Elevate visual branding to awwwards caliber while maintaining zero-FOUC and font-display: swap"
+   :task/context {:fonts [{:family "Cinzel Decorative" :source :google-fonts :weights [400 700 900]}
+                          {:family "Awesome Lathusca" :source :cdnfonts :weights [400]}
+                          {:family "Cormorant Garamond" :source :google-fonts}
+                          {:family "JetBrains Mono" :source :google-fonts}]
+                  :assets "source/public/assets/vectors/*.svg"
+                  :status :fulfilled}}
+
+  ;; ── Subtask 3: Theming Engine Refactor ──────────────────────────────────────
+  {:task/id :subtask-03-theme-sepia-palette
+   :task/role :styles-compiler
+   :task/action "Refactor light mode to high-contrast warm sepia and parchment palette"
+   :task/thought "Replace clinical blue with rich organic antique parchment, roasted espresso text, and brass borders"
+   :task/context {:bg-light "#f7f4ed"
+                  :text-light "#221811"
+                  :border-light "rgba(180, 138, 92, 0.35)"
+                  :card-light "rgba(255, 252, 246, 0.94)"
+                  :status :fulfilled}}
+
+  ;; ── Subtask 4: Chrome Restructuring (Banner & Header) ──────────────────────
+  {:task/id :subtask-04-banner-and-header
+   :task/role :layout-compiler
+   :task/action "Relocate bottom-right floating help button into top AnnouncementBanner; add demo app link to header"
+   :task/thought "Remove redundant bottom-right widget; keep covenant prominent without donation ticker numbers"
+   :task/context {:banner "source/src/components/sections/TopAnnouncementBanner.tsx"
+                  :header "source/src/components/sections/HeaderNav.tsx"
+                  :demo-url "https://logos.whoisarepo.space"
+                  :single-animated-svg-rule :enforced-in-header-mark
+                  :status :fulfilled}}
+
+  ;; ── Subtask 5: Hero Section Realignment ─────────────────────────────────────
+  {:task/id :subtask-05-hero-realignment
+   :task/role :views-compiler
+   :task/action "Strip duplicate triquetra mark; feature Who Are You and Logos Synthome; wire primary demo launch"
+   :task/thought "Clean, non-redundant hero hierarchy transitioning directly into the scroll cinema story"
+   :task/context {:target "source/src/components/sections/HeroSection.tsx"
+                  :features [:who-are-you :logos-synthome :launch-demo]
+                  :status :fulfilled}}
+
+  ;; ── Subtask 6: Full-Width Orion Scroll Cinema Story ─────────────────────────
+  {:task/id :subtask-06-orion-scroll-movie
+   :task/role :interactive-cinema-compiler
+   :task/action "Refactor StorySection into 60-frame full-width scroll movie with 3D bevel and Perlin noise particle fade"
+   :task/thought "Seamless scroll-driven playback with organic fluid particles and seamless outbound transition"
+   :task/context {:frames 60
+                  :perlin-noise :seeded-2d
+                  :container-bevel :3d-liquid-glass
+                  :target "source/src/components/sections/StorySection.tsx"
+                  :status :fulfilled}}
+
+  ;; ── Subtask 7: Monetization Tiers (Sator Square) ───────────────────────────
+  {:task/id :subtask-07-sator-five-tiers
+   :task/role :data-models-compiler
+   :task/action "Establish 5 log-linear pricing tiers (Tenet $0, Sator $10, Arepo $22, Rotas $48, Opera $100)"
+   :task/thought "Distribute tiers log-linearly around Sator square nomenclature; strip donation ticker, focus on capabilities"
+   :task/context {:tiers [{:id :tenet :price 0}
+                          {:id :sator :price 10}
+                          {:id :arepo :price 22 :featured true}
+                          {:id :rotas :price 48}
+                          {:id :opera :price 100}]
+                  :target "source/src/components/sections/PricingSection.tsx"
+                  :status :fulfilled}}
+
+  ;; ── Subtask 8: Footer & Ecosystem Convergence ──────────────────────────────
+  {:task/id :subtask-08-footer-ecosystem
+   :task/role :views-compiler
+   :task/action "Update footer with static brand mark, live app demo CTA, and extended social links"
+   :task/thought "Unify all outward channels pointing to logos-os broadly for upcoming launch"
+   :task/context {:target "source/src/components/sections/FooterSection.tsx"
+                  :socials [:github :x :discord :youtube :gofundme :demo]
+                  :status :fulfilled}}
+
+  ;; ── Subtask 9: Formal Spec Lowering & Production Rules ──────────────────────
+  {:task/id :subtask-09-spec-metalanguage
+   :task/role :spec-compiler
+   :task/action "Update spec/*.love with higher order data-oriented production rules and architecture contracts"
+   :task/thought "Elevate codebase representation to self-describing metaprogramming specification"
+   :task/context {:files ["spec/main/main.love"
+                          "spec/routes/routes.love"
+                          "spec/includes/includes.love"
+                          "spec/data/data.love"
+                          "spec/styles/styles.love"]
+                  :status :fulfilled}}
+
+  ;; ── Subtask 10: Verification & Topology Assertion ──────────────────────────
+  {:task/id :subtask-10-assert-build
+   :task/role :verification-engine
+   :task/action "Run Astro production build and foremerge strict check validation"
+   :task/thought "Zero errors, zero broken imports, all 13 routes cleanly rendered"
+   :task/context {:build-command "bun --cwd source run build"
+                  :exit-code 0
+                  :pages 13
+                  :status :verified}}
+ ]
+}

@@ -1,0 +1,94 @@
+@Namespace[logos-os:web:spec:configs
+          [:uses [constants <::path ../constants/constants.love>]]]
+
+;; ────────────────────────────────────────────────────────────────────────────
+;; CONFIG TOPOLOGY
+;; ────────────────────────────────────────────────────────────────────────────
+;; Three layers, one direction of dependency:
+;;
+;;   /confs/*.toml   human-edited copy + settings (the source of truth)
+;;        |
+;;        v  src/utils/toml.ts  (smol-toml, parsed once, memoised)
+;;   /configs/*.ts   typed loaders + logic that is not configuration
+;;        |
+;;        v  src/utils/assets.ts  (manifest over /confs/assets.toml)
+;;   the app         every asset URL resolved through the loader
+;;
+;; There is no /config folder: the old singular directory was retired in favour
+;; of the /configs (typed loaders) + /confs (declarative settings) pairing.
+;; ────────────────────────────────────────────────────────────────────────────
+
+[#conf site
+ [:source <::path[source:src] ./confs/site.toml>]
+ [:loader <::path[source:src] ./configs/site.ts>]
+ [:intent <::text Product identity: name, title, tagline, description, url, author, version and the social graph. Asset URLs are resolved from the asset manifest, never duplicated here.>]]
+
+[#conf seo
+ [:source <::path[source:src] ./confs/seo.toml>]
+ [:loader <::path[source:src] ./configs/seo.ts>]
+ [:intent <::text Search, Open Graph and Twitter metadata. The structured-data builder stays in TypeScript because it is logic, not configuration.>]]
+
+[#conf favicons
+ [:source <::path[source:src] ./confs/favicons.toml>]
+ [:loader <::path[source:src] ./configs/favicons.ts>]
+ [:intent <::text The icon set. Every file lives in /public/favicons and is served from /favicons.>]]
+
+[#conf watermark
+ [:source <::path[source:src] ./confs/watermark.toml>]
+ [:loader <::path[source:src] ./configs/watermark.ts>]
+ [:intent <::text Parallax triquetra watermark: asset, sizes, styles and the rotation / breathing animation constants.>]]
+
+[#conf transition
+ [:source <::path[source:src] ./confs/transition.toml>]
+ [:loader <::path[source:src] ./components/animations/PageTransition.tsx>]
+ [:intent <::text Page transition: pixel matrix geometry, palette, SVG filter, motion timings and gradient. Copy and non-copy values alike live in the conf.>]]
+
+[#conf assets
+ [:source <::path[source:src] ./confs/assets.toml>]
+ [:loader <::path[source:src] ./utils/assets.ts>]
+ [:intent <::text Canonical manifest of every publicly served asset. The programmatic loader exposes it grouped (assets.brand.logo) and flat (asset('brand.logo')).>]]
+
+;; ────────────────────────────────────────────────────────────────────────────
+;; PUBLIC ASSET TOPOLOGY
+;; ────────────────────────────────────────────────────────────────────────────
+@::public :: [
+  [:favicons
+   [:root "/public/favicons"]
+   [:served "/favicons"]
+   [:files [favicon.ico favicon.svg favicon-16x16.png favicon-32x32.png
+            apple-touch-icon.png android-chrome-192x192.png
+            android-chrome-512x512.png mstile-150x150.png
+            browserconfig.xml site.webmanifest]]]
+
+  [:fonts
+   [:root "/public/fonts"]
+   [:served "/fonts"]
+   [:files [CinzelDecorative-Regular.ttf CinzelDecorative-Bold.ttf
+            AwesomelathuscaRegular.woff atkinson-regular.woff atkinson-bold.woff]]]
+
+  [:assets
+   [:root "/public/assets"]
+   [:served "/assets"]
+   [:groups [brand media vector sound cursor]]]
+
+  [:frames
+   [:root "/public/orion-frames"]
+   [:served "/orion-frames"]
+   [:note "Scroll-movie frames, resolved at runtime through assets.story.framePattern."]]
+]
+
+;; ────────────────────────────────────────────────────────────────────────────
+;; INVARIANTS
+;; ────────────────────────────────────────────────────────────────────────────
+@::topology:assert :: [
+  [:no-config-folder
+   [:absent "src/config"]
+   [:reason "Retired in favour of the /configs + /confs pairing."]]
+
+  [:single-asset-source
+   [:forbid-hardcoded-paths "/assets/..."]
+   [:enforced-by "scripts/check-assets.mjs (npm run build)"]]
+
+  [:manifest-integrity
+   [:rule "every path in /confs/*.toml that looks like a file exists in /public"]]
+]

@@ -1,0 +1,133 @@
+/**
+ * THEME FOUNDATIONS
+ * -----------------
+ * Both themes share the same deep-space black canvas — `light:` never repaints
+ * surfaces. The light theme is expressed through the design tokens in
+ * `tokens.css` (accent re-tints, glow softening) plus explicit `light:`/
+ * `dark:` utilities where a component needs them (Tailwind-first; this file
+ * holds only true global foundations, never per-class overrides).
+ *
+ * Only the floating celestial vectors keep blend/filter treatment here, since
+ * they are raw artwork that must sit correctly on the canvas in both themes.
+ */
+
+html,
+body {
+  background-color: var(--bg-base, #020617);
+  color: var(--text-base, #f8fafc);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ── Floating Space Celestial Vectors ── */
+.floating-space-vector {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.45));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.floating-space-vector-wireframe {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.65));
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+/* ── Subtle Sidebar Vertical Scrollbar ── */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+}
+
+/* ── Holiday Mode: Site-Wide Christmas Ornaments & Pizzazz (preserves dark/light theme switcher) ── */
+@keyframes holidaySway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+.holiday-sway {
+  transform-origin: top center;
+  animation: holidaySway 4.2s ease-in-out infinite;
+}
+
+.holiday-sway-delayed {
+  transform-origin: top center;
+  animation: holidaySway 5.1s ease-in-out 0.8s infinite;
+}
+
+html[data-holiday="true"] {
+  --holiday-pine: #166534;
+  --holiday-crimson: #dc2626;
+  --holiday-gold: #f59e0b;
+}
+
+/* 6. Aurora Borealis Winter Sky Shimmer */
+html[data-holiday="true"] body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 220px;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(ellipse at 25% 0%, rgba(22, 163, 74, 0.16), transparent 60%),
+              radial-gradient(ellipse at 75% 0%, rgba(220, 38, 38, 0.12), transparent 60%),
+              radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.10), transparent 55%);
+}
+
+/* 11. Festive Holly-Crimson Selection Highlight */
+html[data-holiday="true"] ::selection {
+  background-color: rgba(220, 38, 38, 0.35);
+  color: #fef3c7;
+}
+
+/* 9. Subtle Frost-Gold Rim Highlight on Surface Panels */
+html[data-holiday="true"] .surface {
+  box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.16);
+}
+
+/* 12. Warm Festive Hover Aura on Interactive Buttons */
+html[data-holiday="true"] button:hover {
+  box-shadow: 0 0 16px rgba(251, 191, 36, 0.22);
+}
+
+html[data-holiday="true"] #global-site-header > div > div {
+  border-color: rgba(22, 163, 74, 0.55);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.45),
+    0 0 26px rgba(22, 163, 74, 0.22),
+    inset 0 1px 0 rgba(251, 191, 36, 0.35);
+}
+
+/* 13. Shimmering Pine-Gold-Crimson Footer Ribbon Trim */
+html[data-holiday="true"] #footer {
+  border-top-color: rgba(220, 38, 38, 0.4);
+}
+
+html[data-holiday="true"] #footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(22, 163, 74, 0.85) 20%,
+    rgba(251, 191, 36, 0.9) 50%,
+    rgba(220, 38, 38, 0.85) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 30;
+}

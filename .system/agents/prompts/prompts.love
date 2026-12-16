@@ -1,0 +1,12 @@
+@Namespace[system:agent:prompts]
+
+
+[#prompt update:views]
+
+[#prompt update:models]
+
+[#prompt update:controller]
+
+[#prompt update:architecture]
+
+[#prompt update:topology]

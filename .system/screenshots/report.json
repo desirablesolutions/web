@@ -1,0 +1,231 @@
+{
+  "url": "http://127.0.0.1:4400/",
+  "errors": [
+    "[desktop] pageerror: scrollProgress is not defined",
+    "[keyboard] pageerror: scrollProgress is not defined",
+    "[hover] pageerror: scrollProgress is not defined",
+    "[mobile] pageerror: scrollProgress is not defined",
+    "[reduced] pageerror: scrollProgress is not defined"
+  ],
+  "failed": [],
+  "desktop": {
+    "loaderMs": 1563,
+    "vitals": {
+      "lcpMs": 420,
+      "lcpElement": "img.w-full",
+      "cls": 0.002
+    },
+    "height": 11491,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "LOGIONTIC GROWTH\nAND OBSERVATIONS SYNTHOM."
+    ],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "LOGOS-OS Mach 1 // Logiontic Growth and Observations Synthom",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 8,
+      "worstFrameMs": 250
+    },
+    "idleMotion": true,
+    "idleAt": "top"
+  },
+  "mobile": {
+    "throttled": false,
+    "loaderMs": 649,
+    "vitals": {
+      "lcpMs": 440,
+      "lcpElement": "img.w-full",
+      "cls": 0
+    },
+    "height": 18372,
+    "overflowX": false,
+    "offenders": [],
+    "h1": [
+      "LOGIONTIC GROWTH\nAND OBSERVATIONS\nSYNTHOM."
+    ],
+    "smallTargets": [],
+    "glHidden": [],
+    "title": "LOGOS-OS Mach 1 // Logiontic Growth and Observations Synthom",
+    "glOn": false,
+    "scrollFps": {
+      "fps": 14,
+      "worstFrameMs": 133
+    }
+  },
+  "files": [
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-00-firstpaint.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-01-hero.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-02-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-03-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-04-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-05-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-06-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/d-07-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/k-01-focus.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/k-02-focus.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/k-03-focus.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/k-04-focus.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-01-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-01-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-02-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-02-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-03-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-03-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-04-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-04-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-05-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-05-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-06-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-06-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-07-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-07-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-08-rest.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/h-08-hover.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/m-01-hero.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/m-02-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/m-03-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/m-04-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/m-05-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/m-06-scroll.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/r-01-hero.png",
+    "/home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/.shots/r-02-mid.png"
+  ],
+  "notes": [
+    "desktop FPS runs headless on a software GPU: treat it as a floor, not a measurement of real hardware"
+  ],
+  "keyboard": {
+    "stops": [
+      "a \"Skip to main content\"",
+      "a \"LOGOS-OS Home\"",
+      "a \"ARCHITECTURE\"",
+      "a \"ECONOMY\"",
+      "a \"REGISTRY\"",
+      "a \"MANIFESTO\"",
+      "a \"JOURNAL\"",
+      "button \"EN · USD\"",
+      "button \"Unlock Secret: The Galaxy on Orion's Bel\"",
+      "button \"Toggle Theme Mode\"",
+      "button \"Toggle Heartbeat Audio\"",
+      "button \"SUPPORT\""
+    ],
+    "skipLinkFirst": true,
+    "noVisibleFocus": [],
+    "invisibleFocus": [],
+    "stuck": false
+  },
+  "hover": {
+    "targets": [
+      {
+        "shot": "h-01",
+        "label": "button \"en · USD\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "scale"
+        ]
+      },
+      {
+        "shot": "h-02",
+        "label": "button \"Unlock Secret: The Galaxy on Orion's Bel\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "scale",
+          "color",
+          "borderColor",
+          "textDecorationColor",
+          "rotate",
+          "opacity",
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-03",
+        "label": "button \"Toggle Theme Mode\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "scale",
+          "rotate"
+        ]
+      },
+      {
+        "shot": "h-04",
+        "label": "button \"Toggle Heartbeat Audio\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "borderColor",
+          "textDecorationColor",
+          "scale"
+        ]
+      },
+      {
+        "shot": "h-05",
+        "label": "button \"SUPPORT\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "scale",
+          "transform"
+        ]
+      },
+      {
+        "shot": "h-06",
+        "label": "div \"Interactive Living Star Triquetra Medall\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "opacity",
+          "transform",
+          "filter"
+        ]
+      },
+      {
+        "shot": "h-07",
+        "label": "button \"Synthesize Thought Resonance\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "color",
+          "textDecorationColor",
+          "scale",
+          "borderColor"
+        ]
+      },
+      {
+        "shot": "h-08",
+        "label": "button \"EXPAND EXEGESIS\"",
+        "interactive": true,
+        "primary": true,
+        "react": "moves",
+        "changed": [
+          "scale"
+        ]
+      }
+    ],
+    "noHoverChange": [],
+    "colorOnly": [],
+    "covered": [],
+    "cursorFollower": false
+  },
+  "reduced": {
+    "hiddenText": 0
+  },
+  "a11y": {
+    "violations": [],
+    "serious": 0,
+    "contrastNeedsReview": 64
+  }
+}

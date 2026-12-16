@@ -1,0 +1,25 @@
+{
+  "raisedUsd": 14850,
+  "scales": [
+    { "id": "seed", "label": "$50K · Seed & Life", "targetUsd": 50000 },
+    { "id": "core", "label": "$250K · Core Infra", "targetUsd": 250000 },
+    { "id": "mesh", "label": "$1M · Global Mesh", "targetUsd": 1000000 },
+    { "id": "hardware", "label": "$5M · Sovereign Hardware", "targetUsd": 5000000 }
+  ],
+  "milestones": [
+    { "amountUsd": 15000, "label": "Architect Medical & Basic Sustenance Floor" },
+    { "amountUsd": 30000, "label": "Annual Below-Poverty Founder Cap ($30K/yr)" },
+    { "amountUsd": 50000, "label": "Mach 1 Alpha + Paid Contributor Bounties" },
+    { "amountUsd": 150000, "label": "Security Hardening Audit + Mobile Clients" },
+    { "amountUsd": 250000, "label": "Community Mesh Relays (Haiti & Global)" },
+    { "amountUsd": 1000000, "label": "Open-Hardware Solar Mainframe Prototyping" }
+  ],
+  "supporters": [
+    { "id": "s-01", "name": "Founding Commons Circle", "role": "Early Patron", "amountUsd": 5000, "date": "2026-08-14", "note": "Preservation & Mach 1 kernel bootstrap" },
+    { "id": "s-02", "name": "Sovereign Mesh Collective", "role": "Infrastructure Ally", "amountUsd": 3200, "date": "2026-09-02", "note": "Offline-first relay & testing hardware" },
+    { "id": "s-03", "name": "Open Cybernetics Readers", "role": "Community Patrons", "amountUsd": 2450, "date": "2026-09-21", "note": "Grassroots micro-donations" },
+    { "id": "s-04", "name": "Haiti Diaspora Builders", "role": "Field Solidarity", "amountUsd": 1800, "date": "2026-10-08", "note": "Neighborhood watch & crisis mesh" },
+    { "id": "s-05", "name": "Anonymous Security Auditor", "role": "Hardening Supporter", "amountUsd": 1250, "date": "2026-10-29", "note": "Zero-telemetry verification" },
+    { "id": "s-06", "name": "Founding Merch & Supporters", "role": "Movement Store", "amountUsd": 1150, "date": "2026-11-15", "note": "Direct Fourthwall & GoFundMe support" }
+  ]
+}

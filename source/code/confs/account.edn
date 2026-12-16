@@ -1,0 +1,72 @@
+{
+  :props {
+    :badge "SOVEREIGN ACCOUNT"
+    :title-lead "ACCOUNT"
+    :title-accent "DASHBOARD"
+    :subtitle "Manage your sovereign identity,  plan, live node status, kernel, telemetry, and channels."
+    :tabs [
+      {:id "overview" :label "Overview"      :href "/account"}
+      {:id "cart"     :label "Cart"          :href "/account/cart"}
+      {:id "plan"     :label "Plan"          :href "/account/plan"}
+      {:id "status"   :label "Member Status" :href "/account/status"}
+      {:id "version"  :label "Version"       :href "/account/version"}
+      {:id "help"     :label "Help"          :href "/account/help"}
+    ]
+    :plan-details {
+      :headline "Sovereign Core & Patronage"
+      :description "Your local-first cognitive runtime is active with zero surveillance telemetry and full access to the L.O.V.E specification."
+      :entitlements [
+        "Full Local Neuro-Ontic Kernel (Mach 1)"
+        "Zero-Knowledge Local State Encryption"
+        "Route-Parameterized Scroll & Telemetry HUD"
+        "Direct Access to Living Updates & Journal"
+      ]
+      :cta-label "Explore Patronage Tiers"
+      :cta-href "#[var:paths:economy]"
+    }
+    :status-details {
+      :headline "Live Node & Trust Telemetry"
+      :description "Your node is synchronized locally with verified perception-reason-act coherence and zero failure residual."
+      :metrics [
+        {:label "Node State"        :value "ONLINE · LOCAL-FIRST"}
+        {:label "Trust XP"          :value "960 XP · Tier III"}
+        {:label "Economic Residual" :value "ΔE 0.01 (Optimal)"}
+        {:label "Hopf Coherence"    :value "η = 98.4%"}
+      ]
+    }
+    :version-details {
+      :headline "Kernel & Conf Bundle Telemetry"
+      :description "Verified build provenance for the LOGOS-OS web surface and EDN-first configuration bundle."
+      :runtime "Astro 7 · React 19 · @logos-os/conf"
+      :changelog-href "#[var:paths:updates]"
+    }
+    :help-details {
+      :headline "Support & Sovereign Documentation"
+      :description "Reach community channels, inspect the teleological manifesto, or follow live kernel dispatches."
+      :links [
+        {:label "Read the Teleological Manifesto" :href "#[var:paths:manifesto]"}
+        {:label "View Living Updates Timeline"    :href "#[var:paths:updates]"}
+        {:label "Explore System Architecture"     :href "#[var:paths:architecture]"}
+        {:label "Open GitHub Organization"        :href "#[var:urls:github]"}
+      ]
+    }
+  }
+  :schema {
+    :badge {:type "text"}
+    :title-lead {:type "text"}
+    :title-accent {:type "text"}
+    :subtitle {:type "text"}
+    :tabs {:type "list"}
+    :plan-details {:type "object"}
+    :status-details {:type "object"}
+    :version-details {:type "object"}
+    :help-details {:type "object"}
+  }
+  :data {
+    :adapter "edn"
+    :module "account"
+    :api {
+      :retrieve {}
+    }
+  }
+}

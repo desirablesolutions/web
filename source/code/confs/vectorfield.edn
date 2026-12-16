@@ -1,0 +1,244 @@
+{
+  :props {
+    :items [
+      {
+        :id "hero-orb-left"
+        :name "Celestial Navigational Astrolabe"
+        :asset "wireframe"
+        :top-pct 3.5
+        :horizontal {
+          :side "left"
+          :offset "4%"
+        }
+        :width 290
+        :height 165
+        :tier "far"
+        :float-class "animate-cosmic-float-1"
+        :delay "-2.4s"
+        :opacity 0.55
+        :is-wireframe true
+        :rotation -10
+      }
+      {
+        :id "hero-nebula-right"
+        :name "Logiontic Genesis Nebula"
+        :nebula-num 4
+        :top-pct 8.5
+        :horizontal {
+          :side "right"
+          :offset "3%"
+        }
+        :width 360
+        :height 360
+        :tier "near"
+        :float-class "animate-cosmic-float-2"
+        :delay "-6.1s"
+        :opacity 0.45
+        :rotation 15
+      }
+      {
+        :id "story-core-left"
+        :name "Deep Void Stellar Core"
+        :nebula-num 10
+        :top-pct 18
+        :horizontal {
+          :side "left"
+          :offset "3%"
+        }
+        :width 380
+        :height 380
+        :tier "mid"
+        :float-class "animate-cosmic-float-3"
+        :delay "-1.5s"
+        :opacity 0.4
+        :rotation -25
+      }
+      {
+        :id "story-orb-right"
+        :name "Orion Celestial Sphere"
+        :asset "wireframe"
+        :top-pct 26.5
+        :horizontal {
+          :side "right"
+          :offset "6%"
+        }
+        :width 270
+        :height 155
+        :tier "near"
+        :float-class "animate-cosmic-float-1"
+        :delay "-7.8s"
+        :opacity 0.52
+        :is-wireframe true
+        :rotation 30
+      }
+      {
+        :id "story-cluster-left"
+        :name "Peirce Phaneron Cluster"
+        :nebula-num 5
+        :top-pct 35
+        :horizontal {
+          :side "left"
+          :offset "5%"
+        }
+        :width 390
+        :height 390
+        :tier "far"
+        :float-class "animate-cosmic-float-2"
+        :delay "-4.2s"
+        :opacity 0.38
+        :rotation 45
+      }
+      {
+        :id "features-astrolabe-right"
+        :name "Sovereign Coordinate Astrolabe"
+        :nebula-num 6
+        :top-pct 45.5
+        :horizontal {
+          :side "right"
+          :offset "4%"
+        }
+        :width 360
+        :height 360
+        :tier "near"
+        :float-class "animate-cosmic-float-3"
+        :delay "-9.0s"
+        :opacity 0.42
+        :rotation -15
+      }
+      {
+        :id "features-orb-left"
+        :name "Semantic Archival Orb"
+        :asset "wireframe"
+        :top-pct 52
+        :horizontal {
+          :side "left"
+          :offset "8%"
+        }
+        :width 260
+        :height 150
+        :tier "mid"
+        :float-class "animate-cosmic-float-1"
+        :delay "-3.7s"
+        :opacity 0.48
+        :is-wireframe true
+        :rotation -20
+      }
+      {
+        :id "leaders-starlight-right"
+        :name "Living Star Nexus"
+        :nebula-num 7
+        :top-pct 61.5
+        :horizontal {
+          :side "right"
+          :offset "5%"
+        }
+        :width 350
+        :height 350
+        :tier "near"
+        :float-class "animate-cosmic-float-2"
+        :delay "-5.5s"
+        :opacity 0.4
+        :rotation 20
+      }
+      {
+        :id "pricing-horizon-left"
+        :name "Sator & Arepo Cosmic Horizon"
+        :nebula-num 8
+        :top-pct 71
+        :horizontal {
+          :side "left"
+          :offset "4%"
+        }
+        :width 380
+        :height 380
+        :tier "mid"
+        :float-class "animate-cosmic-float-1"
+        :delay "-8.2s"
+        :opacity 0.42
+        :rotation -35
+      }
+      {
+        :id "pricing-orb-right"
+        :name "Opera Geometric Sphere"
+        :asset "wireframe"
+        :top-pct 77.5
+        :horizontal {
+          :side "right"
+          :offset "7%"
+        }
+        :width 280
+        :height 160
+        :tier "far"
+        :float-class "animate-cosmic-float-3"
+        :delay "-11.3s"
+        :opacity 0.5
+        :is-wireframe true
+        :rotation 40
+      }
+      {
+        :id "testimonials-continuum-right"
+        :name "Supernova Testimonial Continuum"
+        :nebula-num 9
+        :top-pct 74.5
+        :horizontal {
+          :side "right"
+          :offset "5%"
+        }
+        :width 360
+        :height 360
+        :tier "near"
+        :float-class "animate-cosmic-float-2"
+        :delay "-1.8s"
+        :opacity 0.38
+        :rotation -10
+      }
+      {
+        :id "faq-core-left"
+        :name "Cosmic Core of Inquiries"
+        :nebula-num 10
+        :top-pct 80.5
+        :horizontal {
+          :side "left"
+          :offset "7%"
+        }
+        :width 340
+        :height 340
+        :tier "mid"
+        :float-class "animate-cosmic-float-3"
+        :delay "-4.6s"
+        :opacity 0.35
+        :rotation 18
+      }
+      {
+        :id "footer-nav-orb-right"
+        :name "Logos Eternal Navigational Horizon"
+        :asset "wireframe"
+        :top-pct 87
+        :horizontal {
+          :side "right"
+          :offset "12%"
+        }
+        :width 310
+        :height 175
+        :tier "far"
+        :float-class "animate-cosmic-float-1"
+        :delay "-6.5s"
+        :opacity 0.52
+        :is-wireframe true
+        :rotation 12
+      }
+    ]
+  }
+  :schema {
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "vectorfield"
+    :api {
+      :retrieve {}
+    }
+  }
+}

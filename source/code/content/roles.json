@@ -1,0 +1,232 @@
+{
+  "roles": [
+    {
+      "slug": "education",
+      "sector": "01",
+      "badge": "Education",
+      "icon": "graduation-cap",
+      "title": "Students & Lifelong Learners",
+      "tagline": "Quiet, ad-free study graphs and permanent personal knowledge.",
+      "humanStory": "Whether you are studying for nursing exams on a shared phone or writing a graduate thesis offline, LOGOS keeps every note, citation, and concept linked on your own device — never behind a paywall or buried in algorithmic noise.",
+      "dailyWorkflows": [
+        "Build connected study notebooks and flashcards that stay 100% searchable offline.",
+        "Anchor every research claim to verifiable primary sources with zero hallucination.",
+        "Export your lifelong knowledge vault across any device whenever you graduate or move."
+      ],
+      "offlineCapabilities": [
+        "Local-first Markdown & semantic graph storage",
+        "Zero ads, zero student surveillance, zero subscription lock-in",
+        "Peer study-group sync over local Wi-Fi"
+      ]
+    },
+    {
+      "slug": "healthcare",
+      "sector": "02",
+      "badge": "Healthcare",
+      "icon": "stethoscope",
+      "title": "Nurses, Doctors & Humanitarian Medics",
+      "tagline": "Calm shift handoffs, offline clinical checklists, and humanitarian triage.",
+      "humanStory": "In an overwhelmed hospital ward or a mobile humanitarian aid clinic during a power outage, clinicians need instant, private patient handoffs and grounded reference protocols that never spin on a dead cloud server.",
+      "dailyWorkflows": [
+        "Run fast, structured shift-change handoffs with zero latency and local encryption.",
+        "Keep offline triage, dosing, and emergency aid checklists ready without cell signal.",
+        "Coordinate volunteer clinic supply inventories transparently across care teams."
+      ],
+      "offlineCapabilities": [
+        "Zero-knowledge local patient-note encryption",
+        "Works 100% offline in disaster zones and rural clinics",
+        "Tamper-evident medical supply & aid logs"
+      ]
+    },
+    {
+      "slug": "agriculture",
+      "sector": "03",
+      "badge": "Agriculture",
+      "icon": "sprout",
+      "title": "Farmers & Land Stewards",
+      "tagline": "Offline field logs, seed banks, and cooperative harvest planning.",
+      "humanStory": "Out in the fields miles from a cell tower, growers track rainfall, soil health, planting dates, and cooperative equipment schedules directly on their pocket device — syncing with neighboring farms whenever they meet.",
+      "dailyWorkflows": [
+        "Log seasonal crop rotations, soil moisture, and pest observations completely offline.",
+        "Coordinate shared tractors, irrigation schedules, and seed libraries with local co-ops.",
+        "Keep direct harvest ledgers so farmers keep the full value of their produce."
+      ],
+      "offlineCapabilities": [
+        "Zero-connectivity field journal & weather notes",
+        "Low-battery, sunlight-legible mobile interface",
+        "Cooperative zero-rent market ledgers"
+      ]
+    },
+    {
+      "slug": "service",
+      "sector": "04",
+      "badge": "Service",
+      "icon": "utensils",
+      "title": "Service, Kitchen & Hospitality Workers",
+      "tagline": "Clear shift schedules, calm checklists, and protected off-the-clock life.",
+      "humanStory": "Line cooks, servers, cleaners, and front-desk staff shouldn't have to juggle five invasive group chats just to know tomorrow's shift. LOGOS gives service teams clean opening/closing checklists and keeps work off your personal peace.",
+      "dailyWorkflows": [
+        "View rotating shifts, tip-pool logs, and opening/closing checklists in one calm place.",
+        "Track hours and wages accurately on your own device so nothing goes missing.",
+        "Silence work notifications automatically the moment you clock out."
+      ],
+      "offlineCapabilities": [
+        "Personal hour & wage ledger owned by the worker",
+        "Zero manager surveillance or GPS tracking",
+        "Fast one-tap daily checklists"
+      ]
+    },
+    {
+      "slug": "media",
+      "sector": "05",
+      "badge": "Media",
+      "icon": "newspaper",
+      "title": "Journalists, Witness & Storytellers",
+      "tagline": "Encrypted notebooks, verifiable source trails, and censorship-resistant archives.",
+      "humanStory": "Independent reporters and citizen witnesses documenting abuses need drafts and source lists that stay encrypted on their own hardware — plus cryptographic timestamps proving what happened when.",
+      "dailyWorkflows": [
+        "Link interview transcripts, photos, and public records into a verifiable evidence chain.",
+        "Draft articles offline with zero cloud snooping or AI scraping.",
+        "Publish tamper-evident dispatches even under internet throttling."
+      ],
+      "offlineCapabilities": [
+        "End-to-end encrypted local draft vaults",
+        "Cryptographic timestamping for witness records",
+        "Peer-to-peer mesh relay when networks go dark"
+      ]
+    },
+    {
+      "slug": "civic",
+      "sector": "06",
+      "badge": "Civic & Aid",
+      "icon": "landmark",
+      "title": "Humanitarian Aid & Community Organizers",
+      "tagline": "Transparent mutual-aid ledgers, neighborhood watch, and democratic coordination.",
+      "humanStory": "From neighborhood anti-gang safety meshes in Haiti to local food pantries and disaster-relief crews, organizers use LOGOS to coordinate aid, track every dollar and crate openly, and keep neighbors safe without corporate gatekeepers.",
+      "dailyWorkflows": [
+        "Broadcast verified neighborhood safety alerts and safe-corridor updates over local mesh.",
+        "Maintain open, auditable mutual-aid budgets and food/water distribution logs.",
+        "Run democratic neighborhood assemblies with clear commitments and follow-through."
+      ],
+      "offlineCapabilities": [
+        "Offline peer-to-peer mesh alert network",
+        "Public-audit transparent relief ledgers",
+        "Zero corporate or state kill-switch"
+      ]
+    },
+    {
+      "slug": "commerce",
+      "sector": "07",
+      "badge": "Work & Trade",
+      "icon": "briefcase",
+      "title": "Shopkeepers, Freelancers & Co-op Founders",
+      "tagline": "Zero-rent business tools you own outright — no endless SaaS tolls.",
+      "humanStory": "Corner-store owners, independent freelancers, and worker cooperatives lose thousands every year to bloated software subscriptions. LOGOS gives you invoices, inventory, and roadmaps locally with zero middleman rent.",
+      "dailyWorkflows": [
+        "Track client projects, invoices, and inventory offline on your own laptop or phone.",
+        "Coordinate small teams and co-ops with clear, goal-anchored milestones.",
+        "Keep 100% of your customer history and accounting records in open plain-text formats."
+      ],
+      "offlineCapabilities": [
+        "Zero monthly SaaS rent or platform lock-in",
+        "Open EDN/JSON export for every business record",
+        "Sovereign multi-device sync"
+      ]
+    },
+    {
+      "slug": "care",
+      "sector": "08",
+      "badge": "Care & Home",
+      "icon": "heart-handshake",
+      "title": "Parents, Elders & Family Caregivers",
+      "tagline": "Simple medication reminders, shared family schedules, and private memory vaults.",
+      "humanStory": "Caring for aging parents or raising kids means juggling prescriptions, doctor visits, school pickups, and cherished family stories. LOGOS offers large, gentle, high-contrast tools that elders and caregivers can share privately without ad trackers.",
+      "dailyWorkflows": [
+        "Keep clear, large-print medication and appointment reminders for elders and caregivers.",
+        "Share grocery lists, school calendars, and emergency contacts inside a private family circle.",
+        "Preserve family recipes, voice recordings, and photos in a permanent local archive."
+      ],
+      "offlineCapabilities": [
+        "High-legibility Atkinson typography for elders",
+        "Private family-only sync with zero cloud harvesting",
+        "Works smoothly on older phones and tablets"
+      ]
+    },
+    {
+      "slug": "trades",
+      "sector": "09",
+      "badge": "Trades & Tech",
+      "icon": "wrench",
+      "title": "Mechanics, Builders & Infra Makers",
+      "tagline": "Offline repair manuals, micro-grid blueprints, and deterministic engineering specs.",
+      "humanStory": "Whether you are wiring a neighborhood solar micro-grid, repairing a diesel generator, or shipping open-source code, LOGOS keeps schematics, parts inventories, and verifiable engineering logs right at your fingertips.",
+      "dailyWorkflows": [
+        "Store offline repair manuals, wiring diagrams, and torque specs for field jobs.",
+        "Track shared workshop tools and community infrastructure maintenance logs.",
+        "Coordinate local-first codebases and architectural specs with zero vendor lock-in."
+      ],
+      "offlineCapabilities": [
+        "Instant offline schematic & spec lookup",
+        "Git-compatible local engineering workflows",
+        "Shared community maker-space inventories"
+      ]
+    },
+    {
+      "slug": "transport",
+      "sector": "10",
+      "badge": "Transport",
+      "icon": "truck",
+      "title": "Drivers, Couriers & Supply Runners",
+      "tagline": "Lightweight route logs, safe-corridor checks, and low-battery dispatch.",
+      "humanStory": "Delivery riders, truck drivers, and humanitarian supply couriers need clean manifests, mileage logs, and safe-route alerts that run smoothly on low battery without draining data plans or tracking every bathroom break.",
+      "dailyWorkflows": [
+        "Log deliveries, fuel receipts, and vehicle maintenance offline on the road.",
+        "Check community-verified road conditions and safe transit corridors.",
+        "Keep your own independent earnings and mileage records."
+      ],
+      "offlineCapabilities": [
+        "Ultra-lightweight battery & bandwidth footprint",
+        "Worker-owned trip and expense logs",
+        "Offline manifest verification"
+      ]
+    },
+    {
+      "slug": "arts",
+      "sector": "11",
+      "badge": "Arts & Culture",
+      "icon": "palette",
+      "title": "Musicians, Writers & Cultural Makers",
+      "tagline": "Protected studio flow, living creative archives, and direct community patronage.",
+      "humanStory": "Musicians, poets, painters, and craftspeople deserve a quiet studio free from algorithmic feeds and AI scrapers. LOGOS safeguards your lyric notebooks, demo stems, and sketches while connecting you directly to people who love your craft.",
+      "dailyWorkflows": [
+        "Capture lyrics, chord charts, sketches, and voice memos in a distraction-free studio vault.",
+        "Organize album releases, setlists, and exhibition catalogs without paying platform gatekeepers.",
+        "Share work directly with supporters and local cultural communities."
+      ],
+      "offlineCapabilities": [
+        "Zero AI-training scraping of your creative work",
+        "Offline studio archive for audio notes & drafts",
+        "Direct, zero-cut patronage links"
+      ]
+    },
+    {
+      "slug": "everyone",
+      "sector": "12",
+      "badge": "Everyone",
+      "icon": "globe",
+      "title": "Retirees, Migrants & Every Neighbor",
+      "tagline": "No border, no status, no fee required — a free international cognitive safety net.",
+      "humanStory": "If you are retired, between jobs, displaced across borders, neurodivergent, or simply navigating a hard season of life, you are never an afterthought here. LOGOS gives every human mind a calm, private, portable home that travels with you.",
+      "dailyWorkflows": [
+        "Carry essential documents, contacts, and personal notes safely in an encrypted local vault.",
+        "Use calm, low-stimulation daily routines tailored for neurodivergent clarity.",
+        "Access free offline reference libraries, translation tools, and community resources."
+      ],
+      "offlineCapabilities": [
+        "100% free core forever — zero paywalls",
+        "Portable encrypted identity & memory across borders",
+        "Multi-language, accessible, neurodivergent-friendly UI"
+      ]
+    }
+  ]
+}

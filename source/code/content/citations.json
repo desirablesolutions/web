@@ -1,0 +1,224 @@
+{
+  "items": [
+    {
+      "id": "un-ocha-haiti",
+      "domain": "world",
+      "category": "Haiti",
+      "label": "UN OCHA — Haiti Humanitarian Response Plan & Displacement Overview",
+      "publisher": "UN OCHA",
+      "year": "2024–2025",
+      "url": "https://www.unocha.org/haiti",
+      "note": "Documents armed group territorial control, urban displacement, and critical infrastructure disruption in Port-au-Prince and Artibonite."
+    },
+    {
+      "id": "ohchr-haiti",
+      "domain": "world",
+      "category": "Haiti",
+      "label": "OHCHR — Human Rights Situation in Haiti",
+      "publisher": "UN Human Rights",
+      "year": "2024",
+      "url": "https://www.ohchr.org/en/countries/haiti",
+      "note": "Primary UN human-rights monitoring of gang violence, hospital attacks, and civilian protection gaps."
+    },
+    {
+      "id": "unhcr-sudan",
+      "domain": "world",
+      "category": "Sudan",
+      "label": "UNHCR — Sudan Emergency Situation & Displacement Portal",
+      "publisher": "UNHCR",
+      "year": "2024–2025",
+      "url": "https://data.unhcr.org/en/situations/sudansituation",
+      "note": "Tracks over 11 million displaced people and cross-border humanitarian needs across Sudan, Chad, and South Sudan."
+    },
+    {
+      "id": "ipc-sudan",
+      "domain": "world",
+      "category": "Sudan",
+      "label": "IPC Famine Review Committee — Sudan Acute Food Insecurity Analysis",
+      "publisher": "IPC Global",
+      "year": "2024",
+      "url": "https://www.ipcinfo.org/",
+      "note": "Empirical classification of IPC Phase 5 famine conditions in Darfur and conflict-affected corridors."
+    },
+    {
+      "id": "ocha-opt",
+      "domain": "world",
+      "category": "Levant",
+      "label": "UN OCHA — Occupied Palestinian Territory & Gaza Humanitarian Updates",
+      "publisher": "UN OCHA",
+      "year": "2024–2025",
+      "url": "https://www.ochaopt.org/",
+      "note": "Verified reporting on civilian displacement, water/power infrastructure damage, and medical supply access."
+    },
+    {
+      "id": "unhcr-drc",
+      "domain": "world",
+      "category": "DR Congo",
+      "label": "UNHCR — Democratic Republic of the Congo Situation",
+      "publisher": "UNHCR",
+      "year": "2024–2025",
+      "url": "https://www.unhcr.org/emergencies/dr-congo-emergency",
+      "note": "Documents displacement in North and South Kivu and humanitarian impact of conflict-mineral economies."
+    },
+    {
+      "id": "accessnow-keepiton",
+      "domain": "world",
+      "category": "Digital Rights",
+      "label": "Access Now — #KeepItOn Global Internet Shutdowns Report (Myanmar & Sudan)",
+      "publisher": "Access Now",
+      "year": "2024",
+      "url": "https://www.accessnow.org/campaign/keepiton/",
+      "note": "Empirical tracking of state-mandated telecom blackouts motivating offline-first mesh infrastructure."
+    },
+    {
+      "id": "un-ocha-yemen",
+      "domain": "world",
+      "category": "Yemen",
+      "label": "UN OCHA — Yemen Humanitarian Needs & Response Overview",
+      "publisher": "UN OCHA",
+      "year": "2024–2025",
+      "url": "https://www.unocha.org/yemen",
+      "note": "Documents groundwater scarcity, healthcare fragmentation, and food insecurity affecting 18M+ people."
+    },
+    {
+      "id": "hrw-world-report",
+      "domain": "world",
+      "category": "Global Rights",
+      "label": "Human Rights Watch — World Report (Sahel, Myanmar, Venezuela)",
+      "publisher": "Human Rights Watch",
+      "year": "2025",
+      "url": "https://www.hrw.org/world-report",
+      "note": "Annual country-by-country human rights documentation covering civic repression, displacement, and civilian protection."
+    },
+    {
+      "id": "r4v-venezuela",
+      "domain": "world",
+      "category": "Andes",
+      "label": "R4V — Inter-Agency Coordination Platform for Refugees and Migrants from Venezuela",
+      "publisher": "UNHCR / IOM",
+      "year": "2024–2025",
+      "url": "https://www.r4v.info/",
+      "note": "Regional data on 7.7M+ Venezuelan refugees and migrants across Latin America and the Caribbean."
+    },
+    {
+      "id": "amnesty-world",
+      "domain": "world",
+      "category": "Global Rights",
+      "label": "Amnesty International — State of the World's Human Rights",
+      "publisher": "Amnesty International",
+      "year": "2024–2025",
+      "url": "https://www.amnesty.org/en/latest/research/",
+      "note": "Independent human-rights research documenting violations, censorship, and climate-linked displacement worldwide."
+    },
+    {
+      "id": "acled-data",
+      "domain": "world",
+      "category": "Conflict Data",
+      "label": "ACLED — Armed Conflict Location & Event Data",
+      "publisher": "ACLED",
+      "year": "2024–2025",
+      "url": "https://acleddata.com/",
+      "note": "Real-time disaggregated data collection on political violence and civilian targeting globally."
+    },
+    {
+      "id": "ostrom-commons",
+      "domain": "economy",
+      "category": "Commons",
+      "label": "Governing the Commons: The Evolution of Institutions for Collective Action",
+      "publisher": "Elinor Ostrom · Cambridge University Press",
+      "year": "1990",
+      "url": "https://en.wikipedia.org/wiki/Governing_the_Commons",
+      "note": "Nobel-winning empirical proof that self-governing polycentric micro-unions outperform both state coercion and extractive privatization."
+    },
+    {
+      "id": "hirschman-exit",
+      "domain": "economy",
+      "category": "Political Strategy",
+      "label": "Exit, Voice, and Loyalty: Responses to Decline in Firms, Organizations, and States",
+      "publisher": "Albert O. Hirschman · Harvard University Press",
+      "year": "1970",
+      "url": "https://en.wikipedia.org/wiki/Exit,_Voice,_and_Loyalty",
+      "note": "Formalizes how coordinated voluntary exit into superior mutual-support systems strips extractive monopolies of leverage."
+    },
+    {
+      "id": "olson-collective-action",
+      "domain": "economy",
+      "category": "Game Theory",
+      "label": "The Logic of Collective Action: Public Goods and the Theory of Groups",
+      "publisher": "Mancur Olson · Harvard University Press",
+      "year": "1965",
+      "url": "https://en.wikipedia.org/wiki/The_Logic_of_Collective_Action",
+      "note": "Demonstrates why small, high-trust micro-unions solve free-rider coordination costs far more efficiently than monolithic bureaucracies."
+    },
+    {
+      "id": "polanyi-transformation",
+      "domain": "economy",
+      "category": "Political Economy",
+      "label": "The Great Transformation: The Political and Economic Origins of Our Time",
+      "publisher": "Karl Polanyi",
+      "year": "1944",
+      "url": "https://en.wikipedia.org/wiki/The_Great_Transformation_(book)",
+      "note": "Shows how markets were historically disembedded from human reciprocity — and why re-embedding value in mutual support is structurally necessary."
+    },
+    {
+      "id": "sen-freedom",
+      "domain": "economy",
+      "category": "Teleological Economics",
+      "label": "Development as Freedom (Capability Approach)",
+      "publisher": "Amartya Sen · Oxford University Press",
+      "year": "1999",
+      "url": "https://en.wikipedia.org/wiki/Development_as_Freedom",
+      "note": "Defines economic progress by expanded real human capabilities and agency rather than extractive GDP rent."
+    },
+    {
+      "id": "coase-firm",
+      "domain": "economy",
+      "category": "Institutional Math",
+      "label": "The Nature of the Firm (Transaction Cost Economics)",
+      "publisher": "Ronald Coase · Economica",
+      "year": "1937",
+      "url": "https://en.wikipedia.org/wiki/The_Nature_of_the_Firm",
+      "note": "Establishes that when open-source protocols collapse coordination cost c_coord → 0, voluntary peer networks replace hierarchical firms."
+    },
+    {
+      "id": "bateson-ecology",
+      "domain": "theory",
+      "category": "Cybernetics",
+      "label": "Steps to an Ecology of Mind",
+      "publisher": "Gregory Bateson",
+      "year": "1972",
+      "url": "https://en.wikipedia.org/wiki/Steps_to_an_Ecology_of_Mind",
+      "note": "Foundational cybernetic treatise on difference-that-makes-a-difference, double-bind escape, and systems epistemology."
+    },
+    {
+      "id": "lacan-sinthome",
+      "domain": "theory",
+      "category": "Psychoanalysis",
+      "label": "The Sinthome (Seminar XXIII)",
+      "publisher": "Jacques Lacan",
+      "year": "1975–1976",
+      "url": "https://en.wikipedia.org/wiki/Sinthome",
+      "note": "Topological fourth ring binding Real, Symbolic, and Imaginary — the structural inspiration for the LOGOS Synthome."
+    },
+    {
+      "id": "marx-grundrisse",
+      "domain": "theory",
+      "category": "Political Economy",
+      "label": "Grundrisse — Fragment on Machines & General Intellect",
+      "publisher": "Karl Marx",
+      "year": "1857–1858",
+      "url": "https://en.wikipedia.org/wiki/Grundrisse",
+      "note": "Anticipates automated knowledge commons where collective scientific intellect transcends wage-labor extraction."
+    },
+    {
+      "id": "haitian-revolution",
+      "domain": "theory",
+      "category": "Liberation History",
+      "label": "The Haitian Revolution (1791–1804)",
+      "publisher": "Historical Archive",
+      "year": "1791–1804",
+      "url": "https://en.wikipedia.org/wiki/Haitian_Revolution",
+      "note": "The only successful self-emancipation revolution establishing an independent sovereign republic against colonial extraction."
+    }
+  ]
+}

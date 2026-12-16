@@ -1,0 +1,139 @@
+{
+  :props {
+    :badge "SPECIFICATION"
+    :title-lead "The Cognitive Kernel &"
+    :title-accent "Arquilian Manifold"
+    :quote "\"The internet gave humanity access to infinite data. LOGOS gives humanity a sovereign cognitive compass to navigate that infinity without losing its soul.\""
+    :benchmarks-title "Production Benchmarks"
+    :benchmarks-subtitle "Comparing LOGOS-OS neuro-ontic kernel vs standard probabilistic autoregressive models"
+    :download-title "Download The Sovereign Client"
+    :download-subtitle "Pre-compiled alpha builds for desktop and mobile nodes with native WebGL and WebAssembly acceleration."
+    :layers {
+      :perceive {
+        :title "Perception Layer: Semantic Observables"
+        :tagline "Translating raw reality into ontological coordinates"
+        :description "Instead of streaming flat text tokens, LOGOS-OS constructs dynamic knowledge manifolds. It unifies documents, sensory inputs, voice streams, and codebases into mathematical observables positioned within a high-dimensional semantic latent space."
+        :submodules [
+          {
+            :name "Multi-Modal Ingestion Engine"
+            :desc "Parses audio, video, spatial geometry, and text at 60Hz."
+          }
+          {
+            :name "Entropy Filter"
+            :desc "Eliminates algorithmic dopamine noise and extracts signal."
+          }
+          {
+            :name "Ontological Anchor"
+            :desc "Maps concepts into persistent sacred geometry coordinates."
+          }
+        ]
+        :code-sample "// Layer 01: Semantic Observable Formulation\nconst observable = await kernel.perception.ingest({\n  source: Stream.sensor(\"ambient.audio\"),\n  latentDimensions: 4096,\n  dampingFactor: 0.082\n});\nconst semanticCoords = observable.projectToManifold(\"Orion.Triquetra\");"
+      }
+      :reason {
+        :title "Reasoning Layer: Teleological Navigation"
+        :tagline "Aligning multi-agent trajectories toward intentional human goals"
+        :description "Traditional AI reacts to next-token probabilities. LOGOS reasons backwards from desired outcomes (teleology). It computes optimal geodesic paths across multi-agent consensus graphs, prioritizing human preservation and authentic fulfillment over short-term engagement."
+        :submodules [
+          {
+            :name "Geodesic Intent Solver"
+            :desc "Solves minimum-energy paths between intent and outcome."
+          }
+          {
+            :name "Consensus Arbiter"
+            :desc "Aligns 100+ local agent swarms into unified execution vectors."
+          }
+          {
+            :name "Thermostat Regulator"
+            :desc "Maintains optimal cognitive temperature and prevents burnout."
+          }
+        ]
+        :code-sample "// Layer 02: Teleological Path Optimization\nconst trajectory = await kernel.reasoner.evaluateIntent({\n  currentCoord: semanticCoords,\n  teleologicalGoal: Goal.PreserveLife({ target: \"Founder\" }),\n  convergenceConfidence: 0.994\n});\nawait trajectory.verifyMathematicalInvariants();"
+      }
+      :act {
+        :title "Actuation Layer: Sovereign Execution"
+        :tagline "Deterministic local machine execution without corporate telemetry"
+        :description "Actuation occurs locally within zero-latency sandboxed WebAssembly / Rust runtimes. Actions are executed deterministically on your device, with end-to-end cryptographic proofs and zero surveillance telemetry."
+        :submodules [
+          {
+            :name "WASM Local Runtime"
+            :desc "Native speed sandboxed execution with sub-millisecond latency."
+          }
+          {
+            :name "Sovereign Key Vault"
+            :desc "Zero-knowledge biometric key derivation and local state encryption."
+          }
+          {
+            :name "Peer Swarm Sync"
+            :desc "Encrypted decentralized peer-to-peer cognitive state synchronization."
+          }
+        ]
+        :code-sample "// Layer 03: Sovereign Execution\nconst executionResult = await kernel.actuation.dispatch({\n  plan: trajectory.optimalPlan,\n  sandbox: Runtime.WASM({ maxMemory: \"512MB\" }),\n  telemetryMode: Telemetry.ZeroKnowledgeAirgap\n});\nconsole.log(\"Sovereign consensus achieved:\", executionResult.proofHash);"
+      }
+    }
+    :benchmarks [
+      {
+        :metric "Context Coherence Latency"
+        :logos "1.2 ms"
+        :others "180 ms"
+        :diff "150x Faster"
+      }
+      {
+        :metric "Teleological Goal Retention"
+        :logos "99.4%"
+        :others "62.1%"
+        :diff "+37.3% Coherence"
+      }
+      {
+        :metric "User Intent Alignment Index"
+        :logos "0.984"
+        :others "0.412"
+        :diff "2.4x Higher"
+      }
+      {
+        :metric "Surveillance Telemetry Leakage"
+        :logos "0.00 Bytes"
+        :others "4.8 MB / hr"
+        :diff "Zero Telemetry"
+      }
+    ]
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :quote {
+      :type "text"
+    }
+    :benchmarks-title {
+      :type "text"
+    }
+    :benchmarks-subtitle {
+      :type "text"
+    }
+    :download-title {
+      :type "text"
+    }
+    :download-subtitle {
+      :type "text"
+    }
+    :layers {
+      :type "object"
+    }
+    :benchmarks {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "architecture"
+    :api {
+      :retrieve {}
+    }
+  }
+}

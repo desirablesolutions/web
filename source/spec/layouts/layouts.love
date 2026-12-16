@@ -1,0 +1,6 @@
+@Namespace[spec:layouts]
+
+[#module layouts
+ [:role ::View]
+ [:intent <::text Astro document, page, and content shells providing SEO JSON-LD, theme pre-paint, Lenis scroll, and accessibility landmarks mirroring code/layouts/.>]
+ [:exports [layout page content]]]

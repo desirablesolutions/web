@@ -1,0 +1,75 @@
+{
+  "storefront": {
+    "provider": "Fourthwall",
+    "currency": "USD",
+    "causeSplit": "100% of net proceeds fund LOGOS-OS open-source development & architect medical preservation."
+  },
+  "products": [
+    {
+      "id": "triquetra-heavy-hoodie",
+      "category": "Apparel",
+      "badge": "FOUNDING EDITION",
+      "name": "Triquetra Heavyweight Hoodie",
+      "price": 78,
+      "accent": "from-cyan-500/30 via-indigo-500/20 to-slate-950",
+      "variants": ["S", "M", "L", "XL", "2XL"],
+      "description": "480gsm organic French terry with embroidered sacred-geometry Triquetra crest and woven 'Sovereign by Default' cuff tag.",
+      "impact": "Funds 6 hours of kernel engineering & medical care"
+    },
+    {
+      "id": "eversion-tee",
+      "category": "Apparel",
+      "badge": "LIMITED DROP",
+      "name": "Economic Eversion Oversized Tee",
+      "price": 42,
+      "accent": "from-emerald-500/30 via-cyan-500/20 to-slate-950",
+      "variants": ["S", "M", "L", "XL", "2XL"],
+      "description": "Heavy combed cotton tee featuring the Penrose contour integral of Economic Eversion on the back and minimal Triquetra mark on the chest.",
+      "impact": "Supports offline mesh node testing"
+    },
+    {
+      "id": "love-monograph-print",
+      "category": "Print",
+      "badge": "COLLECTOR",
+      "name": "L.O.V.E. Manifesto Archival Print",
+      "price": 36,
+      "accent": "from-amber-500/30 via-rose-500/20 to-slate-950",
+      "variants": ["12×18\"", "18×24\""],
+      "description": "Museum-grade matte giclée print of the 12 Sectors of Human Control dodecagram and the Four Invariant Axioms.",
+      "impact": "Directly supports independent research"
+    },
+    {
+      "id": "sovereign-field-cap",
+      "category": "Apparel",
+      "badge": "EVERYDAY",
+      "name": "Mach 1 Sovereign Field Cap",
+      "price": 34,
+      "accent": "from-purple-500/30 via-cyan-500/20 to-slate-950",
+      "variants": ["One Size"],
+      "description": "Unstructured washed slate cotton twill dad cap with high-density silver-cyan Triquetra embroidery.",
+      "impact": "Funds community documentation & translations"
+    },
+    {
+      "id": "cybernetics-sticker-pack",
+      "category": "Artifacts",
+      "badge": "STARTER",
+      "name": "Cybernetics & Topos Die-Cut Pack (8×)",
+      "price": 16,
+      "accent": "from-sky-500/30 via-teal-500/20 to-slate-950",
+      "variants": ["Holographic", "Matte"],
+      "description": "Weatherproof vinyl die-cuts: Triquetra, 12-Sector Star, Sheaf Gluing Axiom, and 'Zero-Rent Commons' laptop badges.",
+      "impact": "Spreads the movement on every laptop"
+    },
+    {
+      "id": "ceramic-synthome-mug",
+      "category": "Artifacts",
+      "badge": "STUDIO",
+      "name": "Synthome Deep-Work Ceramic Mug",
+      "price": 24,
+      "accent": "from-rose-500/30 via-amber-500/20 to-slate-950",
+      "variants": ["11 oz", "15 oz"],
+      "description": "Matte obsidian stoneware mug with wrap-around Orion constellation diagram and '0% Algorithmic Extraction' base mark.",
+      "impact": "Fuels late-night sovereign builds"
+    }
+  ]
+}

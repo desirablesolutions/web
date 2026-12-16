@@ -1,0 +1,245 @@
+/**
+ * SPACE-OBSIDIAN & GRAPHITE EDITORIAL VISUAL LAYER
+ * ------------------------------------------------
+ * Crisp, calm, human-designed space aesthetic:
+ *  - Dark mode : deep cosmic obsidian black (`rgba(7, 9, 14, 0.88)`) with
+ *    subtle starlight silver top-edge sheen and clean graphite rims.
+ *  - Light mode: clean cool-grey architectural glass (`rgba(246, 247, 250, 0.94)`)
+ *    with neutral graphite hairlines and deep obsidian ink.
+ *  - Geometry  : balanced, comfortable rounding (`1.25rem` panels, `1rem` cards)
+ *    with subtle inset framing and zero excessive neon bloom.
+ *  - Typography: balanced heading wrap, pretty prose rhythm, tabular numerals.
+ */
+
+:root {
+  --aa-space-surface: rgba(7, 9, 14, 0.88);
+  --aa-space-sheen: linear-gradient(180deg, rgba(226, 232, 240, 0.06) 0%, rgba(7, 9, 14, 0) 40%);
+  --aa-space-border: rgba(148, 163, 184, 0.22);
+  --aa-light-surface: rgba(246, 247, 250, 0.94);
+  --aa-light-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(241, 243, 248, 0.5) 100%);
+  --aa-light-border: rgba(15, 23, 42, 0.14);
+  --aa-light-ink: #0f172a;
+  --aa-radius-panel: 1.25rem;
+  --aa-radius-card: 1rem;
+}
+
+/* ── 1. Optical Typography & Craft ── */
+@layer base {
+  body {
+    font-family: var(--font-readable, 'Atkinson Hyperlegible', system-ui, sans-serif);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2 {
+    text-wrap: balance;
+    letter-spacing: -0.018em;
+    line-height: 1.05;
+  }
+
+  h3, h4 {
+    text-wrap: balance;
+    letter-spacing: -0.01em;
+  }
+
+  p, blockquote, li {
+    text-wrap: pretty;
+  }
+
+  code, pre, time, .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid rgba(226, 232, 240, 0.85);
+    outline-offset: 2px;
+  }
+}
+
+/* ── 2. Comfortable Architectural Rounding ── */
+main .surface:where(.rounded-\[2\.5rem\], .rounded-\[2rem\], .rounded-3xl) {
+  border-radius: var(--aa-radius-panel);
+  outline: 1px solid rgba(148, 163, 184, 0.1);
+  outline-offset: -5px;
+}
+
+main .surface:where(.rounded-2xl) {
+  border-radius: var(--aa-radius-card);
+}
+
+/* ── 3. Dark Mode: Cosmic Obsidian Black + Starlight Rim ── */
+html[data-theme="dark"] .surface,
+html.dark .surface {
+  background-color: var(--aa-space-surface);
+  background-image: var(--aa-space-sheen);
+  border-color: var(--aa-space-border);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+html[data-theme="dark"] main .surface:hover {
+  border-color: rgba(203, 213, 225, 0.38);
+}
+
+/* ── 4. Light Mode: Cool Architectural Grey Glass ── */
+html[data-theme="light"] .surface,
+html.light .surface {
+  background-color: var(--aa-light-surface);
+  background-image: var(--aa-light-sheen);
+  border-color: var(--aa-light-border);
+  color: var(--aa-light-ink);
+  box-shadow:
+    0 4px 18px rgba(15, 23, 42, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="light"] main .surface:where(.rounded-\[2\.5rem\], .rounded-\[2rem\], .rounded-3xl) {
+  outline: 1px solid rgba(15, 23, 42, 0.08);
+  outline-offset: -5px;
+}
+
+html[data-theme="light"] main .surface:hover {
+  border-color: rgba(51, 65, 85, 0.32);
+}
+
+/* ── 5. Calm Excessive Neon Glows ── */
+main [class*="shadow-[0_0_60px"] {
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+/* ── Persisted banner dismissal (set pre-paint by layout.astro) ── */
+html[data-banner="closed"] #top-announcement-banner {
+  display: none !important;
+}
+
+/* Immediately pull sticky header to top edge on SSR before JS hydrates when banner is closed */
+html[data-banner="closed"] #global-site-header {
+  top: 0.375rem !important;
+}
+
+html[data-banner="closed"] .aa-sticky-filter {
+  top: 4.5rem !important;
+}
+
+/* ── Mobile Header, Main Content & Sticky Footer Clearance ── */
+@media (max-width: 639px) {
+  #main-content {
+    padding-top: 0.75rem;
+    padding-bottom: 5.5rem;
+  }
+
+  #footer {
+    padding-top: 3.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* ── Economy Simulator Big Tactile Dials & Range Sliders ── */
+.aa-economy-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.15rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.32);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+  cursor: grab;
+  touch-action: pan-y;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aa-economy-slider:hover,
+.aa-economy-slider:focus-visible {
+  border-color: rgba(56, 189, 248, 0.75);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65), 0 0 14px rgba(56, 189, 248, 0.28);
+}
+
+.aa-economy-slider:active {
+  cursor: grabbing;
+}
+
+.aa-economy-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 45%, #38bdf8 100%);
+  border: 3px solid #020617;
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.8),
+    0 6px 16px rgba(0, 0, 0, 0.65);
+  cursor: grab;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease;
+}
+
+.aa-economy-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 3px rgba(56, 189, 248, 1),
+    0 8px 20px rgba(56, 189, 248, 0.45);
+}
+
+.aa-economy-slider::-webkit-slider-thumb:active {
+  transform: scale(1.18);
+  cursor: grabbing;
+}
+
+.aa-economy-slider::-moz-range-thumb {
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #e2e8f0 45%, #38bdf8 100%);
+  border: 3px solid #020617;
+  box-shadow:
+    0 0 0 2px rgba(56, 189, 248, 0.8),
+    0 6px 16px rgba(0, 0, 0, 0.65);
+  cursor: grab;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease;
+}
+
+.aa-economy-slider::-moz-range-thumb:hover {
+  transform: scale(1.12);
+}
+
+/* ── Sticky filter bars: one flat, horizontally scrollable row on mobile/tablet ── */
+@media (max-width: 1023px) {
+  .aa-filterbar {
+    border-radius: 9999px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .aa-filterbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Force every nested flex group onto a single non-wrapping row */
+  .aa-filterbar.flex,
+  .aa-filterbar div {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    width: max-content;
+  }
+  .aa-filterbar > div {
+    min-width: 100%;
+  }
+
+  .aa-filterbar button,
+  .aa-filterbar a,
+  .aa-filterbar .relative {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    white-space: nowrap;
+  }
+  .aa-filterbar .relative {
+    width: 14rem !important;
+  }
+}

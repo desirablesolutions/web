@@ -1,0 +1,23 @@
+@Namespace[spec:includes:header]
+
+[#include header
+ [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/ui/includes/header.tsx>]
+ [:config <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/confs/header.edn>]
+ [:typology ::IncludeViewIR]]
+
+@::model:schema :: [
+    :props [
+        :brand [:name :badge :title :home-label :logo-alt]
+        :app [:label :href :title]
+        :links List[:id :label :short :href :icon]
+        :secondary-links List[:label :href]
+        :status [:sub-title :status-text :version-text]
+        :styles [:outer-wrapper :inner-pill :pill-height]
+        :labels [:theme-toggle :audio-toggle :open-menu]
+    ]
+    :schema Map[Field]
+    :data [
+        :adapter "edn"
+        :module "header"
+    ]
+]

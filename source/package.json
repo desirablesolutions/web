@@ -1,0 +1,58 @@
+{
+  "name": "web.logos-os",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "gen:conf": "node scripts/build-app-edn.mjs",
+    "gen:i18n": "node scripts/i18n-preset.mjs",
+    "dev": "node scripts/build-app-edn.mjs && astro dev",
+    "build": "node scripts/build-app-edn.mjs && node scripts/check-assets.mjs && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "bun test",
+    "check:assets": "node scripts/check-assets.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^7.0.5",
+    "@astrojs/react": "^7.0.1",
+    "@astrojs/rss": "^4.0.19",
+    "@astrojs/sitemap": "^3.7.3",
+    "@clerk/clerk-react": "^5.61.3",
+    "@nanostores/persistent": "^1.3.5",
+    "@nanostores/react": "^2.0.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.1",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.186.0",
+    "astro": "^7.1.6",
+    "canvas-confetti": "^1.9.4",
+    "developer-icons": "^7.1.0",
+    "framer-motion": "^14.4.0",
+    "katex": "^0.19.1",
+    "lenis": "^1.3.26",
+    "lucide-react": "^1.55.0",
+    "nanostores": "^1.5.5",
+    "pixi.js": "^8.22.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "sharp": "^0.35.0",
+    "smol-toml": "^1.9.1",
+    "tailwindcss": "^4.3.3",
+    "three": "^0.186.1",
+    "zustand": "^5.0.15"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@types/katex": "^0.16.8",
+    "axe-core": "^4.14.0",
+    "playwright": "^1.64.1",
+    "typescript": "6"
+  }
+}

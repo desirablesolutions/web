@@ -1,0 +1,150 @@
+treeView-beta
+
+web/ ## website repository root
+ .system/ ## system metaprogram & agents
+  agent/
+   commands/
+   context/
+    context.love ## active cognitive context
+   jobs/
+    01.job.love ## refactor job
+   prompts/
+  designs/
+   topology.mermaid ## strict-mvc topology
+   filetree.mermaid ## file refactor tree
+   header.mermaid
+   footer.mermaid
+  logos-os.web.love ## metaprogram of web
+ docs/ ## architecture & system docs
+ source/ :::highlight ## astro web application
+  public/
+   assets/
+    sounds/ ## chopin-9.wav (ambient.mp3 removed)
+    media/
+    vectors/
+   favicons/
+   fonts/
+   orion-frames/
+  code/ ## strict-mvc application source
+   content.config.ts ## bridge to models/configs/content.config.ts
+   pages/
+    [...slug].astro ## single catch-all for routes.toml rows
+    404.astro
+    rss.xml.js
+    journal/
+     [slug].astro ## content collection entries
+    api/
+     account.json.ts
+     payment.json.ts
+     share.json.ts
+     telemetry.json.ts
+   routes/
+    pages.ts ## route resolving helpers
+    data.ts ## programmatic endpoint specs
+   models/
+    confs/ ## .toml configuration files
+     routes.toml
+     site.toml
+     seo.toml
+     assets.toml
+     audio.toml
+     profile.toml
+     ...
+    configs/ ## typed loaders
+     content.config.ts
+     index.ts
+     site.ts
+     ...
+    data/ ## .yaml rich data (converted from JSON)
+     about.yaml
+     faq.yaml
+     features.yaml
+     heroWidgets.yaml
+     mission.yaml
+     partners.yaml
+     pricing.yaml
+     testimonials.yaml
+     views.yaml
+     languages/
+      en.yaml
+      es.yaml
+      ...
+     story/
+      chapters.yaml
+    stores/ ## Zustand state stores
+     useAudioStore.ts
+     useTelemetryStore.ts
+     useThemeStore.ts
+     ...
+    types/
+    content/
+     blog/
+    assets/
+   controllers/
+    services/ ## DI container and services
+     api.ts ## DI API service container
+     AccountService.ts
+     NewsletterService.ts
+     DonationFunnel.ts
+     AudioController.ts
+     ConfettiController.ts
+    hooks/ ## client hooks
+     useAccount.ts
+     usePayment.ts
+     useNewsletter.ts
+     useAudioFeedback.ts
+     useConf.ts
+     ...
+    db/
+     localStorageRepo.ts
+     donorStarDb.ts
+     telemetryCacheDb.ts
+    utils/
+     yaml.ts ## loadYaml loader
+     toml.ts
+     audio.ts
+     journal.ts
+     assets.ts
+     registry.ts
+   views/
+    ui/ ## in-folder views
+     about/
+     architecture/
+     economy/
+     faq/
+     features/
+     hero/
+     journal/
+     leaders/
+     manifesto/
+     pricing/
+     stars/
+     story/
+     testimonials/
+    components/ ## in-folder components
+     icons/
+     glass/
+     vector-field/
+     language-switcher/
+     watermark/
+     ...
+    layouts/ ## in-folder layouts
+     layout/
+     page/
+     content/
+    includes/ ## in-folder includes
+     header/
+     footer/
+     banner/
+     profile/
+     transition/
+     view/
+    widgets/ ## in-folder widgets
+     galaxy/
+     phaneron/
+     scroll/
+    styles/
+     global.css
+     modules/
+  scripts/
+   check-assets.mjs ## asset manifest validator

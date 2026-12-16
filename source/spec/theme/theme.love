@@ -1,0 +1,5 @@
+@Namespace[spec:theme]
+
+[#module theme
+ [:role ::View]
+ [:intent <::text Theme resolution and dark/light token bridge mirroring code/theme/.>]]

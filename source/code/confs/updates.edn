@@ -1,0 +1,136 @@
+{
+  :props {
+    :badge "DEVELOPMENT TELEMETRY"
+    :title-lead "LIVING"
+    :title-accent "UPDATES"
+    :subtitle "A transparent, component-level timeline of every kernel milestone, metalanguage spec, library release, and interface refinement across the LOGOS-OS ecosystem."
+    :search-placeholder "Filter releases, components, or commits…"
+    :items [
+      {
+        :id "conf-lib-v1"
+        :version "v0.4.0"
+        :date "2026-11-19"
+        :component "CONF LIB"
+        :status "shipped"
+        :title "Isolated @logos-os/conf Library & Single-Bundle app.edn Boot"
+        :summary "Extracted a standalone, data-source-agnostic MVC configuration library with ViewConfIR ({:props :schema :data}), #[namespace::action] verb grammar, and compile-time SHA-256 bundle validation."
+        :highlights [
+          "All 21 view modules unified under {:props :schema :data} IR with strict compile-time validation"
+          "Zero-drift app.edn bundle with :meta hash, timestamp, and module count"
+          "Shorthand variable-ref deduplication across the entire conf tree"
+        ]
+        :commit "8e8853e"
+        :repo "conf-lib"
+      }
+      {
+        :id "web-ui-routing-registry"
+        :version "v0.3.8"
+        :date "2026-11-19"
+        :component "WEB UI"
+        :status "shipped"
+        :title "Registry-Driven Astro Routing & Theme-Aware Glass Chrome"
+        :summary "Unified all site routes under routeRegistry + single catch-all [...slug].astro, restored the landing screen sequence, fixed ESM circular hydration, and upgraded header/footer/journal surfaces."
+        :highlights [
+          "100% registry-driven routes with parameterized getRoute(name)"
+          "Solid theme-aware account dropdown, pure white light-mode footer, and floating glass journal filter"
+          "Config-driven quotation carousel (Rummel, Wiener, Beer, Galtung, von Foerster, Arendt)"
+        ]
+        :commit "e219703"
+        :repo "web"
+      }
+      {
+        :id "love-metalanguage-spec"
+        :version "v0.3.2"
+        :date "2026-11-18"
+        :component "L.O.V.E"
+        :status "shipped"
+        :title "Bracket-Only RPN Lisp & .love Metaprogram Spec Subsystem"
+        :summary "Formalized the L.O.V.E declarative schema and bracket-only RPN Lisp grammar across source/spec/ to unify goals, invariants, and executable job trajectories."
+        :highlights [
+          "Formal @Namespace, [#goal ...], @::model:schema, and @::rules:always/never constructs"
+          "Full spec coverage for includes, views, components, and jobs"
+          "Pure L.O.V.E teleological goal showcase live on the landing page"
+        ]
+        :commit "115d93e"
+        :repo "love-lang"
+      }
+      {
+        :id "foremerge-swarm-mesh"
+        :version "v0.3.0"
+        :date "2026-11-12"
+        :component "FOREMERGE"
+        :status "in-progress"
+        :title "Local-First Semantic Coordination & ChangeSet Verification"
+        :summary "Building deterministic multi-agent intent publishing, semantic scope claiming, and zero-conflict ChangeSet reconciliation over local Git repositories."
+        :highlights [
+          "MCP server integration for parallel agent intent & conflict checks"
+          "Trusted named verification checks before ChangeSet acceptance"
+          "Zero cloud telemetry — 100% local repository coordination"
+        ]
+        :commit "main"
+        :repo "foremerge"
+      }
+      {
+        :id "kernel-mach1-runtime"
+        :version "v0.2.5"
+        :date "2026-10-28"
+        :component "KERNEL"
+        :status "in-progress"
+        :title "Mach 1 Neuro-Symbolic Kernel & Peirce Triadic Grounding"
+        :summary "Core perception-reasoning-actuation cybernetic loop grounding raw sensory and textual streams into verifiable semantic observables."
+        :highlights [
+          "Sub-2ms local WASM context coherence pipeline"
+          "Triadic Sign-Object-Interpretant grounding to eliminate hallucination"
+          "Content-addressable semantic archival over IndexedDB and IPFS"
+        ]
+        :commit "mach-1"
+        :repo "logos-core"
+      }
+      {
+        :id "sovereign-desktop-alpha"
+        :version "v0.5.0"
+        :date "2026-12-15"
+        :component "KERNEL"
+        :status "planned"
+        :title "Sovereign Desktop & Mobile Alpha Binaries"
+        :summary "Pre-compiled local-first alpha packages for Linux, macOS, Windows, and mobile edge nodes with native WebGL/WebGPU acceleration."
+        :highlights [
+          "Offline-first cryptographic key vault and biometric derivation"
+          "Peer-to-peer encrypted swarm sync across personal devices"
+          "Direct integration with the L.O.V.E goal solver"
+        ]
+        :commit "planned"
+        :repo "logos-core"
+      }
+    ]
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :search-placeholder {
+      :type "text"
+    }
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "updates"
+    :collection "updates"
+    :source "content/updates.json"
+    :api {
+      :retrieve {}
+    }
+  }
+}

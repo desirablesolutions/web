@@ -1,0 +1,18 @@
+{
+  :props {
+    :badge "12 SECTORS OF HUMAN CONTROL"
+    :title-lead "THE TWELVE"
+    :title-accent "SECTORS"
+    :subtitle "Every coercive system operates across twelve interlocking domains of human control. LOGOS-OS maps each sector and its intersections directly to sovereign citizen roles and mutual-support micro-unions."
+  }
+  :schema {
+    :badge {:type "text" :required true}
+    :title-lead {:type "text" :required true}
+    :title-accent {:type "text" :required true}
+    :subtitle {:type "text" :required true}
+  }
+  :data {
+    :adapter "json"
+    :source "content/sectors.json"
+  }
+}

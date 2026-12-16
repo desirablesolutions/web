@@ -1,0 +1,42 @@
+{
+  "verifiedChannels": [
+    { "platform": "GitHub", "handle": "@logos-os", "url": "https://github.com/logos-os", "status": "VERIFIED SOURCE" },
+    { "platform": "X / Twitter", "handle": "@logos_os", "url": "https://x.com/logos_os", "status": "VERIFIED" },
+    { "platform": "YouTube", "handle": "@logos-os", "url": "https://youtube.com/@logos-os", "status": "VERIFIED" },
+    { "platform": "Discord", "handle": "discord.gg/logos-os", "url": "https://discord.gg/logos-os", "status": "COMMUNITY" },
+    { "platform": "LinkedIn", "handle": "company/logos-os", "url": "https://linkedin.com/company/logos-os", "status": "VERIFIED" },
+    { "platform": "Bluesky", "handle": "@logos-os.bsky.social", "url": "https://bsky.app/profile/logos-os.bsky.social", "status": "FEDERATED" },
+    { "platform": "Mastodon", "handle": "@logos_os@fosstodon.org", "url": "https://fosstodon.org/@logos_os", "status": "FEDERATED" },
+    { "platform": "Reddit", "handle": "r/logos_os", "url": "https://reddit.com/r/logos_os", "status": "COMMUNITY" },
+    { "platform": "Instagram", "handle": "@logos_os", "url": "https://instagram.com/logos_os", "status": "RESERVED" },
+    { "platform": "TikTok", "handle": "@logos_os", "url": "https://tiktok.com/@logos_os", "status": "RESERVED" },
+    { "platform": "Threads", "handle": "@logos_os", "url": "https://threads.net/@logos_os", "status": "RESERVED" },
+    { "platform": "Telegram", "handle": "t.me/logos_os", "url": "https://t.me/logos_os", "status": "BROADCAST" },
+    { "platform": "WhatsApp", "handle": "LOGOS-OS Channel", "url": "https://whatsapp.com/channel/logos-os", "status": "RESERVED" },
+    { "platform": "Facebook", "handle": "fb.com/logos.os", "url": "https://facebook.com/logos.os", "status": "RESERVED" },
+    { "platform": "Pinterest", "handle": "@logos_os", "url": "https://pinterest.com/logos_os", "status": "VISUAL ARCHIVE" },
+    { "platform": "Slack", "handle": "logos-os.slack.com", "url": "https://logos-os.slack.com", "status": "BUILDERS" },
+    { "platform": "GitLab", "handle": "gitlab.com/logos-os", "url": "https://gitlab.com/logos-os", "status": "MIRROR" },
+    { "platform": "Hashnode", "handle": "logos-os.hashnode.dev", "url": "https://logos-os.hashnode.dev", "status": "ENGINEERING" },
+    { "platform": "Hugging Face", "handle": "huggingface.co/logos-os", "url": "https://huggingface.co/logos-os", "status": "OPEN WEIGHTS" }
+  ],
+  "copyrightShield": [
+    {
+      "title": "Cryptographic Prior-Art Provenance",
+      "body": "Every specification, .love grammar, UI architecture, and manifesto text is SHA-256 hashed in Git history and compiled into app.edn — creating an immutable, publicly auditable timestamp defeating plagiarism or corporate patent-troll claims."
+    },
+    {
+      "title": "Defensive Copyleft & Anti-Enclosure",
+      "body": "Public code and documentation are published under defensive open-source terms so no proprietary vendor can enclose, rebrand, or weaponize LOGOS-OS research against its creators or community."
+    },
+    {
+      "title": "Social Media Impersonation Defense",
+      "body": "Only the verified handles listed above represent LOGOS-OS and WHOISAREPO?. Any external account soliciting crypto tokens, unauthorized equity, or corporate partnerships is fraudulent."
+    },
+    {
+      "title": "Litigation Readiness & Legal Commons",
+      "body": "In the event of bad-faith trademark harassment, DMCA abuse, or SLAPP litigation by monopolistic incumbents, LOGOS-OS maintains public archival proof, prior-art disclosures, and mutual-aid legal defense documentation."
+    }
+  ],
+  "pressAttribution": "When citing LOGOS-OS in journalism, podcasts, or research, please credit 'LOGOS-OS (WHOISAREPO?)' and link to https://logos.whoisarepo.space or https://github.com/logos-os."
+}

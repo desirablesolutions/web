@@ -1,0 +1,5 @@
+@Namespace[spec:content]
+
+[#module content
+ [:role ::Model]
+ [:intent <::text Colocated structured datasets (world.json, theory.json, roles.json, updates.json) and blog markdown collections mirroring code/content/.>]]

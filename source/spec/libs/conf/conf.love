@@ -1,0 +1,6 @@
+@Namespace[spec:libs:conf]
+
+[#module conf
+ [:role ::ModelController]
+ [:intent <::text Standalone data-source-agnostic ViewConfIR {:props :schema :data} and #[namespace::action] verb engine mirroring code/libs/conf/.>]
+ [:exports [actions adapter index surface types typologies]]]

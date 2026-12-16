@@ -1,0 +1,52 @@
+{
+  :props {
+    :aria-label "Support LOGOS"
+    :desktop-prefix "Support LOGOS"
+    :desktop-message "Support AREPO forge a better phaneron."
+    :mobile-message "Support LOGOS"
+    :cta-mobile-label "GOFUNDME"
+    :cta-desktop-label "GOFUNDME"
+    :dismiss-label "Close Banner"
+    :questions ["What is world peace?" "Where is personal meaning?" "What is true love?"]
+    :on {
+      :close "#[banner::dismiss]"
+      :cta "#[payment::donate]"
+    }
+  }
+  :schema {
+    :aria-label {
+      :type "text"
+    }
+    :desktop-prefix {
+      :type "text"
+    }
+    :desktop-message {
+      :type "text"
+    }
+    :mobile-message {
+      :type "text"
+    }
+    :cta-mobile-label {
+      :type "text"
+    }
+    :cta-desktop-label {
+      :type "text"
+    }
+    :dismiss-label {
+      :type "text"
+    }
+    :questions {
+      :type "list"
+    }
+    :on {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "banner"
+    :api {
+      :retrieve {}
+    }
+  }
+}

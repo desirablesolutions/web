@@ -1,0 +1,105 @@
+@Namespace[logos-os:web:spec:data]
+
+[#data pricing-tiers]
+@::tiers :: [
+  [:tenet
+   [:name "Tenet"]
+   [:price-monthly 0]
+   [:price-annually 0]
+   [:cadence "TERM"]
+   [:role "The Core Principle // Open Access Foundation"]
+   [:features [
+     "5GB Sovereign Knowledge Base"
+     "1,000 Neural Teleomata Queries / mo"
+     "Full Local-First Sync & Cryptographic Keys"
+     "Community Cognitive Graph Access"
+     "SCSPL Syntactic Verification"
+   ]]]
+
+  [:sator
+   [:name "Sator"]
+   [:price-monthly 10]
+   [:price-annually 8]
+   [:cadence "TERM"]
+   [:role "The Sower // Personal Seed Intellect"]
+   [:features [
+     "Everything in Tenet, plus:"
+     "50GB Observable Storage Mesh"
+     "10,000 High-Throughput Queries"
+     "Custom Teleomata Cognitive Workflows"
+     "Multi-Model Coordination Protocol"
+   ]]]
+
+  [:arepo
+   [:name "Arepo"]
+   [:price-monthly 22]
+   [:price-annually 17]
+   [:cadence "TERM"]
+   [:featured true]
+   [:badge "SACRED CONVERGENCE"]
+   [:role "The Craftsman // Architect Runtime"]
+   [:features [
+     "Everything in Sator, plus:"
+     "250GB Observable Manifold Storage"
+     "Unlimited Teleomata Queries & Synthesis"
+     "Bi-Directional Neuro-Ontic Matrix Sync"
+     "Agent Coordination via Foremerge"
+     "Priority Channel to the Founder"
+   ]]]
+
+  [:rotas
+   [:name "Rotas"]
+   [:price-monthly 48]
+   [:price-annually 36]
+   [:cadence "TERM"]
+   [:role "The Wheel // Collective Studio Mesh"]
+   [:features [
+     "Everything in Arepo, plus:"
+     "1TB Distributed Cloud Storage"
+     "Multi-Agent Collective Swarm Hub"
+     "Private Constellation & Federation Relay"
+     "Dedicated High-Speed Pipelines"
+     "Team RBAC & Verifiable Audit Trail"
+   ]]]
+
+  [:opera
+   [:name "Opera"]
+   [:price-monthly 100]
+   [:price-annually 75]
+   [:cadence "TERM"]
+   [:role "The Grand Work // Sovereign Universe"]
+   [:features [
+     "Everything in Rotas, plus:"
+     "Unlimited Dedicated Infrastructure"
+     "Custom Ontological Grammar & Kernel"
+     "Permanent Celestial Star in Orion"
+     "Founder Healthcare Covenant Inclusion"
+     "24/7 Architectural Council Support"
+   ]]]
+]
+
+[#data use-cases]
+<::data Use-cases
+Second Brain
+Structure built in, no upkeep
+
+Task Management
+Tasks that stay tied to your notes
+
+AI Knowledge Base
+A memory for your AI chats
+
+Research
+A home for research and writing
+
+Back to School
+Notes, tasks, and sources for the semester
+
+Getting Things Done
+GTD with actions on their project notes
+
+Five habits
+Skills that fit your real life
+
+Developers
+Connect your notes to scripts and AI>

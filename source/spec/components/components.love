@@ -1,0 +1,10 @@
+@Namespace[spec:components]
+
+[#module components
+ [:intent <::text Reusable UI components under source/code/ui/components/. Default values live in :props, compile-time types in :schema, and loading method metadata in :data.>]
+ [:members [
+    [:scrollrail     {:typology ::CollectionViewIR :conf "confs/scroll.edn"         :props-keys [:items]}]
+    [:vectorfield    {:typology ::CollectionViewIR :conf "confs/vectorfield.edn"    :props-keys [:items]}]
+    [:mocks          {:typology ::CollectionViewIR :conf "confs/mocks.edn"          :props-keys [:items]}]
+    [:watermark      {:typology ::IncludeViewIR    :conf "confs/watermark.edn"      :props-keys [:watermark :sizes :styles :animation]}]
+ ]]]

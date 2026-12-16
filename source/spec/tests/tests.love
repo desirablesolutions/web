@@ -1,0 +1,5 @@
+@Namespace[spec:tests]
+
+[#module tests
+ [:role ::Verification]
+ [:intent <::text Automated Bun test suites verifying EDN core, conf-lib, i18n-preset, and structural invariants mirroring code/tests/.>]]

@@ -1,0 +1,5 @@
+@Namespace[spec:ui:components:latex]
+
+[#module latex
+ [:role ::View]
+ [:intent <::text Mobile-first KaTeX LaTeX renderer enforcing single-line inline equation integrity with container-only horizontal scroll for Penrose index and topos D-operator equations.>]]

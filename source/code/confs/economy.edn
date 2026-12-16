@@ -1,0 +1,140 @@
+{
+  :props {
+    :badge "ECONOMY · A WALKTHROUGH"
+    :title-lead "Hacking Late-Stage Capitalism Into"
+    :title-accent "Democratic Socialism"
+    :subtitle "An educational systems walkthrough on transforming extractive capitalism into democratic socialism and voluntary communism — showing how stable cybernetic loops of trust and production make coercive government obsolete and generate shared prosperity."
+    :rally-quote {
+      :text "Software is eating the world. The rich want the world. Let's eat the rich's software with our own."
+      :caption "OPEN-SOURCE COMMONS · DEMOCRATIC COORDINATION · ZERO RENT"
+    }
+    :walkthrough-badge "4-STAGE SYSTEMS WALKTHROUGH"
+    :walkthrough-title "How to Hack Capitalism Democratically"
+    :walkthrough-subtitle "Step through the four transitions that convert closed rent-seeking platforms into self-governing productive commons."
+    :steps [
+      {
+        :id "01-diagnose"
+        :step "01"
+        :tag "DIAGNOSE EXTRACTION"
+        :title "Expose the Proprietary Rent Loop"
+        :summary "Modern capitalism runs on closed software tollbooths. A tiny owner class sits between workers and communities, capturing surplus through opaque algorithms, artificial scarcity, and monopolized trust."
+        :mechanism "Closed Code → Opaque Markets → Rent Extraction → Wealth Concentration"
+        :takeaway "Capitalism does not produce wealth — workers and cooperative production do. Proprietary software merely fences off the coordination layer to extract rent."
+      }
+      {
+        :id "02-fork"
+        :step "02"
+        :tag "EAT THEIR SOFTWARE"
+        :title "Replace Tollbooths With Open Commons"
+        :summary "Every extractive platform is just a database, a ledger, and a user interface. By rebuilding those coordination layers as free, publicly auditable, zero-rent software, communities peacefully route around monopolies."
+        :mechanism "Open Audit → Zero-Rent Protocols → Democratic Forks → Collective Ownership"
+        :takeaway "You don't need violence to dismantle a software monopoly — you build a superior, transparent, democratically governed commons and migrate together."
+      }
+      {
+        :id "03-stabilize"
+        :step "03"
+        :tag "STABLE FEEDBACK LOOPS"
+        :title "Compound Trust & Cooperative Production"
+        :summary "When production and distribution are visible on open, verifiable ledgers, every fulfilled commitment increases community trust. Higher trust lowers friction, accelerating cooperative production in a self-stabilizing cybernetic loop."
+        :mechanism "Verified Output → Rising Trust → Lower Friction → Higher Shared Production"
+        :takeaway "As Norbert Wiener and Stafford Beer proved in cybernetics, transparent feedback loops self-regulate far better than either erratic speculative markets or blind bureaucracies."
+      }
+      {
+        :id "04-prosperity"
+        :step "04"
+        :tag "WITHER THE STATE"
+        :title "Remove Coercive Government, Harvest Prosperity"
+        :summary "Coercive government expands to police low-trust, high-inequality societies. When democratic communities lock trust and production into stable, transparent loops, middlemen and state gatekeepers become unnecessary."
+        :mechanism "Stable Trust × Production → Bureaucracy Withers → Direct Democratic Prosperity"
+        :takeaway "Democratic socialism matures into voluntary communism not by decree, but by engineering high-trust productive abundance where everyone thrives without rulers."
+      }
+    ]
+    :simulator-badge "CYBERNETIC LOOP & MITOTIC THRESHOLD SIMULATOR"
+    :simulator-title "Trust × Production × Mitotic Spread Model"
+    :simulator-subtitle "Adjust community trust, cooperative production, and mitotic node replication (R₀) to cross the phase-transition threshold where state government participation drops to zero and the commons spreads like a living organism."
+    :pillars-title "Three Invariants of Democratic Post-Capitalism"
+    :pillars-subtitle "The structural principles that keep the commons sovereign, incorruptible, and abundant."
+    :pillars [
+      {
+        :number "01"
+        :title "Zero-Rent Coordination"
+        :description "Every coordination tool — from work scheduling to resource ledgers — is public-audit open source. No billionaire tollbooth can ever be bolted back onto the protocol."
+      }
+      {
+        :number "02"
+        :title "Trust Over Coercion"
+        :description "Transparent, verifiable reciprocity replaces both corporate surveillance and top-down state policing. High-trust loops govern themselves democratically."
+      }
+      {
+        :number "03"
+        :title "Surplus to the Commons"
+        :description "Automation and software efficiency dividends flow directly to workers and communities as shorter hours, universal care, and compounding shared prosperity."
+      }
+    ]
+    :cta {
+      :title "Build the Commons With Us"
+      :description "Inspect every line of our read-only public audit mirror, read the teleological manifesto, or follow live engineering updates."
+      :primary-label "Audit Our Code in Git"
+      :primary-href "#[var:paths:git]"
+      :secondary-label "Read the Manifesto"
+      :secondary-href "#[var:paths:manifesto]"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :rally-quote {
+      :type "object"
+    }
+    :walkthrough-badge {
+      :type "text"
+    }
+    :walkthrough-title {
+      :type "text"
+    }
+    :walkthrough-subtitle {
+      :type "text"
+    }
+    :steps {
+      :type "list"
+    }
+    :simulator-badge {
+      :type "text"
+    }
+    :simulator-title {
+      :type "text"
+    }
+    :simulator-subtitle {
+      :type "text"
+    }
+    :pillars-title {
+      :type "text"
+    }
+    :pillars-subtitle {
+      :type "text"
+    }
+    :pillars {
+      :type "list"
+    }
+    :cta {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "economy"
+    :api {
+      :retrieve {}
+    }
+  }
+}

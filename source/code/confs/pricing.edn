@@ -1,0 +1,91 @@
+{
+  :props {
+    :header {
+      :badge "TIERS OF SUPPORT"
+      :subtitle "From free open-core access to autonomous multi-agent production mesh."
+    }
+    :title {
+      :lead "Support"
+      :accent "Tiers"
+    }
+    :billing {
+      :monthly "MONTHLY"
+      :annual "ANNUAL"
+      :annual-badge "-50% REDUCED"
+      :annual-note "billed annually"
+    }
+    :card {
+      :tier-label "Tier"
+      :capabilities "CORE CAPABILITIES"
+      :per-month "/ mo"
+      :-template " {index}: {name}"
+    }
+    :membership {
+      :base-url "https://whoisarepo.space/membership"
+    }
+    :tiers [
+      {
+        :id "NOSCE"
+        :name "NOSCE"
+        :term-price-monthly 3.33
+        :term-price-annually 33.33
+        :cadence "TERM"
+        :description "THE CORE PRINCIPLE // OPEN ACCESS FOUNDATION"
+        :features ["5GB Sovereign Knowledge Base" "1,000 Neural Teleomata Queries / mo" "Full Local-First Sync & Keys" "Community Cognitive Graph Access" "SCSPL Syntactic Verification"]
+        :cta-label "Tenet"
+        :target-ref "https://whoisarepo.space/supporters/payments/checkout?plan=plan_XJwB9ro3Z1yKIwnbZeG168WV"
+      }
+      {
+        :id "HARMONAIE"
+        :name "HARMONAE"
+        :term-price-monthly 6.66
+        :term-price-annually 66.66
+        :cadence "TERM"
+        :description "THE SOWER // PERSONAL SEED INTELLECT"
+        :features ["Everything in Tenet, plus:" "50GB Observable Storage Mesh" "10,000 High-Throughput Queries" "Custom Teleomata Cognitive Workflows" "Multi-Model Coordination Protocol"]
+        :cta-label "Sator"
+        :target-ref "https://whoisarepo.space/supporters/payments/checkout?plan=plan_XJwB9ro3Z1yKIwnbZeG168WV"
+      }
+      {
+        :id "SILENTIO"
+        :name "SILENTIO"
+        :term-price-monthly 9.99
+        :term-price-annually 99.99
+        :cadence "TERM"
+        :is-featured true
+        :feature-badge "SACRED CONVERGENCE"
+        :description "THE CRAFTSMAN // ARCHITECT RUNTIME"
+        :features ["Everything in Sator, plus:" "250GB Observable Manifold Storage" "Unlimited Teleomata Queries & Synthesis" "Bi-Directional Neuro-Ontic Matrix Sync" "Agent Coordination via Foremerge" "Priority Channel to the Founder"]
+        :cta-label "Arepo"
+        :target-ref "https://whoisarepo.space/supporters/payments/checkout?plan=plan_XJwB9ro3Z1yKIwnbZeG168WV"
+      }
+    ]
+  }
+  :schema {
+    :header {
+      :type "object"
+    }
+    :title {
+      :type "object"
+    }
+    :billing {
+      :type "object"
+    }
+    :card {
+      :type "object"
+    }
+    :membership {
+      :type "object"
+    }
+    :tiers {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "pricing"
+    :api {
+      :retrieve {}
+    }
+  }
+}

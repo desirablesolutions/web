@@ -1,0 +1,19 @@
+@Namespace[spec:includes:footer]
+
+[#include footer
+ [:intent <::text Translucent space footer with full-width watermark, static brand triquetra, extended social links, and live app demo.>]
+ [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/ui/includes/footer.tsx>]
+ [:config <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/confs/footer.edn>]]
+
+@::model:schema :: [
+    :brand [:name :subtitle :tagline :logo-alt]
+    :columns List[:title :links List[:label :href :external]]
+    :newsletter [:title :placeholder :submit-label :on-submit Action[#[newsletter::subscribe]]]
+    :social List[:id :label :href :icon]
+    :legal [:copyright :version :status]
+]
+
+@::data :: [
+    :adapter "edn"
+    :module "footer"
+]

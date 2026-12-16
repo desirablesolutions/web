@@ -1,0 +1,52 @@
+{
+  "thesis": "LOGOS-OS is not merely an operating system — it is a peaceful, open-source technological and civic revolution to end the monopoly of extractive Big Tech and unaccountable mass-surveillance infrastructure, returning digital life to transparent, non-profit public stewardship.",
+  "indictments": [
+    {
+      "id": "mass-surveillance",
+      "target": "NSA PRISM & Big Tech Surveillance Partnerships",
+      "charge": "Warrantless Mass Data Collection & Bulk Interception",
+      "record": "Documented by the 2013 Edward Snowden disclosures and confirmed by U.S. federal appellate rulings (ACLU v. Clapper, 2015; United States v. Moalin, 2020), showing bulk metadata collection and upstream telecom/cloud interception without individualized warrants.",
+      "remedy": "End-to-end local-first encryption, zero-telemetry architecture, and sovereign household compute with no centralized cloud backdoors."
+    },
+    {
+      "id": "search-ad-monopoly",
+      "target": "Google / Alphabet",
+      "charge": "Illegal Search Monopoly & Algorithmic Gatekeeping",
+      "record": "Ruled an illegal monopolist in U.S. v. Google LLC (D.D.C., Aug 2024) for maintaining search dominance through exclusionary distribution contracts while monetizing behavioral surveillance.",
+      "remedy": "Content-addressed P2P sheaves and local semantic indexing where no corporation controls what humanity can find."
+    },
+    {
+      "id": "youth-amplification",
+      "target": "Meta (Facebook / Instagram)",
+      "charge": "Algorithmic Harm to Youth & Conflict Amplification",
+      "record": "Cited by the UN Independent International Fact-Finding Mission on Myanmar (2018) and sued by 41 U.S. state attorneys general (2023) over addictive engagement features harming minors.",
+      "remedy": "Chronological, calm, user-owned social & knowledge protocols with zero engagement-maximizing outrage feeds."
+    },
+    {
+      "id": "supply-chain-lockin",
+      "target": "Apple Inc.",
+      "charge": "Walled-Garden Lock-In & Cobalt Supply-Chain Exploitation",
+      "record": "Subject to DOJ & 16-state antitrust litigation (2024) over ecosystem lock-in, EU Digital Markets Act enforcement, and Amnesty International / human-rights reporting on artisanal cobalt mining in DRC supply chains.",
+      "remedy": "Right-to-repair open hardware, side-loadable sovereign software, and zero App Store rent tolls."
+    },
+    {
+      "id": "climate-water-toll",
+      "target": "Microsoft & Hyperscale AI Data Centers",
+      "charge": "Surging Carbon Emissions & Freshwater Depletion",
+      "record": "Microsoft's 2024 Environmental Sustainability Report documented a ~29% rise in total emissions since 2020 alongside major freshwater withdrawals driven by centralized AI data-center expansion.",
+      "remedy": "Efficient local-first small models and solar home mainframes replacing energy-guzzling hyperscale clouds."
+    },
+    {
+      "id": "labor-cloud-centralization",
+      "target": "Amazon / AWS",
+      "charge": "Antitrust Merchant Extraction & Warehouse Injury Rates",
+      "record": "Sued by the FTC and 17 states (2023) for anticompetitive marketplace practices, alongside repeated OSHA citations regarding warehouse ergonomics and injury rates.",
+      "remedy": "Zero-rent cooperative commerce tools and decentralized community hosting replacing AWS centralization."
+    }
+  ],
+  "pillars": [
+    { "num": "01", "title": "Withdraw Consent Peacefully", "body": "Stop feeding proprietary clouds, ad networks, and walled gardens. Migrate personal knowledge, family storage, and work to open, local-first software." },
+    { "num": "02", "title": "Build Public Digital Infrastructure", "body": "Replace shareholder-driven monopolies with non-profit, transparently funded software and open hardware governed by a Distributed Cybernetic Organization (DCO)." },
+    { "num": "03", "title": "Radical Financial & Code Transparency", "body": "Every line of code is auditable; every dollar of funding and expense is public in /finance; no billionaire founders, no hidden data brokers." }
+  ]
+}

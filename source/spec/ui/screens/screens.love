@@ -1,0 +1,5 @@
+@Namespace[spec:ui:screens]
+
+[#module screens
+ [:role ::View]
+ [:intent <::text Route-registered screen views including essay-ordered theory, economy (Economic Eversion & Contracts of Desire), mobile-first world human-rights atlas, programmatic sitemap, and upgraded account dashboard mirroring code/ui/screens/.>]]

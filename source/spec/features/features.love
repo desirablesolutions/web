@@ -1,0 +1,23 @@
+@Namespace[spec:features]
+
+[#screen features
+ [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/ui/screens/features/features.tsx>]
+ [:config <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/confs/features.edn>]
+ [:typology ::DocumentViewIR]]
+
+@::model:schema :: [
+    :props [
+        :core-features List[:id :title :tagline :description :metric :icon-name :category]
+        :use-cases     List[:sector :badge :title :desc]
+    ]
+    :chip-contract [
+        :icon  "triquetra-only (asset 'logo')"
+        :label [text]
+    ]
+    :schema Map[Field]
+    :data [
+        :adapter "edn"
+        :module  "features"
+        :api     [:retrieve Map]
+    ]
+]

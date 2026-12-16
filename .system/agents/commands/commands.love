@@ -1,0 +1,12 @@
+[#command execute
+ [:phase <Processing>]]
+
+[#! optimize
+   @::vars::prompt
+   #CONSTRAIN :Context <- <MINIMAL VIABLE PRODUCTION ACCORDING TO OPTIMAL PATTERNS IN EVERY CONTEXT.>
+]
+
+[#! reduce
+   @::vars::prompt
+   #CONSTRAIN :Context <- <MINIMAL VIABLE PRODUCTION ACCORDING TO OPTIMAL PATTERNS IN EVERY CONTEXT.>
+]

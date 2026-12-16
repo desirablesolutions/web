@@ -1,0 +1,319 @@
+{
+  :props {
+    :brand {
+      :name "#[var:brand:dotted]"
+      :description "THE LOGIONTIC GROWTH AND OBSERVATION SYNTHOME - AN OPERATING SYSTEM FOR HUMAN LIFE."
+      :watermark-text "#[var:brand:dotted]"
+    }
+    :downloads [
+      {
+        :id "linux"
+        :label "LINUX"
+        :alert-message "LOGOS Linux: AppImage, Flatpak, and Debian tarballs available for sovereign deployment."
+      }
+      {
+        :id "windows"
+        :label "WINDOWS"
+        :alert-message "LOGOS Windows: MSIX and standalone x64 binaries ready for installation."
+      }
+      {
+        :id "mac"
+        :label "MAC"
+        :alert-message "LOGOS macOS: Universal binary (Apple Silicon & Intel) signed for macOS 13+."
+      }
+      {
+        :id "web"
+        :label "WEB"
+        :alert-message "LOGOS Web: Launching sovereign browser client at logos.whoisarepo.space."
+      }
+      {
+        :id "iot"
+        :label "IoT"
+        :alert-message "LOGOS IoT: Headless ARM/RISC-V telemetry daemon for edge sensor mesh nodes."
+      }
+      {
+        :id "ios"
+        :label "iOS"
+        :alert-message "LOGOS iOS: TestFlight build for sovereign mobile cognition."
+      }
+      {
+        :id "android"
+        :label "ANDROID"
+        :alert-message "LOGOS Android: Sovereign APK available in releases."
+      }
+      {
+        :id "SERVER"
+        :label "SERVER"
+        :alert-message "LOGOS Server: Sovereign APK available in releases."
+      }
+    ]
+    :columns [
+      {
+        :title "SYSTEM"
+        :links [
+          {
+            :label "LOGOS"
+            :href "#[var:urls:space]"
+            :is-external true
+            :is-special true
+          }
+          {
+            :label "Architecture"
+            :href "#[var:paths:architecture]"
+          }
+          {
+            :label "Economy"
+            :href "#[var:paths:economy]"
+          }
+          {
+            :label "Updates"
+            :href "#[var:paths:updates]"
+          }
+          {
+            :label "Journal"
+            :href "#[var:paths:journal]"
+          }
+          {
+            :label "Git"
+            :href "#[var:paths:git]"
+          }
+          {
+            :label "Apps"
+            :href "/apps"
+          }
+          {
+            :label "OS"
+            :href "/os"
+          }
+          {
+            :label "Hardware"
+            :href "/hardware"
+          }
+          {
+            :label "Agents"
+            :href "/agents"
+          }
+          {
+            :label "Use Cases"
+            :href "/usecases"
+          }
+          {
+            :label "Competitors"
+            :href "/competitors"
+          }
+        ]
+      }
+      {
+        :title "TREATISES"
+        :links [
+          {
+            :label "Manifesto"
+            :href "#[var:paths:manifesto]"
+          }
+          {
+            :label "Kernel"
+            :href "#[var:paths:architecture]"
+          }
+          {
+            :label "Value"
+            :href "#[var:paths:economy]"
+          }
+          {
+            :label "Quotes"
+            :href "#[var:paths:quotes]"
+          }
+          {
+            :label "Citations"
+            :href "/citations"
+          }
+          {
+            :label "Plugins"
+            :href "/plugins"
+          }
+          {
+            :label "Integrations"
+            :href "/integrations"
+          }
+          {
+            :label "Internet"
+            :href "/internet"
+          }
+          {
+            :label "L.O.V.E."
+            :href "/love"
+          }
+        ]
+      }
+      {
+        :title "MISSION"
+        :links [
+          {
+            :label "Updates"
+            :href "#[var:paths:updates]"
+          }
+          {
+            :label "Theory"
+            :href "#[var:paths:theory]"
+          }
+          {
+            :label "World"
+            :href "#[var:paths:world]"
+          }
+          {
+            :label "Roles"
+            :href "#[var:paths:roles]"
+          }
+          {
+            :label "Sectors"
+            :href "/sectors"
+          }
+          {
+            :label "Merch"
+            :href "/merch"
+          }
+          {
+            :label "Downloads"
+            :href "/downloads"
+          }
+        ]
+      }
+      {
+        :title "ORGANIZATION"
+        :links [
+          {
+            :label "About"
+            :href "#[var:paths:about]"
+          }
+          {
+            :label "Governance"
+            :href "/governance"
+          }
+          {
+            :label "Movement"
+            :href "/movement"
+          }
+          {
+            :label "Contributors"
+            :href "/contributors"
+          }
+          {
+            :label "Funding"
+            :href "/funding"
+          }
+          {
+            :label "Finance"
+            :href "/finance"
+          }
+          {
+            :label "Roadmap"
+            :href "/roadmap"
+          }
+          {
+            :label "Action"
+            :href "/action"
+          }
+          {
+            :label "FAQs"
+            :href "/faqs"
+          }
+          {
+            :label "Support"
+            :href "/support"
+          }
+        ]
+      }
+      {
+        :title "LEGAL"
+        :links [
+          {
+            :label "Brand"
+            :href "/brand"
+          }
+          {
+            :label "Media"
+            :href "/media"
+          }
+          {
+            :label "Privacy"
+            :href "#privacy"
+          }
+          {
+            :label "Terms"
+            :href "#terms"
+          }
+          {
+            :label "Sitemap"
+            :href "#[var:paths:sitemap]"
+          }
+          {
+            :label "Impressum"
+            :href "#impressum"
+          }
+          {
+            :label "Security"
+            :href "#security"
+          }
+          {
+            :label "RSS Feed"
+            :href "/rss.xml"
+          }
+          {
+            :label "JSON Feed"
+            :href "/feed.json"
+          }
+          {
+            :label "LLMs Index"
+            :href "/llms.txt"
+          }
+          {
+            :label "P2P / Matrix"
+            :href "/p2p.json"
+          }
+          {
+            :label "Specification"
+            :href "/specification"
+          }
+          {
+            :label "Disclaimers"
+            :href "/disclaimers"
+          }
+        ]
+      }
+    ]
+    :legal {
+      :copyright "© 2026-3000 WHOISAREPO? ALL RIGHTS RESERVED."
+    }
+    :styles {
+      :outer "pt-24 pb-10 border-t border-cyan-500/20 backdrop-blur-2xl bg-slate-950/35 light:bg-white/40 shadow-[0_-8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300"
+      :inner "max-w-7xl mx-auto px-4 sm:px-6"
+      :container "relative pt-24 pb-12 overflow-hidden z-20 border-t border-cyan-500/20 backdrop-blur-2xl bg-slate-950/35 light:bg-white/40 shadow-[0_-8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300"
+      :gradient-backdrop "absolute inset-0 bg-gradient-to-t from-slate-950/40 via-slate-950/20 to-transparent light:from-white/[0.85] light:via-white/[0.45] pointer-events-none"
+      :glow-effect "absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-64 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.10),transparent_70%)] pointer-events-none rounded-full"
+      :watermark-container "relative mt-16 text-center select-none flex items-center justify-center py-6 sm:py-10"
+    }
+  }
+  :schema {
+    :brand {
+      :type "object"
+    }
+    :downloads {
+      :type "list"
+    }
+    :columns {
+      :type "list"
+    }
+    :legal {
+      :type "object"
+    }
+    :styles {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "footer"
+    :api {
+      :retrieve {}
+    }
+  }
+}

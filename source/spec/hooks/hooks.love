@@ -1,0 +1,6 @@
+@Namespace[spec:hooks]
+
+[#module hooks
+ [:role ::Controller]
+ [:intent <::text Reactive React hooks binding stores, confs, audio, i18n, navigation, and account state mirroring code/hooks/.>]
+ [:exports [useAccount useAudioFeedback useConf useLocaleInit useNavLinks useNewsletter usePayment]]]

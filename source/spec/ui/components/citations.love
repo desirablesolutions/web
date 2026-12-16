@@ -1,0 +1,6 @@
+@Namespace[spec:ui:components:citations]
+
+[#module citations
+ [:role ::View]
+ [:intent <::text Shared accessible Citations accordion component used across /theory, /world, and /economy with category filtering and verifiable external links.>]
+ [:props {:items [:list CitationItem] :id :text :badge :text :title :text :subtitle :text :default-open :boolean}]]

@@ -1,0 +1,60 @@
+{
+  :props {
+    :items [
+      {
+        :id "hero"
+        :label "Apex & Sovereign Synthome"
+        :short-label "APEX"
+        :order "01"
+      }
+      {
+        :id "story"
+        :label "Orion's Belt Scroll Movie"
+        :short-label "STORY"
+        :order "02"
+      }
+      {
+        :id "features"
+        :label "Cybernetic Cognition Matrix"
+        :short-label "FEAT"
+        :order "03"
+      }
+      {
+        :id "pricing"
+        :label "Sator Calibration Tiers"
+        :short-label "TIERS"
+        :order "04"
+      }
+      {
+        :id "testimonials"
+        :label "Sovereign Testimonials"
+        :short-label "COMM"
+        :order "05"
+      }
+      {
+        :id "faq"
+        :label "Diagnostics & FAQ"
+        :short-label "FAQ"
+        :order "06"
+      }
+      {
+        :id "footer"
+        :label "Operating Synthome & Terminal"
+        :short-label "TERM"
+        :order "07"
+      }
+    ]
+  }
+  :schema {
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "scroll"
+    :api {
+      :retrieve {}
+    }
+  }
+}

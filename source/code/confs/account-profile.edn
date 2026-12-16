@@ -1,0 +1,47 @@
+{
+  :props {
+    :app {
+      :version "v0.0.4"
+    }
+    :member {
+      :name "Visitior"
+      :handle "@username"
+      :plan "Visit Tiers"
+      :tier "none"
+      :status-label "Visitor"
+      :online true
+    }
+    :labels {
+      :sign-in "Sign in"
+      :profile "Profile & membership"
+      :plan "Plan"
+      :member-status "Member status"
+      :version "Version"
+      :help "Help"
+    }
+    :menu {
+      :help-href "/support"
+    }
+  }
+  :schema {
+    :app {
+      :type "object"
+    }
+    :member {
+      :type "object"
+    }
+    :labels {
+      :type "object"
+    }
+    :menu {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "account-profile"
+    :api {
+      :retrieve {}
+    }
+  }
+}

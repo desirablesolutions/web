@@ -1,0 +1,422 @@
+{
+  :props {
+    :studio {
+      :name "Desirable Solutions"
+      :kicker "Studio · Atlanta ⇄ Port-au-Prince ⇄ Paris"
+      :headline "Design that answers the call."
+      :lead "A creative studio for brands, institutions and humanitarian work. Every project is a case, tracked with care from first hello to last handover."
+      :cta-primary "Open a case"
+      :cta-secondary "See the work"
+      :slots-open "2 slots open"
+      :footer-greeting "Bonjou. Bonjour. Hello."
+      :locations "Atlanta, Georgia · Port-au-Prince · Paris"
+      :response-sla "Replies within one working day · EN · FR · HT"
+    }
+    :marquee [
+      "Identité"
+      "Motion"
+      "Case work"
+      "Kreyòl first"
+      "Web"
+      "Pictograms"
+      "Tap-tap kinetic"
+      "Field kits"
+    ]
+    :cases [
+      {
+        :id "lakay-housing"
+        :case-num "DS-2026-0118"
+        :title "Lakay Housing"
+        :sector "humanitarian"
+        :place "Port-au-Prince"
+        :place-id "pap"
+        :year "2026"
+        :shader "orbs"
+        :palette ["#2a45ff" "#ffc21a" "#16c7a8"]
+        :summary "Trilingual shelter & family-reunification portal built for low-bandwidth Android devices in Port-au-Prince."
+        :outcome "3.2x faster intake · 100% offline-capable Kreyòl forms"
+        :deliverables ["Trilingual UI" "SMS fallback" "Field print kit"]
+        :metrics {:latency "140ms" :locales "EN · FR · HT" :status "Active"}
+      }
+      {
+        :id "bonjou-pay"
+        :case-num "DS-2026-0124"
+        :title "Bonjou Pay"
+        :sector "commercial"
+        :place "Port-au-Prince"
+        :place-id "pap"
+        :year "2026"
+        :shader "dots"
+        :palette ["#ec1c40" "#2a45ff" "#f1ead9"]
+        :summary "Diaspora-to-merchant remittance identity, tap-tap QR signage, and instant receipt micro-app."
+        :outcome "42,000+ merchant stickers · Zero-fee Kreyòl voice receipts"
+        :deliverables ["Brand identity" "QR merchant kit" "Web app"]
+        :metrics {:latency "95ms" :locales "FR · HT" :status "Shipped"}
+      }
+      {
+        :id "jacmel-biennale"
+        :case-num "DS-2026-0092"
+        :title "Jacmel Papier-Mâché Archive"
+        :sector "hybrid"
+        :place "Jacmel"
+        :place-id "jacmel"
+        :year "2025"
+        :shader "waves"
+        :palette ["#ffc21a" "#16c7a8" "#0d1340"]
+        :summary "Living digital archive and exhibition wayfinding for 60+ artisan workshops in Sud-Est."
+        :outcome "64 workshops catalogued · Bilingual audio-guided map"
+        :deliverables ["Wayfinding" "Exhibition site" "Archival catalog"]
+        :metrics {:latency "110ms" :locales "FR · HT · EN" :status "Shipped"}
+      }
+      {
+        :id "cap-sante"
+        :case-num "DS-2026-0131"
+        :title "Cap-Haïtien Maternal Pulse"
+        :sector "humanitarian"
+        :place "Cap-Haïtien"
+        :place-id "cap"
+        :year "2026"
+        :shader "pixel"
+        :palette ["#16c7a8" "#ffc21a" "#ec1c40"]
+        :summary "Visual triage cards and WhatsApp/SMS clinic locator for community midwives across Nord."
+        :outcome "18 clinics connected · Pictogram-first triage deck"
+        :deliverables ["Pictogram system" "Clinic map" "Print deck"]
+        :metrics {:latency "80ms" :locales "HT · FR" :status "Active"}
+      }
+      {
+        :id "cayes-agro"
+        :case-num "DS-2026-0105"
+        :title "Les Cayes Vetiver Co-op"
+        :sector "commercial"
+        :place "Les Cayes"
+        :place-id "cayes"
+        :year "2025"
+        :shader "grid"
+        :palette ["#ffc21a" "#2a45ff" "#16c7a8"]
+        :summary "Direct-trade export packaging, batch traceability ledger, and buyer portal for 400 growers."
+        :outcome "+28% farmgate margin · QR batch provenance"
+        :deliverables ["Packaging" "Traceability portal" "Brand book"]
+        :metrics {:latency "120ms" :locales "EN · FR · HT" :status "Shipped"}
+      }
+      {
+        :id "diaspora-dispatch"
+        :case-num "DS-2026-0140"
+        :title "Atelier Solidarité Dispatch"
+        :sector "hybrid"
+        :place "Atlanta & Paris"
+        :place-id "diaspora"
+        :year "2026"
+        :shader "rings"
+        :palette ["#ec1c40" "#ffc21a" "#2a45ff"]
+        :summary "Cross-border emergency communications kit and rapid 72-hour microsite generator."
+        :outcome "12 NGOs onboarded · Under-4h launch turnaround"
+        :deliverables ["72h microsite" "Crisis templates" "Case portal"]
+        :metrics {:latency "70ms" :locales "EN · FR · HT" :status "Active"}
+      }
+    ]
+    :places [
+      {:id "pap" :name "Port-au-Prince" :x 285 :y 172 :region "Ouest" :active-cases 2 :summary "Primary studio hub, shelter & fintech field deployments."}
+      {:id "jacmel" :name "Jacmel" :x 272 :y 212 :region "Sud-Est" :active-cases 1 :summary "Cultural archive, artisan wayfinding & festival identity."}
+      {:id "cap" :name "Cap-Haïtien" :x 270 :y 62 :region "Nord" :active-cases 1 :summary "Maternal health pictograms & clinic coordination."}
+      {:id "cayes" :name "Les Cayes" :x 135 :y 214 :region "Sud" :active-cases 1 :summary "Agricultural co-op packaging & export traceability."}
+      {:id "gonaives" :name "Gonaïves" :x 232 :y 104 :region "Artibonite" :active-cases 1 :summary "Regional solar microgrid & civic radio branding."}
+      {:id "jeremie" :name "Jérémie" :x 96 :y 176 :region "Grand'Anse" :active-cases 1 :summary "Resilient coastal radio & SMS alert typography."}
+      {:id "diaspora" :name "Paris & Atlanta" :x 360 :y 88 :region "Diaspora" :active-cases 2 :summary "Studio engineering, strategy & diaspora institutional bridge."}
+    ]
+    :services [
+      {
+        :id "brand"
+        :title "Brand & identity"
+        :lane "Identity"
+        :timeline "3–5 weeks"
+        :pricing "Sliding scale / Commercial"
+        :summary "Visual systems rooted in Caribbean geometry, multilingual typography, and durable print/digital guidelines."
+        :deliverables ["Logo & monogram system" "Trilingual type hierarchy" "Color & motif grammar" "Brand book + Figma kit"]
+      }
+      {
+        :id "web"
+        :title "Web & digital product"
+        :lane "Product"
+        :timeline "4–8 weeks"
+        :pricing "Fixed scope / Retainer"
+        :summary "Fast, static-first Astro & React web applications engineered for low-bandwidth resilience and global craft."
+        :deliverables ["Astro / React architecture" "EDN schema configuration" "Offline-ready forms" "WCAG AA accessibility"]
+      }
+      {
+        :id "motion"
+        :title "Motion & art direction"
+        :lane "Motion"
+        :timeline "2–4 weeks"
+        :pricing "Per campaign"
+        :summary "Generative canvas shaders, kinetic typography, and editorial art direction for launches and exhibitions."
+        :deliverables ["Interactive Canvas/WebGL" "Launch film & reels" "Social motion templates" "Sound-synced micro-interactions"]
+      }
+      {
+        :id "humanitarian"
+        :title "Humanitarian communications"
+        :lane "Field"
+        :timeline "72 hours – 3 weeks"
+        :pricing "Pro bono / Grant-backed"
+        :summary "Kreyòl-first public information, pictogram triage decks, and rapid-deployment crisis microsites."
+        :deliverables ["72-hour response kit" "Pictogram & print posters" "SMS/WhatsApp templates" "Multi-dialect QA"]
+      }
+      {
+        :id "portal"
+        :title "Case management & registration"
+        :lane "Systems"
+        :timeline "4–6 weeks"
+        :pricing "Custom / Institutional"
+        :summary "Transparent intake portals, case tracking ledgers, and verifiable handoff workspaces."
+        :deliverables ["Intake & triage forms" "Live case portal" "Audit trail & exports" "Role-based access"]
+      }
+    ]
+    :humanitarian-tiers [
+      {
+        :tier "Tier A · Pro bono"
+        :title "Pro bono"
+        :summary "Full studio craft at zero cost for grassroots Haitian & diaspora community organizations."
+        :bullets ["Up to 40 studio hours/case" "Kreyòl & French included" "72-hour emergency priority"]
+      }
+      {
+        :tier "Tier B · Sliding scale"
+        :title "Sliding scale"
+        :summary "Indexed to annual operating budget so growing NGOs and cultural institutions never compromise quality."
+        :bullets ["50–75% below commercial rate" "Milestone-based billing" "Full source & template handoff"]
+      }
+      {
+        :tier "Tier C · 72-hour kit"
+        :title "72-hour kit"
+        :summary "Rapid-response identity, microsite, and print/WhatsApp pack shipped in three days flat."
+        :bullets ["Live bilingual microsite" "Printable A3/A4 field flyers" "Pictogram & social kit"]
+      }
+    ]
+    :process-stops [
+      {:num "01" :title "Accueil" :desc "You register. A human replies within one working day. In your language."}
+      {:num "02" :title "Écoute" :desc "We listen, scope, and agree the case file: goals, constraints, who must be able to use it."}
+      {:num "03" :title "Atelier" :desc "Sketching and building in short cycles, each one visible in your portal."}
+      {:num "04" :title "Livraison" :desc "Final files, templates and a plain-language guide your team can maintain."}
+      {:num "05" :title "Suivi" :desc "Ninety days of follow-up, and a short impact note for your funders."}
+    ]
+    :portal-accounts [
+      {
+        :case-num "DS-2026-0118"
+        :org "Lakay Housing Collective"
+        :contact "Marie-Claire Jean-Baptiste"
+        :place "Port-au-Prince"
+        :status "In Atelier"
+        :progress 78
+        :next-milestone "Kreyòl SMS fallback QA"
+        :files [
+          {:name "lakay-shelter-ui-v3.fig" :size "4.2 MB" :tag "Design"}
+          {:name "kreyol-field-poster-a3.pdf" :size "1.8 MB" :tag "Print"}
+          {:name "offline-intake-schema.edn" :size "24 KB" :tag "Spec"}
+        ]
+        :messages [
+          {:author "Marie-Claire Jean-Baptiste" :role "Client" :time "09:14" :text "The offline form worked on a 2G Tecno phone in Delmas!"}
+          {:author "Étienne Laurent" :role "Studio Lead" :time "09:42" :text "Mèsi Marie-Claire! Pushing the final Kreyòl SMS receipt pack today."}
+          {:author "Nadège Pierre" :role "Systems" :time "10:05" :text "Portal ledger synced and verified."}
+        ]
+      }
+      {
+        :case-num "DS-2026-0124"
+        :org "Bonjou Pay"
+        :contact "Jean-Luc Desir"
+        :place "Port-au-Prince"
+        :status "Livraison"
+        :progress 94
+        :next-milestone "Merchant QR print run"
+        :files [
+          {:name "bonjou-tap-tap-qr.svg" :size "420 KB" :tag "Vector"}
+          {:name "brand-manual-ht-fr.pdf" :size "6.1 MB" :tag "Guide"}
+        ]
+        :messages [
+          {:author "Jean-Luc Desir" :role "Client" :time "Yesterday" :text "42k stickers approved for the Port-au-Prince & Cap-Haïtien rollout."}
+          {:author "Étienne Laurent" :role "Studio Lead" :time "Today" :text "Print-ready CMYK + Pantone plates uploaded to your case vault."}
+        ]
+      }
+    ]
+    :i18n {
+      :en {
+        :nav-work "Work"
+        :nav-atlas "Atlas"
+        :nav-services "Services"
+        :nav-pricing "Pricing"
+        :nav-legal "Legal"
+        :nav-humanitarian "Humanitarian"
+        :nav-account "Account"
+        :sign-in "Sign in"
+        :hero-kicker "Studio · Atlanta ⇄ Port-au-Prince ⇄ Paris"
+        :hero-title "Design that answers the call."
+        :hero-sub "A polymath creative & systems studio for brands, clinicians, institutions and humanitarian work. Every engagement is an automated case—delivered at 50% below market rate."
+        :cta-open "Client Account"
+        :cta-work "See the work"
+        :work-title "Work with a pulse."
+        :atlas-title "Every case has a place."
+        :services-title "Polymath services, by case."
+        :pricing-title "Market comparison. Cut in half."
+        :legal-title "Legal governance & sovereign ownership."
+        :hum-title "Creative services for those who serve."
+        :proc-title "Five stops. Zero black boxes."
+        :account-title "Isolated Client Case & CMS Workspace."
+      }
+      :fr {
+        :nav-work "Projets"
+        :nav-atlas "Atlas"
+        :nav-services "Services"
+        :nav-pricing "Tarifs"
+        :nav-legal "Juridique"
+        :nav-humanitarian "Humanitaire"
+        :nav-account "Compte"
+        :sign-in "Connexion"
+        :hero-kicker "Studio · Atlanta ⇄ Port-au-Prince ⇄ Paris"
+        :hero-title "Un design qui répond à l'appel."
+        :hero-sub "Un studio créatif et systémique pour les marques, cliniciens, institutions et l'action humanitaire. Chaque projet est un dossier automatisé, à moitié prix du marché."
+        :cta-open "Espace Client"
+        :cta-work "Voir les projets"
+        :work-title "Des œuvres qui battent."
+        :atlas-title "Chaque dossier a sa terre."
+        :services-title "Services polyvalents, par dossier."
+        :pricing-title "Comparatif marché. Divisé par deux."
+        :legal-title "Gouvernance juridique & souveraineté."
+        :hum-title "Des services créatifs pour ceux qui servent."
+        :proc-title "Cinq arrêts. Zéro boîte noire."
+        :account-title "Espace Dossier & CMS Isolé."
+      }
+      :ht {
+        :nav-work "Travay"
+        :nav-atlas "Kat"
+        :nav-services "Sèvis"
+        :nav-pricing "Pri"
+        :nav-legal "Legal"
+        :nav-humanitarian "Imanitè"
+        :nav-account "Kont"
+        :sign-in "Konekte"
+        :hero-kicker "Estidyo · Atlanta ⇄ Pòtoprens ⇄ Pari"
+        :hero-title "Yon kreyasyon ki reponn apèl la."
+        :hero-sub "Yon estidyo kreyatif ak sistèm pou mak, klinisyen, enstitisyon ak travay imanitè. Chak pwojè se yon dosye otomatize, a mwatye pri mache a."
+        :cta-open "Kont Kliyan"
+        :cta-work "Gade travay yo"
+        :work-title "Travay ki gen lavi."
+        :atlas-title "Chak dosye gen kote l."
+        :services-title "Sèvis polimòf, pa dosye."
+        :pricing-title "Konparezon mache. Koupe an de."
+        :legal-title "Lwa, kontra ak pwopriyete souvren."
+        :hum-title "Sèvis kreyatif pou moun k ap sèvi."
+        :proc-title "Senk estasyon. Zewo bwat nwa."
+        :account-title "Espas Dosye ak CMS Izole."
+      }
+    }
+    :market-comparison [
+      {
+        :id "personal-practice-cms"
+        :service "Personal Practice & Executive Site + Isolated CMS"
+        :market-price "$3,500"
+        :our-price "$1,750"
+        :savings "50% OFF"
+        :turnaround "10 days"
+        :includes ["Static Astro build on Vercel/Pages" "Clerk-authenticated /account CMS" "GitHub App auto-publish pipeline" "Invite-URL onboarding & memorabilia archive"]
+      }
+      {
+        :id "brand-identity-kit"
+        :service "Bespoke Brand Identity & Editorial Typography System"
+        :market-price "$5,000"
+        :our-price "$2,500"
+        :savings "50% OFF"
+        :turnaround "14 days"
+        :includes ["Regal serif & mono type hierarchy" "Vector emblem + custom cursor & favicon" "Trilingual EN/FR/HT copy architecture" "EDN design tokens & component kit"]
+      }
+      {
+        :id "micro-niche-systems"
+        :service "Micro-Niche Algorithmic / Mathematical Modeling Web App"
+        :market-price "$12,000"
+        :our-price "$6,000"
+        :savings "50% OFF"
+        :turnaround "3 weeks"
+        :includes ["Custom TypeScript + ClojureScript engine" "WebGL2 / Perlin / Canvas visualizations" "Multi-tenant Clerk + Neon Postgres API" "Automated CI/CD & zero-egress R2 media"]
+      }
+      {
+        :id "stewardship-retainer"
+        :service "Automated Case Stewardship & Hosting Retainer (Annual)"
+        :market-price "$1,200 / yr"
+        :our-price "$500 / yr"
+        :savings "58% OFF"
+        :turnaround "Continuous"
+        :includes ["2x $250/yr or single annual ledger" "Nightly tenant & webhook health audit" "Unlimited GitHub-backed content publishes" "Priority direct channel & closure archive"]
+      }
+    ]
+    :polymath-tiers [
+      {
+        :tier "Tier 01 · Bridge"
+        :title "Micro-Niche Systems & Clinical/Practice Portals"
+        :subtitle "Repeatable personal-service formula proven on Dr. Kait Whitcomb, LLC"
+        :deliverables ["Dedicated /account CMS URL" "Signed invite acceptance" "Receipt & milestone memorabilia" "Zero-ops Vercel static deploy"]
+      }
+      {
+        :tier "Tier 02 · Leverage"
+        :title "Mathematical Modeling, Audio & Generative Web"
+        :subtitle "Where design, mathematics, and systems engineering intersect"
+        :deliverables ["WebGL2 Liquid Glass UI" "Perlin & shader fields" "ClojureScript / EDN state" "Sub-100ms edge delivery"]
+      }
+      {
+        :tier "Tier 03 · Movement"
+        :title "Sovereign OS & Language Crowdfunding Kits"
+        :subtitle "Open-core narrative, verifiable telemetry, and supporter tiers"
+        :deliverables ["Manifesto & spec routes" "Tamper-evident audit logs" "Multilingual field kits" "DeSci / patronage checkout"]
+      }
+      {
+        :tier "Tier 04 · Outreach"
+        :title "Targeted Systems Architecture & Automation"
+        :subtitle "Eliminating manual bottlenecks and legacy data silos"
+        :deliverables ["Automated case start/closure" "GitHub App installation broker" "Clerk Org JWT scoping" "Full IP & repo handover"]
+      }
+    ]
+    :legal-framework [
+      {
+        :id "msa"
+        :code "CLAUSE 01 · MSA"
+        :title "Master Services & Case Engagement Agreement"
+        :summary "Every engagement opens as an immutable Case ID with fixed 1/2-market scope, milestone acceptance criteria, and zero surprise hourly billing."
+        :terms ["Fixed-fee milestone schedule (50% start, 50% handover or $250 semi-annual stewardship)" "Written change-order requirement before any scope expansion" "One-business-day SLA across EN / FR / HT"]
+      }
+      {
+        :id "ip"
+        :code "CLAUSE 02 · IP"
+        :title "100% Sovereign IP Assignment & Repo Ownership"
+        :summary "Upon final settlement, all bespoke copy, EDN configurations, and static site code belong exclusively to the client in their own GitHub repository."
+        :terms ["GitHub App installation tokens replace personal access tokens—revocable in one click" "No vendor lock-in: standard Astro, TypeScript, and EDN source" "Automated closure bundle includes full receipt & commit SHA ledger"]
+      }
+      {
+        :id "isolation"
+        :code "CLAUSE 03 · SECURITY"
+        :title "Multi-Tenant Isolation & Zero Public Case Exposure"
+        :summary "Client case records, payment memorabilia, and draft edits are never exposed on public routes. Tenant identity is derived strictly from verified Clerk JWT claims."
+        :terms ["Clerk Organization / User JWT verification on every API request" "Signed single-use invite URLs bound to client email and case ID" "Constant-time HMAC webhook verification & audit logging"]
+      }
+      {
+        :id "solidarity"
+        :code "CLAUSE 04 · CHARTER"
+        :title "Atelier Solidarité Pro-Bono & Sliding-Scale Charter"
+        :summary "Verified grassroots and humanitarian organizations in Haiti and the diaspora receive 50–100% fee waivers under the same sovereign technical standard."
+        :terms ["72-hour rapid response microsite & crisis kit" "Offline-first Kreyòl & French localization" "Zero-egress static hosting on free edge tiers"]
+      }
+    ]
+  }
+  :schema {
+    :studio {:type "object"}
+    :marquee {:type "array"}
+    :cases {:type "array"}
+    :places {:type "array"}
+    :services {:type "array"}
+    :humanitarian-tiers {:type "array"}
+    :process-stops {:type "array"}
+    :portal-accounts {:type "array"}
+    :i18n {:type "object"}
+    :market-comparison {:type "array"}
+    :polymath-tiers {:type "array"}
+    :legal-framework {:type "array"}
+  }
+  :data {
+    :adapter "edn"
+    :source "confs/agency.edn"
+  }
+}

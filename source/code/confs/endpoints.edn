@@ -1,0 +1,26 @@
+{
+  :telemetry {
+    :id "telemetry"
+    :path "/api/telemetry.json"
+    :cache-control "public, max-age=60, s-maxage=60"
+    :description "Initial mission telemetry snapshot for client hydration."
+  }
+  :share {
+    :id "share"
+    :path "/api/share.json"
+    :cache-control "public, max-age=300"
+    :description "Donor share-card payloads (extends `donor` query param)."
+  }
+  :account {
+    :id "account"
+    :path "/api/account.json"
+    :cache-control "public, max-age=60"
+    :description "Architect account archetype and member verification state."
+  }
+  :payment {
+    :id "payment"
+    :path "/api/payment.json"
+    :cache-control "public, max-age=300"
+    :description "Sovereign tier rate card and covenant checkout configuration."
+  }
+}

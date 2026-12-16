@@ -1,0 +1,42 @@
+{
+  :props {
+    :badge "MOVEMENT STOREFRONT · FOURTHWALL READY"
+    :title-lead "SOVEREIGN"
+    :title-accent "MERCH"
+    :subtitle "Wear the architecture. Every artifact directly funds independent LOGOS-OS development and architect preservation — wired for seamless Fourthwall API fulfillment."
+    :styles {
+      :outer "relative w-full"
+      :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+      :required true
+    }
+    :title-lead {
+      :type "text"
+      :required true
+    }
+    :title-accent {
+      :type "text"
+      :required true
+    }
+    :subtitle {
+      :type "text"
+      :required true
+    }
+    :styles {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "fourthwall"
+    :source "content/merch.json"
+    :api {
+      :provider "fourthwall"
+      :storefront-url "https://logos-os.fourthwall.com"
+      :endpoint "/api/v1/collections/all/products"
+    }
+  }
+}

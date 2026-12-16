@@ -1,0 +1,25 @@
+{
+  :site {
+    :name "#[var:brand:name]"
+    :short-name "#[var:brand:name]"
+    :title "#[var:brand:title]"
+    :tagline "#[var:brand:tagline]"
+    :description "#[var:brand:description]"
+    :url "#[var:urls:site]"
+    :author "#[var:brand:author]"
+    :organization "#[var:brand:organization]"
+    :version "#[var:brand:version]"
+    :mach-version "M1-v0.0.5"
+    :kernel-arch "#[var:brand:kernel-arch]"
+    :copyright "© 2026 WHOISAREPO? ALL RIGHTS RESERVED."
+  }
+  :social {
+    :twitter "#[var:urls:twitter]"
+    :twitter-handle "#[var:brand:handle]"
+    :github "#[var:urls:github]"
+    :discord "#[var:urls:discord]"
+    :linkedin "#[var:urls:linkedin]"
+    :donation "#[var:urls:gofundme]"
+    :same-as "#[var:urls:same-as]"
+  }
+}

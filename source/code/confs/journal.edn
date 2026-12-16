@@ -1,0 +1,34 @@
+{
+  :props {
+    :badge "TRANSMISSIONS"
+    :title-lead "THE"
+    :title-accent "JOURNAL"
+    :subtitle "Field notes from the kernel. Architecture, theory, and the reasoning behind the observables."
+    :search-placeholder "Search transmissions…"
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :search-placeholder {
+      :type "text"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "journal"
+    :api {
+      :retrieve {}
+    }
+    :collection "blog"
+  }
+}

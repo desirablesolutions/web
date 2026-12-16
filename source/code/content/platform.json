@@ -1,0 +1,76 @@
+{
+  "plugins": {
+    "badge": "L.O.V.E. METAPROGRAMMING PHASES",
+    "titleLead": "ZERO-BLOAT",
+    "titleAccent": "PLUGINS",
+    "subtitle": "Instead of fragile browser extensions and paywalled SaaS add-ons, LOGOS-OS compiles declarative .love metaprogramming phases directly into your local cognitive kernel.",
+    "items": [
+      { "code": "PHASE-01", "replaces": "Browser Extensions & Ad-Blockers", "title": "Perceptual Filter Phase", "detail": "Strips dark patterns, tracking pixels, and algorithmic feeds at the semantic AST layer before a single pixel renders." },
+      { "code": "PHASE-02", "replaces": "Notion / Obsidian / Roam Plugins", "title": "Graph & Citation Phase", "detail": "Auto-links notes, PDFs, and claims into a verifiable Peircean citation DAG stored 100% locally." },
+      { "code": "PHASE-03", "replaces": "IDE Extensions & Linters", "title": "Invariant Verification Phase", "detail": "Compiles ViewConfIR schemas and .love contracts at build time with zero runtime overhead." },
+      { "code": "PHASE-04", "replaces": "CRM & Spreadsheet Macros", "title": "Mutual-Credit & Ledger Phase", "detail": "Turns any local document into an auditable cooperative accounting or mutual-aid dispatch sheet." }
+    ]
+  },
+  "integrations": {
+    "badge": "SHEAFABLE URI CONNECTORS",
+    "titleLead": "PROTOCOL",
+    "titleAccent": "INTEGRATIONS",
+    "subtitle": "Replace brittle Zapier webhooks and extractive SaaS silos with mathematically sheafable URI channels that sync cleanly across peers and legacy tools.",
+    "items": [
+      { "code": "URI-GIT", "replaces": "Proprietary CI / Git Silos", "title": "Git & Foremerge Mesh", "detail": "Bi-directional local-first Git and Foremerge ChangeSet sync with cryptographic provenance." },
+      { "code": "URI-COMM", "replaces": "Slack / Teams / Discord Lock-In", "title": "Encrypted Peer Channels", "detail": "Bridge Matrix, Nostr, and offline LoRa/Wi-Fi Direct relays into unified Anytype-style channels." },
+      { "code": "URI-PAY", "replaces": "Rentier Payment Gateways", "title": "Mutual-Credit & Fourthwall Bridge", "detail": "Connect cooperative ledgers, patronage escrows, and Fourthwall storefront fulfillment with transparent receipts." },
+      { "code": "URI-AI", "replaces": "Cloud-Only AI Wrappers", "title": "Local WebGPU / Ollama Enclave", "detail": "Run private local models or federated peer inference without leaking personal context to ad-tech clouds." }
+    ]
+  },
+  "internet": {
+    "badge": "THE POST-WEB ARCHITECTURE",
+    "titleLead": "SOVEREIGN",
+    "titleAccent": "INTERNET",
+    "subtitle": "The legacy web was captured by ad-ranked search, centralized clouds, and state telecom kill-switches. LOGOS-OS replaces it with a content-addressed, offline-first P2P sheaf network.",
+    "items": [
+      { "code": "NET-01", "replaces": "DNS & Centralized Hosting", "title": "Content-Addressed URI Sheaves", "detail": "Every document, app, and channel is addressed by cryptographic hash — verifiable anywhere, immune to link rot." },
+      { "code": "NET-02", "replaces": "Ad-Ranked Search Engines", "title": "Peircean Citation Discovery", "detail": "Find knowledge through verified peer citations and primary evidence rather than SEO spam." },
+      { "code": "NET-03", "replaces": "Telecom Single Points of Failure", "title": "Delay-Tolerant Offline Mesh", "detail": "Keep communicating and syncing across neighborhoods even when cell towers or ISPs go dark." },
+      { "code": "NET-04", "replaces": "Surveillance Social Graphs", "title": "Consent-Gated Channel Gluing", "detail": "Share only the exact intersection U_i ∩ U_j you choose; your private vault never leaves your device." }
+    ]
+  },
+  "os": {
+    "badge": "LOW-LEVEL SYSTEMS ENGINEERING",
+    "titleLead": "OPERATING",
+    "titleAccent": "SYSTEM",
+    "subtitle": "Deep technical architecture of LOGOS-OS Mach 1 for systems engineers and advanced computing: capability-based security, deterministic WASM enclaves, and CRDT-native storage.",
+    "items": [
+      { "code": "KERN-01", "replaces": "Monolithic POSIX Ambient Authority", "title": "Object-Capability Microkernel", "detail": "Zero ambient root privileges — every process holds unforgeable, attenuable capability tokens scoped to exact URI channels." },
+      { "code": "KERN-02", "replaces": "Mutable File Hierarchies", "title": "Merkle-CRDT Semantic Filesystem", "detail": "Every write is an immutable content-addressed commit with automatic conflict-free peer merging and instant time-travel rollback." },
+      { "code": "KERN-03", "replaces": "Heavy Electron / Container Bloat", "title": "Deterministic WASM & Native Runtime", "detail": "Sub-millisecond cold starts, memory-safe sandboxing, and portable execution across x86_64, ARM64, RISC-V, and WebAssembly." },
+      { "code": "KERN-04", "replaces": "Cloud Telemetry Daemons", "title": "Zero-Telemetry Hardware Enclave", "detail": "Keys stay in local TPM / Secure Enclave; reproducible builds with verifiable SHA-256 provenance." }
+    ]
+  },
+  "hardware": {
+    "badge": "SOVEREIGN DEVICES · PRE-ORDER SEED",
+    "titleLead": "LOGOS",
+    "titleAccent": "HARDWARE",
+    "subtitle": "Purpose-built open-hardware phones, laptops, and off-grid IoT mesh nodes engineered to run LOGOS-OS natively with hardware kill-switches and zero surveillance firmware.",
+    "items": [
+      { "code": "HW-PHONE", "replaces": "Locked iOS / Android Flagships", "title": "LOGOS Pocket (Sovereign Phone)", "price": "$590 est.", "detail": "Hardware modem/mic/camera kill-switches, LoRa + Wi-Fi Direct mesh radio, replaceable battery, and native LOGOS-OS mobile." },
+      { "code": "HW-LAPTOP", "replaces": "Telemetry-Heavy Ultrabooks", "title": "LOGOS Fieldbook (ARM64 / RISC-V)", "price": "$1,190 est.", "detail": "Open-firmware bootloader, sunlight-legible matte display, modular repairable chassis, and local NPU for offline AI." },
+      { "code": "HW-IOT", "replaces": "Cloud-Tethered Smart Sensors", "title": "LOGOS Beacon (Solar Mesh IoT Node)", "price": "$120 est.", "detail": "Weatherproof solar-powered LoRa/BLE relay and environmental sensor for neighborhood watch, watershed telemetry, and clinic micro-grids." }
+    ]
+  },
+  "apps": {
+    "badge": "LOGOS.WHOISAREPO.SPACE SUITE",
+    "titleLead": "SOVEREIGN",
+    "titleAccent": "APPS",
+    "subtitle": "Every application built inside logos.whoisarepo.space — local-first, zero-rent, and designed to replace an entire stack of extractive everyday software.",
+    "launchUrl": "https://logos.whoisarepo.space",
+    "items": [
+      { "code": "APP-01", "replaces": "Chrome / Safari / Ad-Web", "title": "Sovereign Browser & Canvas", "detail": "Spatial, distraction-free workspace for URI channels, live sheaves, and calm reading." },
+      { "code": "APP-02", "replaces": "Notion / Google Docs", "title": "Knowledge & Citation Graph", "detail": "Offline-first Markdown, EDN, and Peircean citation DAGs you own forever." },
+      { "code": "APP-03", "replaces": "QuickBooks / Venmo / Banks", "title": "Mutual-Credit & Escrow Ledger", "detail": "Zero-fee cooperative accounting, patronage pools, and Contracts of Desire." },
+      { "code": "APP-04", "replaces": "WhatsApp / Slack", "title": "Offline Mesh Watch & Dispatch", "detail": "Encrypted peer-to-peer neighborhood alerts, clinic triage, and safe-corridor routing." },
+      { "code": "APP-05", "replaces": "Habitica / Screen-Time Apps", "title": "Teleomata Focus & Somatics", "detail": "Reclaim attention from dopamine loops with HRV breathwork and deep-work tracking." },
+      { "code": "APP-06", "replaces": "Spotify Focus / Ambience Apps", "title": "Acoustic Audio Synthome", "detail": "Procedural WebAudio harmonic soundscapes synchronized to scroll depth and focus state." }
+    ]
+  }
+}

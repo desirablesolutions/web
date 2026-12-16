@@ -1,0 +1,29 @@
+@Namespace[spec:includes:banner]
+
+[#include banner
+ [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/ui/includes/banner.tsx>]
+ [:config <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/confs/banner.edn>]
+ [:typology ::IncludeViewIR]]
+
+@::model:schema :: [
+    :props [
+        :aria-label [text]
+        :desktop-prefix [text]
+        :desktop-message [text]
+        :mobile-message [text]
+        :cta-mobile-label [text]
+        :cta-desktop-label [text]
+        :dismiss-label [text]
+        :questions List[text]
+        :on [
+            :close Action[#[banner::dismiss]]
+            :cta Action[#[payment::donate]]
+        ]
+    ]
+    :schema Map[Field]
+    :data [
+        :adapter "edn"
+        :module "banner"
+        :api [:retrieve Map]
+    ]
+]

@@ -1,0 +1,233 @@
+{
+  :props {
+    :core-features [
+      {
+        :id "natural-language-command"
+        :title "Natural Language Command"
+        :tagline "Language as Power"
+        :description "Control your entire digital environment with conversational fluency. 97% intent recognition accuracy across 40+ languages with sub-100ms response time."
+        :metric "97% ACCURACY • 40+ LANGUAGES • <100MS"
+        :icon-name "MessageSquareCode"
+        :category "perceive"
+      }
+      {
+        :id "unified-virtual-fabric"
+        :title "Unified Virtual Fabric"
+        :tagline "Unlimited Interoperable Nodes"
+        :description "Weave an infinite set of apps into a single, intelligent tapestry. Bi-directional sync with zero data loss guarantee transforms fragmented workflows into unified cognition."
+        :metric "250+ INTEGRATIONS • ZERO DATA LOSS"
+        :icon-name "Layers"
+        :category "perceive"
+      }
+      {
+        :id "generative-observables"
+        :title "Generative Observables"
+        :tagline "Reflective Data Topology"
+        :description "Every piece of information becomes a living, queryable entity. Process 10,000+ data points per second with context-aware intelligence and neuro-ontic indexing."
+        :metric "10,000+ OPS/SEC • CONTEXT-AWARE"
+        :icon-name "Eye"
+        :category "perceive"
+      }
+      {
+        :id "peirce-triadic-semiotics"
+        :title "Peirce Triadic Semiotics"
+        :tagline "Grounded Non-Hallucinatory Logic"
+        :description "Resolves Signs into Objects and Interpretants using Charles Sanders Peirce triadic logic, guaranteeing formal symbolic grounding and eliminating LLM confabulation."
+        :metric "TRIADIC GROUNDING • ZERO CONFABULATION"
+        :icon-name "Cpu"
+        :category "reason"
+      }
+      {
+        :id "value-alignment-protocol"
+        :title "Value Alignment Protocol"
+        :tagline "Cryptographic Consensus"
+        :description "Sync teams of any size in real-time with cryptographically verified consensus. 99.9% precision means your collective consciousness never suffers goal drift."
+        :metric "99.9% ALIGNMENT • P2P CONSENSUS"
+        :icon-name "ShieldCheck"
+        :category "reason"
+      }
+      {
+        :id "decentralized-synapse"
+        :title "Decentralized Synapse Ledger"
+        :tagline "Zero-Knowledge Cognitive Proofs"
+        :description "Peer-to-peer federated synchronization of epistemic state changes using succinct zero-knowledge state transition proofs across sovereign edge nodes."
+        :metric "ZK STATE PROOFS • P2P EDGE FEDERATION"
+        :icon-name "Layers"
+        :category "reason"
+      }
+      {
+        :id "sovereign-micro-kernel"
+        :title "Sovereign Local-First Micro-Kernel"
+        :tagline "Zero-Trust Sandboxed WASM Runtime"
+        :description "Deterministic state machine running directly in-browser and on-device via isolated WASM micro-runtimes with sub-1ms cold starts and cryptographic sandboxing."
+        :metric "<1MS COLD START • 100% LOCAL-FIRST"
+        :icon-name "Cpu"
+        :category "act"
+      }
+      {
+        :id "semantic-archival"
+        :title "Semantic Archival & IPFS"
+        :tagline "Perpetual State Memory"
+        :description "Never lose a thought. Content-addressable storage backed by IPFS and local IndexedDB repositories ensures every mental state is immutable and globally reachable."
+        :metric "∞ RETENTION • CONTENT-ADDRESSABLE"
+        :icon-name "Database"
+        :category "act"
+      }
+      {
+        :id "telemetry-alignment"
+        :title "Autonomous Drift Correction"
+        :tagline "Real-Time Dynamic Recalibration"
+        :description "Continuous cybernetic feedback loops with real-time goal tracking. Predictive drift detection and automatic steering keep autonomous agent workflows on target."
+        :metric "REAL-TIME • PREDICTIVE • SELF-STEERING"
+        :icon-name "Activity"
+        :category "act"
+      }
+      {
+        :id "framework-agnostic"
+        :title "Framework Agnostic & Open Core"
+        :tagline "Universal Runtime Integration"
+        :description "Logic-driven library cores compile universally across React, Vue, Svelte, Solid, Node, Bun, and bare metal POSIX environments without proprietary lock-in."
+        :metric "REACT • VUE • SOLID • SVELTE • POSIX"
+        :icon-name "Cpu"
+        :category "act"
+      }
+    ]
+    :use-cases [
+      {
+        :slug "education"
+        :sector "01"
+        :badge "Education"
+        :icon "graduation-cap"
+        :accent "cyan"
+        :title "Students & Lifelong Learners"
+        :desc "Keep your notes, research, and study goals organized in one quiet space — with zero ads, zero distractions, and clear memory of what you've learned."
+        :benefit "Calm focus, yours forever"
+      }
+      {
+        :slug "healthcare"
+        :sector "02"
+        :badge "Healthcare"
+        :icon "stethoscope"
+        :accent "rose"
+        :title "Nurses, Doctors & Healers"
+        :desc "Cut through chaotic shift handoffs and paperwork with fast, private checklists and grounded references that keep your attention on patients."
+        :benefit "Less burnout, safer handoffs"
+      }
+      {
+        :slug "agriculture"
+        :sector "03"
+        :badge "Agriculture"
+        :icon "sprout"
+        :accent "emerald"
+        :title "Farmers & Land Stewards"
+        :desc "Track planting seasons, weather notes, soil health, and harvest plans right on your device — even miles away from cell towers or Wi-Fi."
+        :benefit "Works 100% offline in the field"
+      }
+      {
+        :slug "service"
+        :sector "04"
+        :badge "Service"
+        :icon "utensils"
+        :accent "amber"
+        :title "Hospitality & Everyday Workers"
+        :desc "Stay on top of rotating shifts, team checklists, and daily tasks without juggling five noisy apps or losing track of your personal time."
+        :benefit "Clear shifts, less daily stress"
+      }
+      {
+        :slug "media"
+        :sector "05"
+        :badge "Media"
+        :icon "newspaper"
+        :accent "sky"
+        :title "Journalists & Storytellers"
+        :desc "Organize interviews, verify every source link, and write freely knowing your drafts and contacts stay encrypted on your own hardware."
+        :benefit "Private drafts, verified sources"
+      }
+      {
+        :slug "civic"
+        :sector "06"
+        :badge "Civic & Public"
+        :icon "landmark"
+        :accent "indigo"
+        :title "Organizers & Public Servants"
+        :desc "Coordinate neighborhood needs, public commitments, and community budgets transparently so neighbors can see and trust every step."
+        :benefit "Open trust, clear coordination"
+      }
+      {
+        :slug "commerce"
+        :sector "07"
+        :badge "Work & Trade"
+        :icon "briefcase"
+        :accent "violet"
+        :title "Shopkeepers, Freelancers & Founders"
+        :desc "Run your projects, invoices, and goals without paying endless subscription tolls or handing your business history to big tech."
+        :benefit "Zero rent, full ownership"
+      }
+      {
+        :slug "care"
+        :sector "08"
+        :badge "Care & Home"
+        :icon "heart-handshake"
+        :accent "pink"
+        :title "Parents, Elders & Caregivers"
+        :desc "Share medications, school schedules, grocery lists, and treasured family memories privately with the people you love — never sold to advertisers."
+        :benefit "Safe, private family hub"
+      }
+      {
+        :slug "trades"
+        :sector "09"
+        :badge "Trades & Tech"
+        :icon "wrench"
+        :accent "orange"
+        :title "Mechanics, Builders & Engineers"
+        :desc "Keep blueprints, repair manuals, parts lists, and code specs at your fingertips in a fast local workspace that never locks you out."
+        :benefit "Instant specs, zero lock-in"
+      }
+      {
+        :slug "transport"
+        :sector "10"
+        :badge "Transport"
+        :icon "truck"
+        :accent "teal"
+        :title "Drivers, Couriers & Logistics"
+        :desc "Plan routes, track deliveries, and log mileage cleanly on the road with lightweight tools designed for quick glances and low battery use."
+        :benefit "Smooth routes, low-friction logs"
+      }
+      {
+        :slug "arts"
+        :sector "11"
+        :badge "Arts & Culture"
+        :icon "palette"
+        :accent "fuchsia"
+        :title "Artists, Musicians & Makers"
+        :desc "Protect your creative flow from algorithmic noise. Keep sketches, lyrics, and studio archives alive and directly connected to your supporters."
+        :benefit "Uninterrupted creative flow"
+      }
+      {
+        :slug "everyone"
+        :sector "12"
+        :badge "Everyone"
+        :icon "globe"
+        :accent "lime"
+        :title "Retirees, Migrants & Every Neighbor"
+        :desc "Between jobs, retired, neurodivergent, displaced, or simply human — no status, border, or fee is required. Your mind deserves a free, safe home."
+        :benefit "Free forever · No one excluded"
+      }
+    ]
+  }
+  :schema {
+    :core-features {
+      :type "list"
+    }
+    :use-cases {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "features"
+    :api {
+      :retrieve {}
+    }
+  }
+}

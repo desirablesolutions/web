@@ -1,0 +1,90 @@
+@font-face {
+  font-family: 'Awesome Lathusca';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/AwesomelathuscaRegular.woff') format('woff'),
+       url('https://fonts.cdnfonts.com/s/86562/AwesomelathuscaRegular-DOzvx.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/CinzelDecorative-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Cinzel Decorative';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/CinzelDecorative-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/atkinson-regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-bold.woff') format('woff');
+}
+
+:root {
+  /* ── LOGOS Brand Color Constants (from constants.love) ── */
+  --brand-amethyst: #804FB7;
+  --brand-midnight: #360D91;
+  --brand-lilac: #C999B4;
+  --brand-jade: #3E7F60;
+  --brand-plum: #6C123F;
+  --brand-blossom: #FFACEC;
+  --brand-alabaster: #E9E9E7;
+
+  --glass-primary: rgba(233, 233, 231, 0.08);
+  --glass-border: rgba(128, 79, 183, 0.35);
+  --glass-blur: 24px;
+  --glass-highlight: rgba(255, 172, 236, 0.35);
+  --refraction-str: 1.0;
+  --orb-pulse: 1.0;
+  --donation-warmth: 0.0;
+  --accent-cyan: #38bdf8;
+  --accent-purple: var(--brand-amethyst);
+  --accent-blue: var(--brand-midnight);
+  --accent-amber: #f59e0b;
+  --accent-jade: var(--brand-jade);
+  --accent-plum: var(--brand-plum);
+  --accent-blossom: var(--brand-blossom);
+  --bg-base: #020617;
+  --text-base: var(--brand-alabaster);
+  --text-muted: #a3a3a8;
+  --card-bg: rgba(15, 12, 28, 0.75);
+  --card-border: rgba(128, 79, 183, 0.35);
+  --font-brand: 'Cinzel', serif;
+  --font-decorative: 'Cinzel Decorative', 'Cinzel', serif;
+  --font-display: 'Awesome Lathusca', 'Cinzel', serif;
+  --font-readable: 'Atkinson Hyperlegible', system-ui, sans-serif;
+}
+
+html.light,
+html[data-theme="light"] {
+  /* Light theme: same black canvas, re-tinted accents & softened glass.
+     The alabaster/parchment repaint was removed (no surface overrides). */
+  --text-base: #e9e9e7;
+  --text-muted: #b0b0b8;
+  --card-bg: rgba(24, 20, 40, 0.72);
+  --card-border: rgba(128, 79, 183, 0.5);
+  --glass-primary: rgba(233, 233, 231, 0.12);
+  --glass-border: rgba(128, 79, 183, 0.45);
+  --glass-highlight: rgba(255, 172, 236, 0.5);
+  --accent-cyan: #a78bfa; /* daylight accents shift to the amethyst-violet family */
+  --accent-amber: #d97706;
+}

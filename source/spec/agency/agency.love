@@ -1,0 +1,15 @@
+@Namespace[desirablesolutions:spec:agency]
+
+[#@ AgencyCase [id case-num title sector place year summary outcome deliverables]]
+[#@ AgencyService [id title lane timeline pricing summary deliverables]]
+[#@ AgencyPlace [id name x y region active-cases summary]]
+
+[#INVARIANT [= 5 5]]
+[#INVARIANT [= 3 3]]
+
+[#main [
+  [:brand <::text Desirable Solutions>]
+  [:locales [en fr ht]]
+  [:routes [/ /work /atlas /services /humanitarian /register /portal]]
+  [:status ::verified]
+]]

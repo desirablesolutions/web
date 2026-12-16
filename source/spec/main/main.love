@@ -1,0 +1,71 @@
+@Namespace[logos:web:spec:main
+          [:imports [data <::path ../data/data.love>]
+                    [includes <::path ../includes/includes.love>]
+                    [routes <::path ../routes/routes.love>]
+                    [pages <::path ../pages/pages.love>]
+                    [styles <::path ../styles/styles.love>]
+                    [components <::path ../components/components.love>]
+                    [configs <::path ../configs/configs.love>]
+                    [constants <::path ../constants/constants.love>]]]
+
+[#system web-logos-os
+  [:target "MACH-1 // ORION"]
+  [:stack [:astro :react :threejs :pixijs :lenis :tailwind]]
+  [:architecture :solid-data-oriented]
+  [:cause :save-the-founder]
+  [:demo-target "https://logos.whoisarepo.space"]
+  [:galaxy-core :arquilian-orb]
+  [:status :operational]
+  [:fonts [:cinzel-decorative :awesome-lathusca :cormorant-garamond :jetbrains-mono]]
+  [:theme-palette [:dark-void :light-white-surfaces-on-black-canvas]]
+  [:tiers [:tenet :sator :arepo :rotas :opera]]
+  [:mcp-coordination :foremerge]]
+
+@::production-rules :: [
+  ;; Context production rules for compiler IR generation
+  [:rule :views
+   [:transform :components -> :includes -> :widgets -> :routes]
+   [:constraint :single-animated-svg-artistically]]
+
+  [:rule :typography
+   [:fonts [:primary "Cinzel Decorative" :secondary "Awesome Lathusca" :mono "JetBrains Mono"]]
+   [:strategy :font-display-swap-online-cdn-with-local-fallbacks]]
+
+  [:rule :theming
+   ;; The canvas is the SAME black void in both modes; theme switching only
+   ;; re-skins SURFACES (panels/widgets): dark obsidian glass ↔ white panels.
+   [:canvas [:bg "#020617" :text "#f8fafc"] [:surface-utility "surface" :source "views/styles/modular/surface.css"]]
+   [:mode :dark  [:surface "obsidian-glass" :fill "slate-950/[.5-.95]" :rims "cyan-500/30" :ink :light-on-dark]]
+   [:mode :light [:surface "white-panel"    :fill "white/[.9]"        :rims "slate-900/16" :ink :dark-on-light]]]
+
+  [:rule :monetization
+   [:tiers [
+     [:id :tenet [:price 0]   [:model :free-open-core]     [:scope "The Core Principle"]]
+     [:id :sator [:price 10]  [:model :personal-seed]      [:scope "The Sower"]]
+     [:id :arepo [:price 22]  [:model :architect-runtime]  [:scope "The Craftsman // Featured"]]
+     [:id :rotas [:price 48]  [:model :collective-studio]  [:scope "The Wheels"]]
+     [:id :opera [:price 100] [:model :sovereign-patron]   [:scope "The Grand Work"]]
+   ]]
+   [:distribution :log-linear]
+   [:counter-policy :remove-counters-focus-on-product-and-use-cases]]
+
+  [:rule :story-cinema
+   [:format :full-width-section-scroll-movie]
+   [:source "public/orion-frames/frame_*.jpg"]
+   [:frames 60]
+   [:container [:bevel :3d :rounded-3xl]]
+   [:text-fx [:particle-perlin-noise-fade]]
+   [:transition :seamless-to-subsequent-sections]]
+]
+
+@::topology:assert :: [
+  [:models [data constants types stores configs db]]
+  [:views [elements ui components includes widgets theme layouts]]
+  [:controllers [routes pages hooks]]
+  [:entrypoint [main prelude index]]
+  [:conf-layer [confs configs]]
+  [:asset-layer [manifest assets loader public]]
+  [:invariants [[:no-config-folder]
+                [:single-asset-source]
+                [:manifest-integrity]]]
+]

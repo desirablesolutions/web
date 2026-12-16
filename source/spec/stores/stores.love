@@ -1,0 +1,5 @@
+@Namespace[spec:stores]
+
+[#module stores
+ [:role ::Model]
+ [:intent <::text Reactive client state stores (audio, banner, phaneron, scroll, telemetry, theme) mirroring code/stores/.>]]

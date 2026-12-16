@@ -1,0 +1,5 @@
+@Namespace[spec:services]
+
+[#module services
+ [:role ::Controller]
+ [:intent <::text Singleton domain services for Account, Audio, Confetti, Donation, and Newsletter mirroring code/services/.>]]

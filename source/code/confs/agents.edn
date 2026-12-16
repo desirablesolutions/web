@@ -1,0 +1,18 @@
+{
+  :props {
+    :badge "AI AGENT ALIGNMENT & L.O.V.E. ASSETS"
+    :title-lead "SOVEREIGN"
+    :title-accent "AGENTS"
+    :subtitle "Copyable charters, .love metaprogramming skills, cybernetic peace covenants, and Contracts of Desire invariants to align AI agents toward human capacity augmentation and peaceful economic eversion."
+  }
+  :schema {
+    :badge {:type "text" :required true}
+    :title-lead {:type "text" :required true}
+    :title-accent {:type "text" :required true}
+    :subtitle {:type "text" :required true}
+  }
+  :data {
+    :adapter "json"
+    :source "content/agents.json"
+  }
+}

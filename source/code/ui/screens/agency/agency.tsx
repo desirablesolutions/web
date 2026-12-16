@@ -1,0 +1,569 @@
+import React, { useEffect, useState } from 'react';
+import {
+  ArrowRight,
+  Check,
+  Compass,
+  Layers,
+  Lock,
+  Scale,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
+import { loadModule } from '@/configs/loader';
+import { GenerativeCanvas } from '@/ui/agency/GenerativeCanvas';
+import { BuntingDivider, SpotlightCard, VeveRosette } from '@/ui/agency/Motifs';
+import { HaitiAtlas } from '@/ui/agency/HaitiAtlas';
+import { ClerkPortalProvider } from '@/ui/agency/ClerkPortalProvider';
+import { IsolatedAccountWorkspace } from '@/ui/agency/IsolatedAccountWorkspace';
+import { PerlinBackground } from '@/ui/agency/PerlinBackground';
+import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
+import { BlurText, ShinyText } from '@/ui/agency/ReactBitsEffects';
+import { GlassBadge, GlassButton, GlassCard } from '@/ui/liquid-glass';
+import type { AgencyCase, AgencyProps, LocaleCode } from '@/ui/agency/types';
+
+interface AgencyScreenProps {
+  routePath?: string;
+  routeId?: string;
+}
+
+export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', routeId = 'home' }) => {
+  const conf = loadModule<{ props: AgencyProps }>('agency').props;
+  const [locale, setLocale] = useState<LocaleCode>('en');
+  const [sectorFilter, setSectorFilter] = useState<string>('all');
+  const [openServiceId, setOpenServiceId] = useState<string>(conf.services[0]?.id || 'brand');
+  const [selectedCase, setSelectedCase] = useState<AgencyCase | null>(null);
+  const [papTime, setPapTime] = useState('14:00 PAP');
+
+  const t = conf.i18n[locale] || conf.i18n.en;
+  const isAccountRoute = routePath === '/account' || routePath === '/dashboard';
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const fmt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'America/Port-au-Prince',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+        setPapTime(`${fmt.format(new Date())} PAP`);
+      } catch {
+        setPapTime('14:00 PAP');
+      }
+    };
+    updateClock();
+    const id = setInterval(updateClock, 30000);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (routeId && routeId !== 'home' && !isAccountRoute) {
+      const targetId = routeId === 'pricing-compare' ? 'pricing' : routeId;
+      const el = document.getElementById(targetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [routeId, routePath, isAccountRoute]);
+
+  const navItems: NavItem[] = [
+    { id: 'work', label: t.navWork || 'Work', href: '/work', icon: 'work' },
+    { id: 'services', label: t.navServices || 'Services', href: '/services', icon: 'services' },
+    { id: 'pricing', label: t.navPricing || 'Pricing', href: '/pricing', icon: 'pricing' },
+    { id: 'legal', label: t.navLegal || 'Legal', href: '/legal', icon: 'legal' },
+    { id: 'atlas', label: t.navAtlas || 'Atlas', href: '/atlas', icon: 'atlas' },
+    { id: 'humanitarian', label: t.navHumanitarian || 'Humanitarian', href: '/humanitarian', icon: 'humanitarian' },
+    { id: 'account', label: t.navAccount || 'Account', href: '/account', icon: 'account' },
+  ];
+
+  const filteredCases =
+    sectorFilter === 'all' ? conf.cases : conf.cases.filter((c) => c.sector === sectorFilter);
+
+  return (
+    <div id="top" className="relative min-h-screen bg-[#070a26] text-slate-100">
+      <PerlinBackground />
+
+      <div className="relative z-10">
+        <FloatingPillNav
+          items={navItems}
+          activePath={routePath}
+          locale={locale}
+          onLocaleChange={setLocale}
+          papTime={papTime}
+          slotsOpen={conf.studio.slotsOpen}
+        />
+
+        {isAccountRoute ? (
+          <main className="pb-20">
+            <ClerkPortalProvider routePath={routePath}>
+              <IsolatedAccountWorkspace />
+            </ClerkPortalProvider>
+          </main>
+        ) : (
+          <main>
+            {/* Hero Section */}
+            <section className="relative pt-14 sm:pt-20 pb-20 px-4 sm:px-8 overflow-hidden">
+              <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div className="lg:col-span-7 space-y-6">
+                  <div className="inline-flex items-center gap-2.5">
+                    <GlassBadge className="bg-[#0d1340] text-[#ffc21a] ds-mono text-[11px] uppercase tracking-[0.18em]">
+                      50% Below Market · EDN-First
+                    </GlassBadge>
+                    <span className="ds-mono text-xs text-slate-300">{t.heroKicker}</span>
+                  </div>
+
+                  <h1 className="ds-display text-5xl sm:text-7xl lg:text-[5.25rem] font-bold leading-[0.98] text-[#f1ead9] tracking-tight">
+                    <BlurText text={t.heroTitle} />
+                  </h1>
+
+                  <p className="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+                    {t.heroSub}
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <GlassButton
+                      asChild
+                      material="tinted"
+                      size="lg"
+                      className="bg-[#ffc21a] text-[#070a26] font-semibold"
+                    >
+                      <a href="/account">
+                        <Lock className="w-4 h-4" />
+                        <span>{t.ctaOpen}</span>
+                      </a>
+                    </GlassButton>
+                    <GlassButton
+                      asChild
+                      material="clear"
+                      size="lg"
+                      className="text-white"
+                    >
+                      <a href="/pricing">
+                        <span>Compare 1/2 Pricing</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </a>
+                    </GlassButton>
+                  </div>
+                </div>
+
+                {/* Right Regal Liquid Glass Card */}
+                <div className="lg:col-span-5">
+                  <GlassCard
+                    live
+                    blur={5}
+                    tint={0.68}
+                    className="p-6 sm:p-8 border border-white/20 bg-[#0d1340]/70 text-white space-y-5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="ds-mono text-[11px] uppercase tracking-[0.2em] text-[#16c7a8]">
+                        Sovereign CMS Architecture
+                      </span>
+                      <VeveRosette className="w-8 h-8 text-[#ffc21a]" />
+                    </div>
+                    <div className="ds-display text-3xl font-semibold text-[#f1ead9] leading-tight">
+                      <ShinyText text="One Central CMS. Isolated Client Repos." />
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                      Every client receives a Clerk-protected <code className="text-[#ffc21a]">/account</code>{' '}
+                      workspace, signed invite acceptance, memorabilia receipts, and automated GitHub App
+                      publishing—zero public case exposure.
+                    </p>
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 ds-mono text-[11px]">
+                      <div>
+                        <div className="text-slate-400">COST CUT</div>
+                        <div className="text-[#ffc21a] font-semibold">50% OFF</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">ISOLATION</div>
+                        <div className="text-[#16c7a8] font-semibold">Clerk JWT</div>
+                      </div>
+                      <div>
+                        <div className="text-slate-400">DEPLOY</div>
+                        <div className="text-white font-semibold">Vercel/CF</div>
+                      </div>
+                    </div>
+                  </GlassCard>
+                </div>
+              </div>
+            </section>
+
+            {/* Marquee */}
+            <div className="border-y border-white/10 bg-[#0d1340]/60 backdrop-blur-md py-3 overflow-hidden">
+              <div className="ds-marquee-track gap-8 text-xs ds-mono uppercase tracking-[0.25em] text-[#f1ead9]/80">
+                {[...conf.marquee, ...conf.marquee].map((item, idx) => (
+                  <span key={`${item}-${idx}`} className="inline-flex items-center gap-4">
+                    <span>{item}</span>
+                    <span className="text-[#ffc21a]">✦</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Selected Work */}
+            <section id="work" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto">
+              <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+                <div>
+                  <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#16c7a8]">
+                    Portfolio Showcase
+                  </span>
+                  <h2 className="ds-display text-4xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+                    {t.workTitle}
+                  </h2>
+                </div>
+                <div className="flex flex-wrap gap-2" role="group" aria-label="Filter cases by sector">
+                  {['all', 'humanitarian', 'commercial', 'hybrid'].map((sec) => (
+                    <button
+                      key={sec}
+                      type="button"
+                      onClick={() => setSectorFilter(sec)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs ds-mono uppercase transition-all cursor-pointer ${
+                        sectorFilter === sec
+                          ? 'bg-[#ffc21a] text-[#070a26] font-semibold'
+                          : 'border border-white/15 bg-[#0d1340]/70 text-slate-300 hover:text-white'
+                      }`}
+                    >
+                      {sec}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredCases.map((c) => (
+                  <SpotlightCard
+                    key={c.id}
+                    className="rounded-2xl border border-white/15 bg-[#0d1340]/80 overflow-hidden flex flex-col justify-between hover:border-[#ffc21a]/50 transition-colors"
+                  >
+                    <div className="relative h-44 overflow-hidden">
+                      <GenerativeCanvas shader={c.shader} palette={c.palette} />
+                      <div className="absolute top-3 left-3 ds-mono text-[10px] px-2.5 py-1 rounded-full bg-[#070a26]/80 text-[#ffc21a] border border-white/15">
+                        {c.place} · {c.year}
+                      </div>
+                    </div>
+                    <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="ds-display text-2xl font-semibold text-[#f1ead9]">{c.title}</h3>
+                        <p className="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">{c.summary}</p>
+                      </div>
+                      <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                        <span className="ds-mono text-[11px] text-[#16c7a8]">{c.outcome.split('·')[0]}</span>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedCase(c)}
+                          className="text-xs ds-mono text-[#ffc21a] hover:underline cursor-pointer"
+                        >
+                          Inspect Brief →
+                        </button>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                ))}
+              </div>
+            </section>
+
+            <BuntingDivider />
+
+            {/* Polymath Services */}
+            <section id="services" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-12">
+              <div className="max-w-3xl">
+                <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#ffc21a]">
+                  Polymath Portfolio Architecture
+                </span>
+                <h2 className="ds-display text-4xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+                  {t.servicesTitle}
+                </h2>
+                <p className="text-sm sm:text-base text-slate-300 mt-3">
+                  We turn cross-disciplinary systems thinking—mathematics, design, TypeScript, ClojureScript, and
+                  automated case pipelines—into repeatable client deliverables.
+                </p>
+              </div>
+
+              {conf.polymathTiers && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                  {conf.polymathTiers.map((tier) => (
+                    <div
+                      key={tier.tier}
+                      className="rounded-2xl border border-white/15 bg-[#0d1340]/75 p-5 space-y-3"
+                    >
+                      <div className="ds-mono text-[11px] text-[#16c7a8] uppercase tracking-wider">
+                        {tier.tier}
+                      </div>
+                      <h3 className="ds-display text-xl font-semibold text-[#f1ead9]">{tier.title}</h3>
+                      <p className="text-xs text-slate-300">{tier.subtitle}</p>
+                      <ul className="space-y-1.5 pt-2 border-t border-white/10 text-xs text-slate-200">
+                        {tier.deliverables.map((d) => (
+                          <li key={d} className="flex items-center gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#ffc21a] shrink-0" />
+                            <span>{d}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Interactive Service Lanes */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-5 space-y-2">
+                  {conf.services.map((srv) => {
+                    const active = openServiceId === srv.id;
+                    return (
+                      <button
+                        key={srv.id}
+                        type="button"
+                        onClick={() => setOpenServiceId(srv.id)}
+                        className={`w-full text-left p-4 rounded-2xl border transition-all cursor-pointer ${
+                          active
+                            ? 'border-[#ffc21a]/60 bg-[#0d1340] shadow-lg'
+                            : 'border-white/10 bg-[#0d1340]/40 hover:bg-[#0d1340]/70'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="ds-display text-xl font-semibold text-[#f1ead9]">{srv.title}</span>
+                          <span className="ds-mono text-xs text-[#16c7a8]">{srv.timeline}</span>
+                        </div>
+                        <div className="ds-mono text-[11px] text-slate-400 mt-1">{srv.lane}</div>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="lg:col-span-7">
+                  {conf.services
+                    .filter((s) => s.id === openServiceId)
+                    .map((s) => (
+                      <GlassCard
+                        key={s.id}
+                        blur={5}
+                        tint={0.7}
+                        className="p-6 sm:p-8 border border-white/15 bg-[#0d1340]/80 text-white space-y-4"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="ds-mono text-xs text-[#ffc21a] uppercase">{s.lane}</span>
+                          <span className="ds-mono text-xs px-3 py-1 rounded-full bg-[#16c7a8]/15 text-[#16c7a8]">
+                            {s.pricing}
+                          </span>
+                        </div>
+                        <h3 className="ds-display text-3xl font-bold text-[#f1ead9]">{s.title}</h3>
+                        <p className="text-sm text-slate-200 leading-relaxed">{s.summary}</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+                          {s.deliverables.map((d) => (
+                            <div
+                              key={d}
+                              className="flex items-center gap-2 rounded-xl border border-white/10 bg-[#070a26]/70 px-3 py-2 text-xs"
+                            >
+                              <Sparkles className="w-3.5 h-3.5 text-[#ffc21a]" />
+                              <span>{d}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </GlassCard>
+                    ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 1/2 Market Price Comparison */}
+            <section id="pricing" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-10">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#ffc21a]">
+                    Transparent Economics
+                  </span>
+                  <h2 className="ds-display text-4xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+                    {t.pricingTitle}
+                  </h2>
+                </div>
+                <span className="ds-mono text-xs px-4 py-2 rounded-full border border-[#16c7a8]/40 bg-[#16c7a8]/10 text-[#16c7a8]">
+                  Automated EDN &amp; Vercel Stack = 50% Lower Cost
+                </span>
+              </div>
+
+              {conf.marketComparison && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {conf.marketComparison.map((row) => (
+                    <div
+                      key={row.id}
+                      className="rounded-2xl border border-white/15 bg-[#0d1340]/85 p-6 sm:p-7 flex flex-col justify-between space-y-5"
+                    >
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="ds-mono text-[11px] px-2.5 py-1 rounded-full bg-[#ffc21a]/15 text-[#ffc21a] font-semibold">
+                            {row.savings}
+                          </span>
+                          <span className="ds-mono text-xs text-slate-400">Turnaround: {row.turnaround}</span>
+                        </div>
+                        <h3 className="ds-display text-2xl font-semibold text-[#f1ead9]">{row.service}</h3>
+                        <div className="flex items-baseline gap-4 pt-1">
+                          <span className="ds-display text-4xl font-bold text-[#ffc21a]">{row.ourPrice}</span>
+                          <span className="ds-mono text-sm text-slate-400 line-through">
+                            Market: {row.marketPrice}
+                          </span>
+                        </div>
+                      </div>
+                      <ul className="space-y-2 pt-4 border-t border-white/10 text-xs sm:text-sm text-slate-200">
+                        {row.includes.map((inc) => (
+                          <li key={inc} className="flex items-center gap-2">
+                            <Check className="w-4 h-4 text-[#16c7a8] shrink-0" />
+                            <span>{inc}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* Legal & Case Governance */}
+            <section id="legal" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-10">
+              <div className="max-w-3xl">
+                <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#16c7a8] inline-flex items-center gap-2">
+                  <Scale className="w-3.5 h-3.5" />
+                  Legal &amp; Governance
+                </span>
+                <h2 className="ds-display text-4xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+                  {t.legalTitle}
+                </h2>
+              </div>
+
+              {conf.legalFramework && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {conf.legalFramework.map((clause) => (
+                    <div
+                      key={clause.id}
+                      className="rounded-2xl border border-white/15 bg-[#0d1340]/75 p-6 space-y-3"
+                    >
+                      <div className="ds-mono text-[11px] text-[#ffc21a]">{clause.code}</div>
+                      <h3 className="ds-display text-2xl font-semibold text-[#f1ead9]">{clause.title}</h3>
+                      <p className="text-sm text-slate-300 leading-relaxed">{clause.summary}</p>
+                      <ul className="space-y-1.5 pt-2 border-t border-white/10 text-xs text-slate-200">
+                        {clause.terms.map((term) => (
+                          <li key={term} className="flex items-start gap-2">
+                            <ShieldCheck className="w-3.5 h-3.5 text-[#16c7a8] shrink-0 mt-0.5" />
+                            <span>{term}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* Case Atlas */}
+            <section id="atlas" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-8">
+              <div>
+                <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#16c7a8] inline-flex items-center gap-2">
+                  <Compass className="w-3.5 h-3.5" />
+                  Geographic Footprint
+                </span>
+                <h2 className="ds-display text-4xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+                  {t.atlasTitle}
+                </h2>
+              </div>
+              <HaitiAtlas places={conf.places} cases={conf.cases} />
+            </section>
+
+            {/* Atelier Solidarité */}
+            <section id="humanitarian" className="py-20 px-4 sm:px-8 max-w-7xl mx-auto space-y-10">
+              <div>
+                <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#ec1c40]">
+                  Atelier Solidarité
+                </span>
+                <h2 className="ds-display text-4xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+                  {t.humTitle}
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {conf.humanitarianTiers.map((tier) => (
+                  <div
+                    key={tier.tier}
+                    className="rounded-2xl border border-white/15 bg-[#0d1340]/80 p-6 space-y-3"
+                  >
+                    <div className="ds-mono text-xs text-[#ffc21a]">{tier.tier}</div>
+                    <h3 className="ds-display text-2xl font-semibold text-[#f1ead9]">{tier.title}</h3>
+                    <p className="text-xs sm:text-sm text-slate-300">{tier.summary}</p>
+                    <ul className="space-y-1.5 pt-2 border-t border-white/10 text-xs text-slate-200">
+                      {tier.bullets.map((b) => (
+                        <li key={b} className="flex items-center gap-2">
+                          <Layers className="w-3.5 h-3.5 text-[#16c7a8]" />
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </main>
+        )}
+
+        {/* Footer */}
+        <footer className="border-t border-white/10 bg-[#05071b]/90 py-16 px-4 sm:px-8">
+          <div className="max-w-7xl mx-auto">
+            <div className="ds-display text-4xl sm:text-6xl font-bold text-[#f1ead9] tracking-tight">
+              {conf.studio.footerGreeting}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 pt-8 border-t border-white/10 text-xs ds-mono text-slate-400">
+              <div>
+                <div className="text-white font-semibold">{conf.studio.name}</div>
+                <div className="mt-1">{conf.studio.locations}</div>
+              </div>
+              <div>
+                <div className="text-white font-semibold">Response SLA</div>
+                <div className="mt-1">{conf.studio.responseSla}</div>
+              </div>
+              <div className="flex flex-wrap gap-4 sm:justify-end items-start">
+                <a href="/work" className="hover:text-[#ffc21a]">Work</a>
+                <a href="/services" className="hover:text-[#ffc21a]">Services</a>
+                <a href="/pricing" className="hover:text-[#ffc21a]">Pricing</a>
+                <a href="/legal" className="hover:text-[#ffc21a]">Legal</a>
+                <a href="/account" className="text-[#ffc21a] hover:underline">Client Account</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      {/* Showcase Brief Preview Modal (No Public Case Management) */}
+      {selectedCase && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCase.title}
+        >
+          <div className="max-w-xl w-full rounded-2xl border border-white/20 bg-[#0d1340] p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between">
+              <span className="ds-mono text-xs text-[#ffc21a]">
+                {selectedCase.place} · {selectedCase.year}
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedCase(null)}
+                className="text-slate-400 hover:text-white text-lg cursor-pointer"
+                aria-label="Close modal"
+              >
+                ✕
+              </button>
+            </div>
+            <h3 className="ds-display text-3xl font-bold text-[#f1ead9]">{selectedCase.title}</h3>
+            <p className="text-sm text-slate-300">{selectedCase.summary}</p>
+            <div className="rounded-xl bg-[#070a26] p-3.5 text-xs ds-mono text-[#16c7a8]">
+              {selectedCase.outcome}
+            </div>
+            <div className="flex justify-end gap-3 pt-2">
+              <a
+                href="/account"
+                className="px-4 py-2 rounded-full bg-[#ffc21a] text-[#070a26] text-xs font-semibold"
+              >
+                Client Case Access →
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AgencyScreen;

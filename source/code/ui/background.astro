@@ -1,0 +1,29 @@
+---
+/**
+ * Background stack.
+ *
+ * Hydration strategy is the important part:
+ *  - The backdrop is CSS-driven (a single cover-fit plate translated by a CSS
+ *    custom property), so it needs no island at all and paints immediately.
+ *  - The Three.js galaxy and Pixi dust are decorative and expensive; they are
+ *    deferred to `client:idle` so they never compete with first paint or with
+ *    the user's scroll.
+ *  - The watermark is a couple of transform writes per frame and stays on
+ *    `client:load` so it is already settled when the user starts scrolling.
+ */
+import { UltimateSpaceParallaxBackdrop } from '@/ui/components/parallax';
+import { FloatingSpaceVectorField } from '@/ui/components/vectorfield';
+import { ParallaxTriquetraWatermark } from '@/ui/components/watermark';
+---
+
+<!-- Single cover-fit Milky Way plate with GPU-composited scroll parallax -->
+<UltimateSpaceParallaxBackdrop client:idle />
+
+<!-- Layout Invariant: Celestial Vector Parallax Field with Microgravity Bounce -->
+<FloatingSpaceVectorField client:idle />
+
+<!-- Monumental Sacred Geometry Parallax Triquetra Watermark (dead-centre) -->
+<ParallaxTriquetraWatermark client:idle />
+
+<!-- Heavy decorative WebGL/particle layers: deferred until the browser is idle -->
+<slot name="ambient" />

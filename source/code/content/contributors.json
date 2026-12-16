@@ -1,0 +1,117 @@
+{
+  "covenant": "Every contributor to LOGOS-OS is paid fairly from transparent non-profit commons bounties and permanently recorded in our cryptographic Git & DCO attribution ledger — no builder, tester, translator, or supporter is ever erased or forgotten.",
+  "departments": [
+    {
+      "id": "funding-dco",
+      "category": "Governance & Capital",
+      "name": "Funding & DCO Shareholding",
+      "replaces": "Venture Capital & Wall Street Shareholders",
+      "compensation": "Non-extractive DCO stewardship voice + transparent ledger attribution",
+      "summary": "Fund public-interest computing without equity extraction. DCO/DAO-styled stewardship grants quadratic governance voice and audit rights, never speculative control over user data."
+    },
+    {
+      "id": "verification",
+      "category": "Assurance",
+      "name": "Verification & Formal Audit",
+      "replaces": "Closed Corporate Compliance Teams",
+      "compensation": "Milestone bounty + permanent cryptographic credit",
+      "summary": "Mathematically verify kernel invariants, sheaf coherence, EDN schema integrity, and zero-telemetry guarantees across every release."
+    },
+    {
+      "id": "testing",
+      "category": "Assurance",
+      "name": "Testing & Adversarial QA",
+      "replaces": "Siloed QA Outsourcing",
+      "compensation": "Per-suite & regression bounty + permanent credit",
+      "summary": "Stress-test offline-first sync, 3G cold-load resilience, mobile accessibility, and cross-device determinism before any binary ships."
+    },
+    {
+      "id": "hardening",
+      "category": "Security",
+      "name": "Security Hardening & Red-Teaming",
+      "replaces": "Proprietary Bug Bounty Monopolies",
+      "compensation": "High-tier security bounty + CVE/Hall-of-Stewards credit",
+      "summary": "Audit WASM sandboxes, local-first encryption, capability isolation, and supply-chain provenance against nation-state and corporate surveillance threats."
+    },
+    {
+      "id": "building",
+      "category": "Engineering",
+      "name": "Core Systems Building",
+      "replaces": "Big Tech Platform Engineering",
+      "compensation": "Paid sprint/milestone grants + permanent commit provenance",
+      "summary": "Build the Mach 1 neuro-symbolic kernel, L.O.V.E. metalanguage compiler, Merkle-CRDT storage, and sovereign desktop/mobile clients."
+    },
+    {
+      "id": "designing",
+      "category": "Design",
+      "name": "Designing & Sacred-Geometry UX",
+      "replaces": "Addictive Dark-Pattern Growth Design",
+      "compensation": "Paid design grants + permanent craft attribution",
+      "summary": "Craft calm, humane, accessible, high-clarity interfaces anchored in Peircean semiotics and zero dopamine-extraction loops."
+    },
+    {
+      "id": "mesh-infra",
+      "category": "Infrastructure",
+      "name": "Decentralized Infrastructure & Mesh Ops",
+      "replaces": "AWS / Azure / GCP Cloud SRE",
+      "compensation": "Node-ops stipend + infrastructure bounty",
+      "summary": "Maintain federated P2P relays, content-addressed mirrors, and community LoRa/solar crisis mesh networks with zero single points of failure."
+    },
+    {
+      "id": "open-hardware",
+      "category": "Hardware",
+      "name": "Open Hardware & Solar Engineering",
+      "replaces": "Proprietary OEMs & Planned Obsolescence",
+      "compensation": "Hardware R&D grant + open-schematic co-authorship",
+      "summary": "Design repairable ARM64/RISC-V laptops, sovereign phones, and solar home mainframes built to last decades."
+    },
+    {
+      "id": "ai-alignment",
+      "category": "Intelligence",
+      "name": "AI Alignment & L.O.V.E. Metaprogramming",
+      "replaces": "Closed Frontier AI Labs",
+      "compensation": "Research grant + verifiable model-spec credit",
+      "summary": "Author open-weight local agent charters, Contracts of Desire invariants, and non-hallucinatory symbolic grounding rules."
+    },
+    {
+      "id": "localization",
+      "category": "Global Commons",
+      "name": "Localization & Cultural Translation",
+      "replaces": "Corporate Localization Vendors",
+      "compensation": "Per-locale stewardship bounty + translator credit",
+      "summary": "Bring LOGOS-OS to every human language—starting with English, Haitian Kreyòl, French, Spanish, Portuguese, Ukrainian, Arabic, and Japanese."
+    },
+    {
+      "id": "legal-commons",
+      "category": "Defense",
+      "name": "Legal Commons & Defensive IP",
+      "replaces": "Corporate Patent Trolls & Litigation Teams",
+      "compensation": "Legal defense retainer + commons counsel credit",
+      "summary": "Maintain copyleft licensing, defensive prior-art registries, DCO bylaws, and rapid-response defense against Big Tech SLAPP suits."
+    },
+    {
+      "id": "mutual-aid",
+      "category": "Community",
+      "name": "Community Organizing & Mutual Aid",
+      "replaces": "PR Agencies & Astroturf Lobbying",
+      "compensation": "Field organizer stipend + community steward credit",
+      "summary": "Deploy LOGOS-OS with neighborhood watches, cooperatives, clinics, schools, and crisis-response networks worldwide."
+    },
+    {
+      "id": "pedagogy",
+      "category": "Knowledge",
+      "name": "Documentation, Pedagogy & Archival",
+      "replaces": "Paywalled Corporate DevRel",
+      "compensation": "Editorial grant + archival author credit",
+      "summary": "Write clear tutorials, offline repair manuals, academic citations, and multilingual guides so anyone can own their stack."
+    },
+    {
+      "id": "accessibility-field",
+      "category": "Human Factors",
+      "name": "Accessibility & Crisis Field Testing",
+      "replaces": "Enterprise Field Engineering",
+      "compensation": "Field testing grant + human-factors credit",
+      "summary": "Ensure LOGOS-OS works seamlessly for elders, screen-reader users, low-bandwidth 3G links, and communities operating under telecom blackouts."
+    }
+  ]
+}

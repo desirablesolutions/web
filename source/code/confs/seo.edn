@@ -1,0 +1,43 @@
+{
+  :seo {
+    :default-title "#[var:brand:title]"
+    :default-description "#[var:brand:description]"
+    :robots "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    :viewport "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5"
+    :format-detection "telephone=no"
+    :color-scheme "light dark"
+  }
+  :open-graph {
+    :site-name "#[var:brand:name]"
+    :default-type "website"
+    :locale "en_US"
+    :image-width 1200
+    :image-height 630
+    :default-alt "#[var:brand:title]"
+  }
+  :twitter {
+    :card "summary_large_image"
+    :site "#[var:brand:handle]"
+    :creator "#[var:brand:handle]"
+    :default-alt "LOGOS-OS | Sacred Geometry Triquetra & Orion Galaxy"
+  }
+  :organization {
+    :name "#[var:brand:organization]"
+    :url "#[var:urls:site]"
+    :logo "#[var:media:logo-2x]"
+    :same-as "#[var:urls:same-as]"
+  }
+  :software-application {
+    :name "#[var:brand:name]"
+    :operating-system "Cross-platform WebAssembly / WebGL / Linux / macOS / Windows"
+    :application-category "OperatingSystemApplication"
+    :price "0.00"
+    :price-currency "USD"
+  }
+  :medical-condition {
+    :name "Medical Emergency"
+    :therapy "Dental, Therapy, Gastro"
+    :donation-target "#[var:urls:gofundme]"
+    :donation-name "HELP WHOISAREPO"
+  }
+}

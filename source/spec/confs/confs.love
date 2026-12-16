@@ -1,0 +1,9 @@
+@Namespace[spec:confs]
+
+
+
+
+[#module confs
+ [:role ::Model]
+ [:intent <::text Declarative EDN configuration modules compiled into app.edn with SHA-256 provenance hash mirroring code/confs/.>]
+ [:invariant <::text All default props live in :props, compile-time types in :schema, loader metadata in :data.>]]

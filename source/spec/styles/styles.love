@@ -1,0 +1,5 @@
+@Namespace[spec:styles]
+
+[#module styles
+ [:role ::View]
+ [:intent <::text Global CSS entrypoint and modular design-system stylesheets (tokens, surface, glass, themes, antislop, animations) mirroring code/styles/.>]]

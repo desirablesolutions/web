@@ -1,0 +1,276 @@
+{
+  :props {
+    :badge "PUBLIC MIRROR · READ-ONLY"
+    :org "logos-os"
+    :title-lead "LOGOS-OS"
+    :title-accent "GIT"
+    :subtitle "Read-only public audit mirror of the logos-os organization. Inspect the sovereign web surface, Mach 1 cognitive kernel, L.O.V.E metalanguage, Foremerge mesh, and @logos-os/conf library."
+    :github-org-url "#[var:urls:github]"
+    :readonly-notice "READ-ONLY PUBLIC AUDIT · ZERO TRACKING · VERIFIABLE SOURCE"
+    :topics ["distributed-operating-system" "liberty" "life" "logic" "love" "teleology"]
+    :sidebar {
+      :website-label "joinlogos.club"
+      :website-url "#[var:urls:site]"
+      :release-label "v0.4.0 · Sovereign Audit"
+      :deployment-env "production"
+      :package-label "@logos-os/conf · local-first"
+      :contributor-handle "arepodesir"
+      :contributor-name "Arepo Desir"
+    }
+    :repos [
+      {
+        :id "web"
+        :name "web"
+        :full-name "logos-os/web"
+        :description "Sovereign web surface for LOGOS-OS: Astro 7, React 19, Tailwind CSS v4, and single-bundle EDN-first configuration."
+        :language "TypeScript"
+        :language-color "#38bdf8"
+        :branch "main"
+        :license "MIT"
+        :visibility "PUBLIC AUDIT"
+        :clone-url "https://github.com/logos-os/web.git"
+        :updated-at "2026-11-19"
+        :files [
+          {
+            :path "source/code/routes/routes.ts"
+            :language "ts"
+            :lines 70
+            :content "import { routesConf } from '@/configs/confs';\nimport type { RouteRow, RouteWaypoint } from '@/types/confs';\n\nexport const routeRegistry: ReadonlyMap<string, RouteRow> = new Map(\n  routesConf.routes.map((route) => [route.id, route]),\n);\n\nexport const getRoute = (name: string): RouteRow => {\n  const route = routeRegistry.get(name);\n  if (!route) throw new Error(`[routes] Unknown route \"${name}\"`);\n  return route;\n};\n\nexport const hrefFor = (name: string): string => getRoute(name).path;\n\nexport const waypointsFor = (nameOrPath: string): RouteWaypoint[] => {\n  const byName = routeRegistry.get(nameOrPath);\n  if (byName) return byName.waypoints ?? [];\n  const normalized = nameOrPath === '/' ? '/' : nameOrPath.replace(/\\/+$/, '');\n  return routeList.find((r) => r.path === normalized)?.waypoints ?? [];\n};"
+          }
+          {
+            :path "source/code/confs/hero.edn"
+            :language "edn"
+            :lines 108
+            :content "{\n  :props {\n    :badge \"THE LIVING HUMAN OPERATING SYSTEM\"\n    :title-lead \"MEET\"\n    :title-accent \"LOGOS\"\n    :subtitle \"The sovereign neuro-symbolic cognitive architecture.\"\n    :metrics [\n      {:label \"LATENCY\"   :value \"< 2ms\"}\n      {:label \"SOVEREIGN\" :value \"100%\"}\n      {:label \"TELEMETRY\" :value \"0 bytes\"}\n    ]\n    :question {\n      :lead \"WHO ARE\"\n      :accent \"YOU?\"\n      :body \"Not an engagement metric. A living sovereign mind.\"\n      :quote \"\"\"Every line of code is a vow to preserve human life.\"\"\"\n    }\n  }\n  :data {:adapter \"edn\" :module \"hero\"}\n}"
+          }
+          {
+            :path "source/scripts/build-app-edn.mjs"
+            :language "js"
+            :lines 84
+            :content "// Compile all flat EDN conf modules into a single zero-drift app.edn bundle\nimport crypto from 'node:crypto';\nimport fs from 'node:fs';\n\nconst hash = crypto.createHash('sha256').update(serialized).digest('hex').slice(0, 12);\nconst bundle = {\n  meta: {\n    schemaVersion: '1.0.0',\n    generatedAt: new Date().toISOString(),\n    hash,\n    moduleCount: modules.length,\n  },\n  ...entries,\n};\nfs.writeFileSync('code/confs/app.edn', stringifyEdn(bundle));"
+          }
+        ]
+        :commits [
+          {
+            :sha "120356f"
+            :message "refactor(hero): rename :who-are-you key to :question"
+            :author "arepo"
+            :date "2026-11-19"
+            :files-changed 6
+          }
+          {
+            :sha "7427945"
+            :message "refactor(hero): bundle metric :value directly inside :metrics items"
+            :author "arepo"
+            :date "2026-11-19"
+            :files-changed 6
+          }
+          {
+            :sha "e219703"
+            :message "feat(routes,ui): unify routeRegistry and upgrade glass chrome"
+            :author "arepo"
+            :date "2026-11-19"
+            :files-changed 14
+          }
+          {
+            :sha "8e8853e"
+            :message "feat(conf): isolated @logos-os/conf library & single-bundle app.edn boot"
+            :author "arepo"
+            :date "2026-11-19"
+            :files-changed 29
+          }
+        ]
+      }
+      {
+        :id "logos-core"
+        :name "logos-core"
+        :full-name "logos-os/logos-core"
+        :description "Mach 1 neuro-symbolic cognitive kernel: triadic Peirce grounding, sub-2ms local WASM perception-reason-act loop, and semantic archival."
+        :language "Rust"
+        :language-color "#f59e0b"
+        :branch "mach-1"
+        :license "AGPL-3.0"
+        :visibility "PUBLIC AUDIT"
+        :clone-url "https://github.com/logos-os/logos-core.git"
+        :updated-at "2026-11-18"
+        :files [
+          {
+            :path "kernel/triadic/phaneron.rs"
+            :language "rust"
+            :lines 64
+            :content "/// Triadic Peirce Sign-Object-Interpretant grounding primitive.\npub struct TriadicSign {\n    pub representamen: SemanticHash,\n    pub object: ObservableRef,\n    pub interpretant: GoalVector,\n}\n\nimpl TriadicSign {\n    pub fn verify_coherence(&self, manifold: &ArquilianManifold) -> Result<CoherenceScore, KernelError> {\n        let grounding = manifold.resolve_observable(&self.object)?;\n        Ok(grounding.align(&self.interpretant))\n    }\n}"
+          }
+          {
+            :path "kernel/loop/cybernetic.rs"
+            :language "rust"
+            :lines 92
+            :content "/// Three-stage cybernetic loop: Perceive -> Reason -> Act.\npub fn step_cycle(ctx: &mut KernelContext, signal: RawObservable) -> ActuationPlan {\n    let perceived = ctx.perceive(signal);\n    let reasoned = ctx.reason_teleology(&perceived);\n    ctx.actuate_sovereign(reasoned)\n}"
+          }
+        ]
+        :commits [
+          {
+            :sha "mach-1"
+            :message "feat(kernel): sub-2ms local WASM context coherence & triadic grounding"
+            :author "arepo"
+            :date "2026-10-28"
+            :files-changed 18
+          }
+          {
+            :sha "planned"
+            :message "roadmap(desktop): sovereign Linux/macOS/Windows/Mobile alpha binaries"
+            :author "arepo"
+            :date "2026-12-15"
+            :files-changed 9
+          }
+        ]
+      }
+      {
+        :id "love-lang"
+        :name "love-lang"
+        :full-name "logos-os/love-lang"
+        :description "Pure L.O.V.E bracket-only RPN Lisp metalanguage for declaring teleological goals, invariants, and verifiable software trajectories."
+        :language "L.O.V.E"
+        :language-color "#c084fc"
+        :branch "main"
+        :license "MIT"
+        :visibility "PUBLIC AUDIT"
+        :clone-url "https://github.com/logos-os/love-lang.git"
+        :updated-at "2026-11-18"
+        :files [
+          {
+            :path "spec/05.job.love"
+            :language "love"
+            :lines 56
+            :content "@Namespace logos.web.conf\n\n[#goal unify-view-conf-ir\n  [@::model:schema {:props :map :schema :map :data :map}]\n  [@::rules:always\n    [props-hold-defaults]\n    [schema-validated-at-compile-time]\n    [data-holds-loader-metadata-only]]\n  [@::rules:never\n    [hardcoded-ui-copy]\n    [cloud-telemetry]]]"
+          }
+          {
+            :path "compiler/rpn_eval.rs"
+            :language "rust"
+            :lines 78
+            :content "/// Bracket-only RPN evaluator for L.O.V.E teleological expressions.\npub fn eval_rpn(tokens: &[LoveToken], env: &mut Scope) -> Result<Value, EvalError> {\n    let mut stack = Vec::with_capacity(tokens.len());\n    for tok in tokens {\n        match tok {\n            LoveToken::Atom(v) => stack.push(v.clone()),\n            LoveToken::Op(op) => op.apply(&mut stack, env)?,\n        }\n    }\n    stack.pop().ok_or(EvalError::EmptyStack)\n}"
+          }
+        ]
+        :commits [
+          {
+            :sha "115d93e"
+            :message "feat(love): formalize bracket-only RPN Lisp & .love metaprogram specs"
+            :author "arepo"
+            :date "2026-11-18"
+            :files-changed 11
+          }
+        ]
+      }
+      {
+        :id "foremerge"
+        :name "foremerge"
+        :full-name "logos-os/foremerge"
+        :description "Local-first semantic coordination and zero-conflict ChangeSet verification mesh for parallel human and AI engineering."
+        :language "Rust"
+        :language-color "#34d399"
+        :branch "main"
+        :license "Apache-2.0"
+        :visibility "PUBLIC AUDIT"
+        :clone-url "https://github.com/logos-os/foremerge.git"
+        :updated-at "2026-11-12"
+        :files [
+          {
+            :path "src/intent/claim.rs"
+            :language "rust"
+            :lines 52
+            :content "/// Claim a semantic scope prior to editing to prevent parallel agent collisions.\npub fn claim_semantic_scope(repo: &LocalRepo, scope: ScopeClaim) -> Result<Lease, Conflict> {\n    repo.check_overlapping_leases(&scope)?;\n    repo.record_lease(scope)\n}"
+          }
+          {
+            :path "src/changeset/verify.rs"
+            :language "rust"
+            :lines 48
+            :content "/// Run trusted named verification checks before accepting a ChangeSet.\npub fn verify_changeset(cs: &ChangeSet, check: &NamedCheck) -> VerificationReport {\n    let outcome = check.execute_sandboxed(&cs.tree_oid);\n    VerificationReport::from_outcome(cs.id, outcome)\n}"
+          }
+        ]
+        :commits [
+          {
+            :sha "main"
+            :message "feat(foremerge): local-first semantic coordination & ChangeSet verification"
+            :author "arepo"
+            :date "2026-11-12"
+            :files-changed 16
+          }
+        ]
+      }
+      {
+        :id "conf-lib"
+        :name "conf-lib"
+        :full-name "logos-os/conf-lib"
+        :description "Standalone @logos-os/conf library: ViewConfIR ({:props :schema :data}), #[namespace::action] verb grammar, and pluggable adapters."
+        :language "TypeScript"
+        :language-color "#38bdf8"
+        :branch "main"
+        :license "MIT"
+        :visibility "PUBLIC AUDIT"
+        :clone-url "https://github.com/logos-os/conf-lib.git"
+        :updated-at "2026-11-19"
+        :files [
+          {
+            :path "surface.ts"
+            :language "ts"
+            :lines 86
+            :content "export function createConfSurface(options: SurfaceOptions): ConfSurface {\n  const adapter = createLoaderAdapter(options.adapters);\n  return {\n    resolveView<T>(moduleName: string) {\n      const raw = adapter.load(moduleName);\n      return normalizeViewConfIR<T>(raw);\n    },\n    dispatch(verb: string, payload?: unknown) {\n      return options.actions.invoke(verb, payload);\n    },\n  };\n}"
+          }
+          {
+            :path "actions.ts"
+            :language "ts"
+            :lines 44
+            :content "const ACTION_VERB_RE = /^#\\[([a-zA-Z0-9_-]+)::([a-zA-Z0-9_-]+)\\]$/;\n\nexport function parseActionVerb(verb: string): { namespace: string; action: string } {\n  const match = ACTION_VERB_RE.exec(verb.trim());\n  if (!match) throw new Error(`Invalid action verb: ${verb}`);\n  return { namespace: match[1], action: match[2] };\n}"
+          }
+        ]
+        :commits [
+          {
+            :sha "8e8853e"
+            :message "feat(conf): extract standalone @logos-os/conf library with ViewConfIR"
+            :author "arepo"
+            :date "2026-11-19"
+            :files-changed 12
+          }
+        ]
+      }
+    ]
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :org {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :github-org-url {
+      :type "url"
+    }
+    :readonly-notice {
+      :type "text"
+    }
+    :topics {
+      :type "list"
+    }
+    :sidebar {
+      :type "object"
+    }
+    :repos {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "git"
+    :api {
+      :retrieve {}
+    }
+  }
+}

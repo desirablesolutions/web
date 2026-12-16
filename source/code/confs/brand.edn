@@ -1,0 +1,37 @@
+{
+  :props {
+    :badge "LEGAL & IDENTITY STANDARDS"
+    :title-lead "BRAND"
+    :title-accent "SPECIFICATION"
+    :subtitle "Official geometry, clear-space dimensions, color tokens, typography hierarchy, and defensive trademark terms protecting the LOGOS-OS Triquetra identity from corporate co-option."
+    :styles {
+      :outer "relative w-full"
+      :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+      :required true
+    }
+    :title-lead {
+      :type "text"
+      :required true
+    }
+    :title-accent {
+      :type "text"
+      :required true
+    }
+    :subtitle {
+      :type "text"
+      :required true
+    }
+    :styles {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "json"
+    :source "content/brand.json"
+  }
+}

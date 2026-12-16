@@ -1,0 +1,157 @@
+{
+  :asset [
+    {
+      :name "logo"
+      :tags ["brand" "vector" "static"]
+      :src "/assets/logos.svg"
+    }
+    {
+      :name "logo-animated"
+      :tags ["brand" "vector" "animated"]
+      :src "/assets/logos.animated.svg"
+    }
+    {
+      :name "logo-light-animated"
+      :tags ["brand" "vector" "animated"]
+      :src "/assets/logos.light.animated.svg"
+    }
+    {
+      :name "logo-2x"
+      :tags ["brand" "raster"]
+      :src "/assets/logos.2x.png"
+    }
+    {
+      :name "logo-raster"
+      :tags ["brand" "raster"]
+      :src "/assets/logos.png"
+    }
+    {
+      :name "hero"
+      :tags ["media"]
+      :src "/assets/hero.png"
+    }
+    {
+      :name "banner"
+      :tags ["media"]
+      :src "/assets/banner.png"
+    }
+    {
+      :name "pricing"
+      :tags ["media"]
+      :src "/assets/pricing.png"
+    }
+    {
+      :name "testimonies"
+      :tags ["media"]
+      :src "/assets/testimonies.png"
+    }
+    {
+      :name "media-1"
+      :tags ["media"]
+      :src "/assets/media-1.png"
+    }
+    {
+      :name "media-2"
+      :tags ["media"]
+      :src "/assets/media-2.png"
+    }
+    {
+      :name "milky-way"
+      :tags ["media" "backdrop"]
+      :src "/assets/milky-way-galaxy.webp"
+    }
+    {
+      :name "og-cover"
+      :tags ["media" "social"]
+      :src "/assets/ytcover.png"
+    }
+    {
+      :name "orb-wireframe"
+      :tags ["vector" "nebula"]
+      :src "/assets/orb-wireframe.svg"
+    }
+    {
+      :name "nebula-3"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/3.svg"
+    }
+    {
+      :name "nebula-4"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/4.opt.svg"
+    }
+    {
+      :name "nebula-5"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/5.opt.svg"
+    }
+    {
+      :name "nebula-6"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/6.opt.svg"
+    }
+    {
+      :name "nebula-7"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/7.opt.svg"
+    }
+    {
+      :name "nebula-8"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/8.opt.svg"
+    }
+    {
+      :name "nebula-9"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/9.opt.svg"
+    }
+    {
+      :name "nebula-10"
+      :tags ["vector" "nebula"]
+      :src "/assets/vectors/10.opt.svg"
+    }
+    {
+      :name "chopin"
+      :tags ["sound" "music"]
+      :src "/assets/sounds/chopin-9.wav"
+    }
+    {
+      :name "cursor"
+      :tags ["cursor"]
+      :src "/assets/cursor-triquetra.svg"
+    }
+    {
+      :name "cursor-pointer"
+      :tags ["cursor"]
+      :src "/assets/cursor-triquetra-pointer.svg"
+    }
+    {
+      :name "cinzel-regular"
+      :tags ["font"]
+      :src "/fonts/CinzelDecorative-Regular.ttf"
+    }
+    {
+      :name "cinzel-bold"
+      :tags ["font"]
+      :src "/fonts/CinzelDecorative-Bold.ttf"
+    }
+    {
+      :name "lathusca"
+      :tags ["font"]
+      :src "/fonts/AwesomelathuscaRegular.woff"
+    }
+    {
+      :name "atkinson-regular"
+      :tags ["font"]
+      :src "/fonts/atkinson-regular.woff"
+    }
+    {
+      :name "atkinson-bold"
+      :tags ["font"]
+      :src "/fonts/atkinson-bold.woff"
+    }
+  ]
+  :frame {
+    :pattern "/images/orion-frames/frame_{index}.jpg"
+  }
+}

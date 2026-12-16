@@ -1,0 +1,5 @@
+@Namespace[spec:constants]
+
+[#module constants
+ [:role ::Model]
+ [:intent <::text Immutable runtime constants for scroll physics, theme storage keys, and motion guards mirroring code/constants/.>]]

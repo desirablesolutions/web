@@ -1,0 +1,54 @@
+---
+import Page from '@/layouts/page/page.astro';
+import AgencyLayout from '@/layouts/agency/agency.astro';
+import { Screen } from '@/ui/includes/screen';
+import { JournalIndexView } from '@/ui/screens/journal/journal';
+import { SitemapView } from '@/ui/screens/sitemap/sitemap';
+import { screenRoutes, getRoute, slugFor, screensFor, mainClassFor } from '@/routes';
+import { getCollection } from 'astro:content';
+import { journalIndexEntries } from '@/utils/journal';
+
+export async function getStaticPaths() {
+  const journalEntries = await journalIndexEntries(getCollection);
+  return screenRoutes.map((route) => ({
+    params: { slug: slugFor(route.path) },
+    props: { name: route.id, journalEntries },
+  }));
+}
+
+const { name, journalEntries } = Astro.props;
+const route = getRoute(name);
+const screens = screensFor(route);
+---
+
+{route.layout === 'agency' ? (
+  <AgencyLayout
+    title={route.title ?? ''}
+    description={route.description ?? ''}
+    route={route.path}
+    schemaType={route.schemaType}
+  >
+    {screens.map((slug) => (
+      <Screen slug={slug} routePath={route.path} routeId={route.id} client:load />
+    ))}
+  </AgencyLayout>
+) : (
+  <Page
+    title={route.title ?? ''}
+    description={route.description ?? ''}
+    route={route.path}
+    schemaType={route.schemaType}
+    mainClass={mainClassFor(route)}
+    ambient={route.ambient ?? false}
+  >
+    {screens.map((slug) =>
+      slug === 'journal' ? (
+        <JournalIndexView entries={journalEntries} client:load />
+      ) : slug === 'sitemap' ? (
+        <SitemapView journalEntries={journalEntries} client:load />
+      ) : (
+        <Screen slug={slug} routePath={route.path} client:load />
+      ),
+    )}
+  </Page>
+)}

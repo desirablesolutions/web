@@ -1,0 +1,6 @@
+@Namespace[spec:api]
+
+[#module api
+ [:role ::Controller]
+ [:intent <::text Dependency-injection container, data facades, and API surface exports mirroring code/api/.>]
+ [:exports [container data index]]]

@@ -1,0 +1,37 @@
+{
+  :props {
+    :badge "PRESS, SOCIAL RECOGNITION & COPYRIGHT DEFENSE"
+    :title-lead "MEDIA &"
+    :title-accent "PROVENANCE"
+    :subtitle "Verified social handles, press attribution rules, copyleft licensing, and cryptographic prior-art provenance defending LOGOS-OS against plagiarism and abusive IP litigation."
+    :styles {
+      :outer "relative w-full"
+      :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+      :required true
+    }
+    :title-lead {
+      :type "text"
+      :required true
+    }
+    :title-accent {
+      :type "text"
+      :required true
+    }
+    :subtitle {
+      :type "text"
+      :required true
+    }
+    :styles {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "json"
+    :source "content/media.json"
+  }
+}

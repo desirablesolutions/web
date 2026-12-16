@@ -1,0 +1,63 @@
+{
+  :props {
+          :badge "RESEARCH · CYBERNETICS FOR HUMANS"
+          :title-lead "THEORY"
+          :title-accent "COMPENDIUM"
+          :subtitle "A living intellectual atlas of Gregory Bateson's cybernetics, 12 grandparents of information theory, loops, systems, and human relationship, and 3 pioneering Haitian thinkers whose work anchors LOGOS-OS."
+          :bateson-badge "FEATURED · GREGORY BATESON"
+          :lacan-badge "PSYCHOANALYTIC TOPOLOGY · JACQUES LACAN & LE SINTHOME"
+          :grandparents-badge "12 GRANDPARENTS OF INFORMATION, LOOPS & RELATIONSHIP"
+          :grandparents-title "The Twelve Pillars"
+          :haitian-badge "HAITIAN INTELLECTUAL LINEAGE"
+          :haitian-title "Three Haitian Pioneers of Systems, Memory & Dignity"
+          :haitian-subtitle "Honoring three Haitian scholars whose breakthroughs in empirical anthropology, cultural memory loops, and archive theory directly shape sovereign, inclusive cognition."
+          :search-placeholder "Filter thinkers, works, or concepts…"
+          }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title-lead {
+      :type "text"
+    }
+    :title-accent {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :bateson-badge {
+      :type "text"
+    }
+    :lacan-badge {
+      :type "text"
+    }
+    :grandparents-badge {
+      :type "text"
+    }
+    :grandparents-title {
+      :type "text"
+    }
+    :haitian-badge {
+      :type "text"
+    }
+    :haitian-title {
+      :type "text"
+    }
+    :haitian-subtitle {
+      :type "text"
+    }
+    :search-placeholder {
+      :type "text"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "theory"
+    :collection "theory"
+    :source "content/theory.json"
+    :api {
+      :retrieve {}
+    }
+  }
+}

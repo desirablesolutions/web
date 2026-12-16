@@ -1,0 +1,60 @@
+@Namespace[logos-os:web:spec:includes:sidebar
+          [:uses [components
+                  [:source <::path ../components/components.love:*>]
+                  [:reference [logo-mark nav-item accordion]]]]]
+
+@Export[sidebar]
+
+[#include sidebar
+ [:kind ::view]
+ [:mach 0]
+ [:version <::semver 0.0.1>]
+ [:intent <::text Canonical mobile and tablet navigation sidebar surface with foldable accordions, language switcher, clean account actions, 5-app actionbar, and translucent status footer.>]
+ [:source <::path[source:src] ./views/includes/header.tsx>]
+ [:config <::path[source:src] ./models/confs/navbar.toml>]
+ [:parameters [:brand [:name :badge :subTitle]]
+              [:close [:action]]
+              [:links ::List[:link [:icon :label :href :active]]]
+              [:languages ::List[:code :active]]
+              [:account [:accordion [:profile [:name :handle :tier :online :plan :version :help]]]]
+              [:collections [:accordion [:apps ::[5]List[:app [:icon :title :href]]]]]
+              [:footer [:translucent [:status :version]]]]]
+
+@::view :: [
+    :mobile [
+        :scrim
+        :panel [
+            :header [
+                :brand-lockup [:logo :badge :subTitle]
+                :button:close
+            ]
+            :navigation [
+                ::List[nav-links]
+            ]
+            :language-switcher [
+                :label
+                ::List[language-pills]
+            ]
+            :account-accordion [
+                :header [:avatar :name :handle :tier :toggle]
+                :body [
+                    :item [:icon:crown :label:plan :value]
+                    :item [:icon:badge-check :label:status :value]
+                    :item [:icon:git-branch :label:version :value]
+                    :item [:icon:life-buoy :label:help :href]
+                ]
+            ]
+            :collections-accordion [
+                :header [:title :badge:count :toggle]
+                :body [
+                    :actionbar [:scrollable ::[5]List[app-buttons]]
+                ]
+            ]
+            :footer:status [
+                :translucent:backdrop-blur
+                :status-indicator
+                :version
+            ]
+        ]
+    ]
+]

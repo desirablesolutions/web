@@ -1,0 +1,57 @@
+@Namespace[logos-os:web:spec:routes
+          [:uses [components [:source <::path ../components/components.love>]]
+                 [includes [:source <::path ../includes/includes.love>]]
+                 [layouts [:source <::path ../layouts/layouts.love>]]
+                 [data [:source <::path ../data/data.love>]]]]
+
+[#route index
+ [:source <::path[source:src] ./confs/routes.toml#home>]
+ [:handler <::path[source:src] ./pages/[...slug].astro>]
+ [:intent <::text Landing Page Route for LOGOS-OS website featuring Arquilian Galaxy Orb, Liquid Glass meta-theme, full-width Orion scroll movie, and 5 Sator pricing tiers.>]
+ [:path "/"]
+ [:order 0]
+ [:demo-target "https://logos.whoisarepo.space"]
+ [:uses [components [:hero :story :features :pricing :testimonials :faq]]
+        [includes [:banner :header :footer :scroll-progress :scroll-bar]]
+        [layouts [:page]]]]
+
+@::views :: [
+ [:page
+  [:scroll-progress]
+  [:scroll-bar]
+  [:banner]
+  [:header]
+  [:hero]
+  [:story [:mode :full-width-section-scroll-movie :frames 60 :fx :perlin-noise-particles :audio [auto-play-audio [:src "/assets/sounds/chopin-9.wav"]]]]
+  [:features [:categories [:perceive :reason :act] :assets [:vectors]]]
+  [:pricing [:tiers [:tenet :sator :arepo :rotas :opera] :scale :log-linear :range "$0 - $100"]]
+  [:hive-mind [:testimonials]]
+  [:faqs]
+  [:footer [:demo-link :social-strip :watermark]]
+]]
+
+[#route about
+ [:path "/about"]]
+
+[#route manifesto
+ [:path "/manifesto"]]
+
+[#route architecture
+ [:path "/architecture"]]
+
+[#route economy
+ [:path "/economy"]]
+
+[#route registry
+ [:path "/registry"]]
+
+[#route journal
+ [:path "/journal"]]
+
+[#route legal
+ @::subroutes :: [
+   privacy
+   copyright
+   security
+   impressum
+ ]]

@@ -1,0 +1,37 @@
+{
+  :props {
+    :badge "PEACEFUL BOYCOTT & PUBLIC INFRASTRUCTURE"
+    :title-lead "TAKE"
+    :title-accent "ACTION"
+    :subtitle "Ready-to-copy posts, shareable visual statements, and practical steps to withdraw consent from Big Tech monopolies and transition toward non-profit public infrastructure."
+    :styles {
+      :outer "relative w-full"
+      :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+      :required true
+    }
+    :title-lead {
+      :type "text"
+      :required true
+    }
+    :title-accent {
+      :type "text"
+      :required true
+    }
+    :subtitle {
+      :type "text"
+      :required true
+    }
+    :styles {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "json"
+    :source "content/action.json"
+  }
+}

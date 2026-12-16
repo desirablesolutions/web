@@ -1,0 +1,5 @@
+@Namespace[spec:db]
+
+[#module db
+ [:role ::Model]
+ [:intent <::text Local-first persistence and telemetry state backing mirroring code/db/.>]]

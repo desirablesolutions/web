@@ -1,0 +1,18 @@
+{
+  :props {
+    :badge "CANONICAL SOURCE COMPENDIUM"
+    :title-lead "VERIFIED"
+    :title-accent "CITATIONS"
+    :subtitle "Single source of truth for every primary literature reference, human-rights report, economic theorem, and historical archive cited across LOGOS-OS."
+  }
+  :schema {
+    :badge {:type "text" :required true}
+    :title-lead {:type "text" :required true}
+    :title-accent {:type "text" :required true}
+    :subtitle {:type "text" :required true}
+  }
+  :data {
+    :adapter "json"
+    :source "content/citations.json"
+  }
+}

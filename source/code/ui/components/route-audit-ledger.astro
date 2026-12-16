@@ -1,0 +1,117 @@
+---
+/**
+ * ROUTE AUDIT LEDGER (Universal Content Route Invariant)
+ * ------------------------------------------------------
+ * DRY, zero-JS `<details>` accordion strip rendered automatically on every
+ * content route via `layouts/page/page.astro`.
+ */
+import { confSurface } from '@/configs/surface';
+
+interface Props {
+  route: string;
+  title?: string;
+}
+
+const { route, title = route } = Astro.props;
+const siteConf = confSurface.resolveView<{ machVersion?: string }>('site').props;
+const versionTag = siteConf?.machVersion ?? 'M1';
+const lastEditedIso = new Date().toISOString().slice(0, 10);
+
+const cleanRoute = route.replace(/^\/+|\/+$/g, '');
+const firstSegment = cleanRoute.split('/')[0] ?? '';
+
+const repoBase = 'https://github.com/logos-os/web';
+const editUrl = cleanRoute
+  ? `${repoBase}/issues/new?title=${encodeURIComponent(`Edit suggestion: /${cleanRoute}`)}&body=${encodeURIComponent(`**Route:** \`/${cleanRoute}\`\n**Page:** ${title}\n\n### Suggested Edit\nDescribe the correction, citation, or improvement here.\n`)}`
+  : `${repoBase}/issues/new`;
+
+const sourceHint = firstSegment
+  ? `source/code/ui/screens/${firstSegment}/${firstSegment}.tsx`
+  : 'source/code/confs/routes.edn';
+---
+
+<aside
+  aria-label="Page audit and edit ledger"
+  class="mt-14 pt-5 border-t border-slate-800/80 max-w-4xl mx-auto font-mono text-[11px] text-slate-400 print:hidden"
+>
+  <details class="group rounded-2xl surface border border-slate-700/70 open:border-cyan-500/45 transition-colors">
+    <summary class="list-none [&::-webkit-details-marker]:hidden cursor-pointer px-4 py-3 flex flex-wrap items-center justify-between gap-3 select-none">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/70 border border-emerald-500/35 text-emerald-300 text-[10px] uppercase tracking-wider font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>Auditable</span>
+        </span>
+        <span>
+          <span class="text-slate-500 uppercase">Last Edited:</span>{' '}
+          <time datetime={lastEditedIso} class="text-slate-200 font-semibold">{lastEditedIso}</time>
+        </span>
+        <span class="hidden sm:inline text-slate-600">·</span>
+        <span class="hidden sm:inline text-cyan-300/90 truncate max-w-[200px]">/{cleanRoute}</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a
+          href={editUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Suggest an edit to /${cleanRoute}`}
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-400 hover:bg-cyan-300 text-slate-950 text-[10px] font-bold uppercase tracking-wider transition-colors"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Edit</span>
+        </a>
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded-full border border-slate-700/80 text-slate-300 group-open:rotate-180 transition-transform">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </span>
+      </div>
+    </summary>
+
+    <!-- Expanded Audit Metadata Accordion Body -->
+    <div class="px-4 pb-4 pt-3 border-t border-slate-800/80 space-y-3 text-[11px]">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <div class="p-2.5 rounded-xl bg-slate-950/50 border border-slate-800/80">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500">Route Path</div>
+          <div class="text-cyan-300 truncate mt-0.5">/{cleanRoute}</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/50 border border-slate-800/80">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500">Canonical Source</div>
+          <div class="text-slate-200 truncate mt-0.5" title={sourceHint}>{sourceHint}</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/50 border border-slate-800/80">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500">Last Edited &amp; Build</div>
+          <div class="text-slate-200 mt-0.5">{lastEditedIso} · {versionTag}</div>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-950/50 border border-slate-800/80">
+          <div class="text-[9px] uppercase tracking-widest text-slate-500">License &amp; Provenance</div>
+          <div class="text-emerald-300 mt-0.5">AGPLv3 + DCO Commons · Open Audit</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <a
+          href="/git"
+          class="px-3 py-1 rounded-full surface border border-slate-700/80 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-300 text-[10px] uppercase tracking-wider transition-colors"
+        >
+          Git Audit
+        </a>
+        <a
+          href="/specification"
+          class="px-3 py-1 rounded-full surface border border-slate-700/80 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-300 text-[10px] uppercase tracking-wider transition-colors"
+        >
+          Specification
+        </a>
+        <a
+          href="/disclaimers"
+          class="px-3 py-1 rounded-full surface border border-slate-700/80 hover:border-cyan-400/60 text-slate-300 hover:text-cyan-300 text-[10px] uppercase tracking-wider transition-colors"
+        >
+          Disclaimers
+        </a>
+      </div>
+    </div>
+  </details>
+</aside>

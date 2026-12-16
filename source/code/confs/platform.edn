@@ -1,0 +1,18 @@
+{
+  :props {
+    :badge "LOGOS-OS ECOSYSTEM"
+    :title-lead "SOVEREIGN"
+    :title-accent "PLATFORM"
+    :subtitle "One unified L.O.V.E. architecture replacing fragmented legacy apps, plugins, clouds, and hardware."
+  }
+  :schema {
+    :badge {:type "text" :required true}
+    :title-lead {:type "text" :required true}
+    :title-accent {:type "text" :required true}
+    :subtitle {:type "text" :required true}
+  }
+  :data {
+    :adapter "json"
+    :source "content/platform.json"
+  }
+}

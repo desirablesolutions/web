@@ -1,0 +1,53 @@
+@Namepace[logos-os:web:system:agent:jobs]
+
+@Import[banner          [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/includes/banner.love>]]
+@Import[header          [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/includes/header.love>]]
+@Import[footer          [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/includes/footer.love>]]
+@Import[includes        [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/includes/includes.love>]]
+@Import[screens         [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/ui/views.love>]]
+@Import[components      [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/components/components.love>]]
+@Import[scroll-progress [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/includes/scroll-progress.love>]]
+@Import[background      [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/spec/includes/background.love>]]
+
+[#job 05
+ [:status ::done]
+ [:date <::date 19-11-2026>]
+ [:plan ::true]
+ [:subagents ::true]
+ [:intent <::prompt JOB TO adhere project to edn-first configuration format with easily exportable library.>]
+ [:goal <::prompt Refactor the entire project tree into an EDN-first configuration website powered by an isolated library in libs/conf (adapter pattern + formal schema + ViewConfIR {:props :schema :data} + #[namespace::action] verb grammar + schema-agnostic typology helpers). Move all view payloads (including hero metrics and detail screens) into their own EDN configs, move single-instance UI into ui/includes/, backfill .love specs, test, clear cache, build, and deploy.>]
+ [:targets [project <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code>]]]
+
+@::deliverables :: [
+  :lib        "source/code/libs/conf/{types,actions,adapter,surface,typologies,index}.ts"
+  :surface    "source/code/configs/surface.ts"
+  :includes   "source/code/ui/includes/{banner,footer,header,profile,screen,transition}.tsx"
+  :typologies [::IncludeViewIR ::DocumentViewIR ::CollectionViewIR]
+  :confs      [
+    "banner.edn" "header.edn" "footer.edn" "transition.edn" "account-profile.edn" "watermark.edn"
+    "hero.edn" "story.edn" "features.edn" "pricing.edn" "sections.edn" "about.edn"
+    "architecture.edn" "economy.edn" "manifesto.edn" "journal.edn"
+    "faqs.edn" "leaders.edn" "star-witnesses.edn" "scroll.edn" "vectorfield.edn" "floating-mocks.edn"
+    "app.edn"
+  ]
+  :specs      [
+    "spec/includes/banner.love" "spec/includes/header.love" "spec/includes/footer.love"
+    "spec/includes/includes.love" "spec/includes/scroll-progress.love" "spec/includes/background.love"
+    "spec/ui/views.love" "spec/components/components.love"
+  ]
+]
+
+@::rules:always :: [
+  @rule[schema     [:info <::prompt Every view, screen, include, and component EDN module MUST adhere to {:props {...} :schema {...} :data {...}} IR.>]]
+  @rule[ownership  [:info <::prompt ALL default prop values (including hero :metric-values, architecture :layers/:benchmarks, economy :items, manifesto :items, collection :items) MUST live in :props; :data MUST ONLY describe the loading method (adapter, module, api, collection, source).>]]
+  @rule[schema-val [:info <::prompt Every ViewConfIR module MUST declare a non-empty :schema validated at compile time when building app.edn.>]]
+  @rule[typologies [:info <::prompt Use libs/conf typology helpers (resolveMetrics, resolveItems, CollectionViewIR, DocumentViewIR, IncludeViewIR) so UI code stays schema-agnostic until config loads.>]]
+  @rule[actions    [:info <::prompt Encode declarative controller actions in EDN strings using #[namespace::action] grammar and bind them through libs/conf.>]]
+  @rule[app-edn    [:info <::prompt Regenerate confs/app.edn whenever any confs/*.edn module changes so drift tests stay green.>]]
+]
+
+@::rules:never :: [
+  @rule[no-hardcoded-copy [:info <::prompt NEVER inline screen copy, tier lists, axioms, layers, or metric values as hardcoded TSX constants.>]]
+  @rule[no-circular-esm   [:info <::prompt NEVER import configs.ts barrel from confs.ts; always import leaf loader.ts or surface.ts to prevent ESM hydration cycles.>]]
+  @rule[no-app-in-lib     [:info <::prompt NEVER import app-specific modules inside libs/conf/; keep libs/conf/ 100% standalone and exportable.>]]
+]

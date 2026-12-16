@@ -1,0 +1,22 @@
+@Namespace[system:jobs
+           [:uses [prompts <::path ../prompts/prompts.love:*>]]
+
+
+
+[#job 01
+ [:intent <::prompt JOB to adhere the project mechanics to the new implied topology from the file refactor with regressions>]]
+
+@::steps :: [
+    @step[[:action <::prompt ANANLYZE the topology in #[target] and work backwards to rewrite app from implied internals and build it the astro app perfectly.
+                             WE want the names we choose to update across the app properly. Routes must be collapsed into a single catch all route
+                             where possible, and turned into data elsewhere. Data sources for components are multificated and via DI are capatued in a api.
+                             local .toml for simple configuration, yaml (over json, convert all json) for rich data, and api hooks for client for build for otherwise
+                             features like account payment etc. Ensure this is the new backbone thats encoded into the docsa nd cpontext. AGGRESIVELY remove harcoded 
+                             values for parametrization app wide. no dangling files, all files should be a infolder related to its typology and configs 
+                             updated accordingly. also remove redundant audio track playing spanish and keep only the chopin track and ensure the miute buttosn effect the same
+                             audio store site wide. one is global audion the other a lens into it for the music audio. add cute audio sounds for interactions from gooddeveliper sites 
+                             for sounds like that thats make it very spacey and furutristic please.  >]]
+]
+
+
+target :: <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code>

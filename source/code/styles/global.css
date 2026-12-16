@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* Prevent accidental touch text highlighting globally while keeping inputs & code copyable */
+html,
+body {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input,
+textarea,
+pre,
+code,
+[data-selectable] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Pre-paint route transition veil: holds incoming page covered until content & island are ready (zero flash) */
+html[data-morph-veil="1"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: #020617;
+  pointer-events: all;
+  opacity: 1;
+  transition: opacity 220ms ease-out;
+}
+html[data-theme="light"][data-morph-veil="1"]::after {
+  background: #f8fafc;
+}
+
+/*
+ * Theme variants are driven by the `data-theme` attribute on <html>, which is
+ * set once *before first paint* by the inline script in Layout.astro.
+ *
+ * Both `dark:` and `light:` are class/attribute-based on purpose. Tailwind v4
+ * ships `dark:` bound to `prefers-color-scheme`; leaving it would let `dark:`
+ * and `light:` apply at the same time whenever the OS preference disagrees with
+ * the user's manual toggle, which produces a flickering/half-themed page.
+ */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *, .light, .light *));
+
+/* module Design Subsystems */
+@import "./modules/tokens.css";
+@import "./modules/surface.css";
+@import "./modules/layers.css";
+@import "./modules/nowrap.css";
+@import "./modules/cursor.css";
+@import "./modules/glass.css";
+@import "./modules/animations.css";
+@import "./modules/themes.css";
+@import "./modules/antislop.css";
+/* Must come last: it caps the blur radii emitted by Tailwind utilities. */
+@import "./modules/performance.css";
+
+/* Lenis Base Scroll Rules */
+@layer base {
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+}

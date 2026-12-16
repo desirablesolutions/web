@@ -1,0 +1,5 @@
+@Namespace[spec:routes]
+
+[#module routes
+ [:role ::Controller]
+ [:intent <::text Pure route registry over confs/routes.edn with programmatic screen, nav, waypoint, and sitemap resolution mirroring code/routes/.>]]

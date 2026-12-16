@@ -1,0 +1,68 @@
+# LOGOS OS — Public Digital Infrastructure & Sovereign Operating System
+# All mainstream search engines, AI/LLM crawlers, and P2P/federated indexers are explicitly welcome.
+
+User-agent: *
+Allow: /
+
+# Mainstream Search Engines
+User-agent: Googlebot
+Allow: /
+User-agent: Bingbot
+Allow: /
+User-agent: DuckDuckBot
+Allow: /
+User-agent: Applebot
+Allow: /
+User-agent: Yandex
+Allow: /
+
+# AI / LLM & Agentic Discovery Crawlers
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-Web
+Allow: /
+User-agent: anthropic-ai
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: CCBot
+Allow: /
+User-agent: Meta-ExternalAgent
+Allow: /
+User-agent: Amazonbot
+Allow: /
+
+# Federated, P2P & Social Preview Crawlers
+User-agent: Mastodon
+Allow: /
+User-agent: Matrix
+Allow: /
+User-agent: Bluesky
+Allow: /
+User-agent: Feedfetcher-Google
+Allow: /
+User-agent: Discordbot
+Allow: /
+User-agent: Slackbot
+Allow: /
+User-agent: TelegramBot
+Allow: /
+User-agent: Twitterbot
+Allow: /
+User-agent: LinkedInBot
+Allow: /
+
+# Machine-Readable Discovery & Syndication Endpoints
+Sitemap: https://joinlogos.club/sitemap-index.xml
+# RSS 2.0 Feed: https://joinlogos.club/rss.xml
+# JSON Feed 1.1: https://joinlogos.club/feed.json
+# LLMs.txt Index: https://joinlogos.club/llms.txt
+# P2P / Matrix / Fediverse Manifest: https://joinlogos.club/p2p.json

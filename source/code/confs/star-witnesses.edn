@@ -1,0 +1,170 @@
+{
+  :props {
+    :items [
+      {
+        :id "rj-rummel"
+        :name "R.J. Rummel"
+        :role "Political Scientist & Conflict Theorist"
+        :organization "Power Kills · Understanding Conflict and War"
+        :quote "Power kills; absolute power kills absolutely. The more power a government has, the more it can act arbitrarily according to the whims and desires of the elite, and the more it will make war on others and murder its foreign and domestic subjects."
+        :metric-impact "Democratic Peace & Freedom"
+      }
+      {
+        :id "norbert-wiener"
+        :name "Norbert Wiener"
+        :role "Founder of Cybernetics"
+        :organization "The Human Use of Human Beings"
+        :quote "We have modified our environment so radically that we must now modify ourselves in order to exist in this new environment."
+        :metric-impact "Cybernetics & Human Dignity"
+      }
+      {
+        :id "stafford-beer"
+        :name "Stafford Beer"
+        :role "Management Cybernetician"
+        :organization "Designing Freedom"
+        :quote "The purpose of a system is what it does. There is after all no point in claiming that the purpose of a system is to do what it constantly fails to do."
+        :metric-impact "Designing Freedom"
+      }
+      {
+        :id "johan-galtung"
+        :name "Johan Galtung"
+        :role "Sociologist & Peace Researcher"
+        :organization "Violence, Peace, and Peace Research"
+        :quote "Peace is not merely the absence of direct violence, but the presence of structural justice, mutual recognition, and the freedom of every human being to realize their potential."
+        :metric-impact "Structural Peace Theory"
+      }
+      {
+        :id "heinz-von-foerster"
+        :name "Heinz von Foerster"
+        :role "Second-Order Cyberneticist"
+        :organization "Understanding Understanding"
+        :quote "Act always so as to increase the number of choices."
+        :metric-impact "The Ethical Imperative"
+      }
+      {
+        :id "hannah-arendt"
+        :name "Hannah Arendt"
+        :role "Political & Social Theorist"
+        :organization "The Origins of Totalitarianism"
+        :quote "The right to have rights, or the right of every individual to belong to humanity, should be guaranteed by humanity itself."
+        :metric-impact "Universal Human Rights"
+      }
+      {
+        :id "karl-popper"
+        :name "Karl Popper"
+        :role "Philosopher of Science & Open Society Theorist"
+        :organization "The Open Society and Its Enemies · Vol. I (1945)"
+        :quote "Unlimited tolerance must lead to the disappearance of tolerance. If we extend unlimited tolerance even to those who are intolerant, if we are not prepared to defend a tolerant society against the onslaught of the intolerant, then the tolerant will be destroyed, and tolerance with them."
+        :metric-impact "Paradox of Tolerance · Open Society"
+      }
+      {
+        :id "yonatan-zunger"
+        :name "Yonatan Zunger"
+        :role "Systems Architect · Privacy Engineer · Essayist"
+        :organization "Tolerance Is Not a Moral Precept (2017)"
+        :quote "Tolerance is not a moral precept, it's a peace treaty. A peace treaty is not a suicide pact: if one party breaks the terms of the peace treaty, the other party is no longer bound by it."
+        :metric-impact "Tolerance as a Peace Treaty"
+      }
+      {
+        :id "charlie-chaplin-humanity"
+        :name "Charlie Chaplin"
+        :role "Filmmaker & Humanist"
+        :organization "The Great Dictator · Final Speech (1940)"
+        :quote "More than machinery we need humanity. More than cleverness we need kindness and gentleness. Without these qualities, life will be violent and all will be lost."
+        :metric-impact "Humanity Over Machinery"
+      }
+      {
+        :id "charlie-chaplin-liberty"
+        :name "Charlie Chaplin"
+        :role "Filmmaker & Humanist"
+        :organization "The Great Dictator · Final Speech (1940)"
+        :quote "You, the people, have the power—the power to create machines, the power to create happiness! You, the people, have the power to make this life free and beautiful, to make this life a wonderful adventure."
+        :metric-impact "Sovereign People's Power"
+      }
+      {
+        :id "jacques-lacan-1"
+        :name "Jacques Lacan"
+        :role "Psychoanalyst · Structuralist · Borromean Topologist"
+        :organization "Écrits · Seminar XI (1901–1981)"
+        :quote "The unconscious is structured like a language. A signifier represents the subject for another signifier — meaning is never a dead object, but a living chain of sovereign speech."
+        :metric-impact "Borromean RSI · Symbolic Grounding"
+      }
+      {
+        :id "jacques-lacan-2"
+        :name "Jacques Lacan"
+        :role "Psychoanalyst · Ethics of Desire · Le Sinthome"
+        :organization "Seminar VII: The Ethics of Psychoanalysis (1959–1960)"
+        :quote "From an analytical point of view, the only thing of which one can be guilty is of having given ground relative to one's desire."
+        :metric-impact "Sovereign Desire · The Sinthome"
+      }
+      {
+        :id "toussaint-louverture"
+        :name "Toussaint Louverture"
+        :role "Revolutionary Strategist · Constitutionalist · Liberator of Saint-Domingue"
+        :organization "Haitian Revolution (1743–1803)"
+        :quote "In overthrowing me, you have cut down in Saint-Domingue only the trunk of the tree of liberty; it will spring up again by the roots, for they are numerous and deep."
+        :metric-impact "Tree of Liberty · 1801 Constitution"
+      }
+      {
+        :id "sanite-belair"
+        :name "Sanité Bélair"
+        :role "Lieutenant of the Armée Indigène · National Heroine of Haiti"
+        :organization "Haitian Revolution (1781–1802)"
+        :quote "Viv libète! A ba esklavaj! — Long live liberty! Down with slavery!"
+        :metric-impact "Unblindfolded Courage · Femme Vanguard"
+      }
+      {
+        :id "romaine-la-prophetesse"
+        :name "Romaine-la-Prophétesse"
+        :role "Gender-Nonconforming Commander & Spiritual Leader"
+        :organization "Southern Saint-Domingue Insurgency (1791–1792)"
+        :quote "We march not for masters or crowns, but for the sacred deliverance of every chained soul — in spirit, in body, and in sovereign dignity."
+        :metric-impact "Trans & Femme Revolutionary Leadership"
+      }
+      {
+        :id "cecile-fatiman"
+        :name "Cécile Fatiman"
+        :role "Mambo (Vodou Priestess) & Co-Architect of Bois Caïman"
+        :organization "Bois Caïman Assembly (1771–1883)"
+        :quote "Cast down the image of the oppressor's god who thirsts for our tears, and listen to the voice of liberty speaking in the hearts of us all."
+        :metric-impact "Bois Caïman · Collective Awakening"
+      }
+      {
+        :id "jean-jacques-dessalines"
+        :name "Jean-Jacques Dessalines"
+        :role "Commander-in-Chief & Founder of the Republic of Haiti"
+        :organization "Haitian Declaration of Independence (1804)"
+        :quote "We have dared to be free; let us be thus by ourselves and for ourselves. Live free or die."
+        :metric-impact "January 1, 1804 · Sovereign Independence"
+      }
+      {
+        :id "karl-marx-general-intellect"
+        :name "Karl Marx"
+        :role "Political Economist · Grundrisse (Fragment on Machines)"
+        :organization "Applied to Modern AI & The General Intellect"
+        :quote "The development of fixed capital indicates to what degree general social knowledge has become a direct force of production — and to what degree the conditions of social life itself have come under the control of the general intellect."
+        :metric-impact "1858 → 2026 · Foundation Models as Collective Commons"
+      }
+      {
+        :id "karl-marx-free-time"
+        :name "Karl Marx"
+        :role "Philosopher of Labor · Critique of Political Economy"
+        :organization "Applied to AI Automation & Mutual Support Contracts"
+        :quote "The measure of wealth is then not any longer, in any way, labour time, but rather disposable time — free time for the full development of the individual."
+        :metric-impact "Post-Scarcity AI · Shared Funding & Human Flourishing"
+      }
+    ]
+  }
+  :schema {
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "star-witnesses"
+    :api {
+      :retrieve {}
+    }
+  }
+}

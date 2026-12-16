@@ -1,0 +1,233 @@
+/**
+ * SURFACE CONTRACT (the widget/shell system)
+ * ------------------------------------------
+ * The canvas stays black in BOTH themes. Theme switching re-skins *surfaces*:
+ *
+ *   dark  : void-glass panels — slate-950 fill, cyan rims, light ink.
+ *   light : white panels — white/90 fill, slate rims, dark ink on every
+ *           panel-resident text family.
+ *
+ * Components opt in with the single `surface` utility (fill + ink in one
+ * place). Everything below the utility is scoped to `.surface` descendants,
+ * enumerated by class (no substring selectors), so contrast inside a panel is
+ * guaranteed on light mode without touching chrome on the dark canvas.
+ *
+ * Chips (nested `slate-8xx/9xx` fills) become translucent neutral obsidian
+ * in light panels so nested labels keep distinct, AAADark-on-light contrast.
+ */
+
+@utility surface {
+  @apply bg-black/90 text-slate-100;
+}
+
+/* Dark mode: keep nested sub-surfaces crisp pure black (no muddy gray wash) */
+html[data-theme="dark"] .surface :where(
+  .bg-slate-900,
+  .bg-slate-900\/60,
+  .bg-slate-900\/70,
+  .bg-slate-900\/75,
+  .bg-slate-900\/80,
+  .bg-slate-900\/90,
+  .bg-slate-800,
+  .bg-slate-800\/80,
+  .bg-slate-800\/90,
+  .bg-slate-950,
+  .bg-slate-950\/60,
+  .bg-slate-950\/70,
+  .bg-slate-950\/75,
+  .bg-slate-950\/80,
+  .bg-slate-950\/88,
+  .bg-slate-950\/90,
+  .bg-slate-950\/95
+) {
+  background-color: rgba(0, 0, 0, 0.88);
+}
+
+html[data-theme="light"] .surface,
+html.light .surface {
+  background-color: rgba(255, 255, 255, 0.97);
+  background-image: none;
+  color: #0f172a;
+}
+
+/* ── Ink remap inside light surfaces (dark ink on white) ── */
+html[data-theme="light"] :is(.surface, .surface *) :where(.text-white, .text-slate-50, .text-slate-100, .text-slate-200),
+html.light :is(.surface, .surface *) :where(.text-white, .text-slate-50, .text-slate-100, .text-slate-200) {
+  color: #0f172a;
+}
+
+html[data-theme="light"] :is(.surface, .surface *) :where(.text-slate-300, .text-slate-400),
+html.light :is(.surface, .surface *) :where(.text-slate-300, .text-slate-400) {
+  color: #334155;
+}
+
+html[data-theme="light"] :is(.surface, .surface *) :where(.text-slate-500, .text-slate-600, .text-slate-700),
+html.light :is(.surface, .surface *) :where(.text-slate-500, .text-slate-600, .text-slate-700) {
+  color: #475569;
+}
+
+/* Accent families re-pitched to their dark AA counterparts on white. */
+html[data-theme="light"] .surface :where(.text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-200, .text-sky-300, .text-sky-400) {
+  color: #0e7490;
+}
+
+html[data-theme="light"] .surface :where(.text-purple-300, .text-purple-400, .text-fuchsia-300, .text-fuchsia-400) {
+  color: #7e22ce;
+}
+
+html[data-theme="light"] .surface :where(.text-pink-300, .text-pink-400, .text-rose-300, .text-rose-400, .text-rose-500) {
+  color: #be123c;
+}
+
+html[data-theme="light"] .surface :where(.text-orange-300, .text-orange-400, .text-orange-500) {
+  color: #b45309;
+}
+
+html[data-theme="light"] .surface :where(.text-amber-300, .text-amber-400) {
+  color: #92400e;
+}
+
+html[data-theme="light"] .surface :where(.text-rose-300, .text-rose-400, .text-rose-500) {
+  color: #be123c;
+}
+
+html[data-theme="light"] .surface :where(.text-emerald-300, .text-emerald-400) {
+  color: #047857;
+}
+
+html[data-theme="light"] .surface :where(.text-indigo-300, .text-indigo-400, .text-violet-300, .text-violet-400) {
+  color: #4338ca;
+}
+
+/* ── Rims inside and on light surfaces (slate hairlines, accented rims kept) ── */
+html[data-theme="light"] :is(.surface, .surface *):where(
+  .border-slate-700,
+  .border-slate-800,
+  .border-slate-900,
+  [class*="border-slate-700"],
+  [class*="border-slate-800"],
+  [class*="border-slate-900"]
+),
+html.light :is(.surface, .surface *):where(
+  .border-slate-700,
+  .border-slate-800,
+  .border-slate-900,
+  [class*="border-slate-700"],
+  [class*="border-slate-800"],
+  [class*="border-slate-900"]
+) {
+  border-color: rgba(15, 23, 42, 0.16);
+  border-style: solid;
+}
+
+/* ── Nested sub-surfaces in light mode: crisp pure white (zero muddy gray) ── */
+html[data-theme="light"] .surface :where(
+  .bg-slate-900,
+  .bg-slate-900\/60,
+  .bg-slate-900\/70,
+  .bg-slate-900\/75,
+  .bg-slate-900\/80,
+  .bg-slate-900\/90,
+  .bg-slate-800,
+  .bg-slate-800\/80,
+  .bg-slate-800\/90,
+  .bg-slate-950,
+  .bg-slate-950\/60,
+  .bg-slate-950\/70,
+  .bg-slate-950\/75,
+  .bg-slate-950\/80,
+  .bg-slate-950\/88,
+  .bg-slate-950\/90,
+  .bg-slate-950\/95
+) {
+  background-color: #ffffff;
+}
+
+/* Accent chips (brand badge, status pills) tint obsidian-cyan on white */
+html[data-theme="light"] .surface :where(
+  .bg-cyan-950\/40,
+  .bg-cyan-950\/60,
+  .bg-cyan-950\/70,
+  .bg-cyan-950\/80,
+  .bg-cyan-950\/90
+) {
+  background-color: rgba(6, 182, 212, 0.1);
+}
+
+/* ── Variant state remaps (interaction states inside light chrome) ──
+ * Variant utilities compile class TOKENS like `hover:text-cyan-300` that the
+ * plain-class remaps above cannot see. Match the enumerated tokens bound to
+ * their real state so hover ink keeps AA contrast on white panels. */
+
+html[data-theme="light"] .surface :where(
+  [class~="hover\:text-cyan-200"]:hover,
+  [class~="hover\:text-cyan-300"]:hover,
+  [class~="hover\:text-cyan-400"]:hover
+) {
+  color: #0e7490;
+}
+
+html[data-theme="light"] .surface :where(
+  .group:hover [class~="group-hover\:text-cyan-300"],
+  .group:hover [class~="group-hover\:text-cyan-400"]
+) {
+  color: #0e7490;
+}
+
+html[data-theme="light"] .surface :where(
+  [class~="hover\:text-white"]:hover,
+  [class~="hover\:text-slate-200"]:hover
+) {
+  color: #334155;
+}
+
+html[data-theme="light"] .surface :where(
+  [class~="hover\:text-rose-300"]:hover,
+  [class~="hover\:text-rose-400"]:hover
+) {
+  color: #be123c;
+}
+
+html[data-theme="light"] .surface :where([class~="hover\:text-amber-300"]:hover) {
+  color: #92400e;
+}
+
+html[data-theme="light"] .surface :where(
+  [class~="hover\:bg-slate-800"]:hover,
+  [class~="hover\:bg-slate-800\/70"]:hover,
+  [class~="hover\:bg-slate-800\/80"]:hover,
+  [class~="hover\:bg-slate-900\/70"]:hover
+) {
+  background-color: rgba(15, 23, 42, 0.07);
+}
+
+/* Gradient panel fades resolve at markup level with explicit `light:` stops.
+   (Kept out of this file: gradient TS internals are owned by Tailwind.) */
+
+
+/* ── Footer sits on the dark celestial canvas in light mode: pure white ink & crisp icons ── */
+html[data-theme="light"] #footer,
+html.light #footer {
+  color: #ffffff;
+}
+
+html[data-theme="light"] #footer :where(p, span, a, li, div, h2, h3, h4, button, label, small),
+html.light #footer :where(p, span, a, li, div, h2, h3, h4, button, label, small) {
+  color: #ffffff;
+}
+
+html[data-theme="light"] #footer input,
+html.light #footer input {
+  color: #ffffff;
+}
+
+html[data-theme="light"] #footer input::placeholder,
+html.light #footer input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+html[data-theme="light"] #footer svg,
+html.light #footer svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}

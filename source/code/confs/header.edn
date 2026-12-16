@@ -1,0 +1,296 @@
+{
+  :props {
+    :brand {
+      :name "LOGOS"
+      :badge "OS"
+      :title "L.O.G.O.S O.S"
+      :home-label "L.O.G.O.S O.S Home"
+      :logo-alt "LOGOS Sacred Geometry Triquetra"
+    }
+    :app {
+      :label "LOGOS"
+      :href "#[var:urls:space]"
+      :title "Open App"
+    }
+    :links [
+      {
+        :id "about"
+        :label "ABOUT"
+        :short "ABT"
+        :href "#[var:paths:about]"
+        :icon "compass"
+      }
+      {
+        :id "architecture"
+        :label "ARCHITECTURE"
+        :short "ARCH"
+        :href "#[var:paths:architecture]"
+        :icon "layers"
+      }
+      {
+        :id "economy"
+        :label "ECONOMY"
+        :short "ECON"
+        :href "#[var:paths:economy]"
+        :icon "coins"
+      }
+      {
+        :id "updates"
+        :label "UPDATES"
+        :short "UPDT"
+        :href "#[var:paths:updates]"
+        :icon "satellite"
+      }
+      {
+        :id "manifesto"
+        :label "MANIFESTO"
+        :short "MANI"
+        :href "#[var:paths:manifesto]"
+        :icon "scroll"
+      }
+      {
+        :id "journal"
+        :label "JOURNAL"
+        :short "JRNL"
+        :href "#[var:paths:journal]"
+        :icon "book"
+      }
+      {
+        :id "theory"
+        :label "THEORY"
+        :short "THRY"
+        :href "#[var:paths:theory]"
+        :icon "graduation-cap"
+      }
+      {
+        :id "world"
+        :label "WORLD"
+        :short "WRLD"
+        :href "#[var:paths:world]"
+        :icon "globe"
+      }
+      {
+        :id "roadmap"
+        :label "ROADMAP"
+        :short "MAP"
+        :href "/roadmap"
+        :icon "sparkles"
+      }
+    ]
+    :sidebar-links [
+      {
+        :id "governance"
+        :label "GOVERNANCE"
+        :short "GOV"
+        :href "/governance"
+        :icon "scale"
+      }
+      {
+        :id "competitors"
+        :label "COMPETITORS"
+        :short "COMP"
+        :href "/competitors"
+        :icon "shield-alert"
+      }
+      {
+        :id "action"
+        :label "TAKE ACTION"
+        :short "ACT"
+        :href "/action"
+        :icon "megaphone"
+      }
+      {
+        :id "hardware"
+        :label "HARDWARE"
+        :short "HW"
+        :href "/hardware"
+        :icon "cpu"
+      }
+      {
+        :id "usecases"
+        :label "USE CASES"
+        :short "CASE"
+        :href "/usecases"
+        :icon "briefcase"
+      }
+      {
+        :id "merch"
+        :label "MERCH"
+        :short "SHOP"
+        :href "/merch"
+        :icon "shopping-bag"
+      }
+      {
+        :id "sectors"
+        :label "12 SECTORS"
+        :short "SECT"
+        :href "/sectors"
+        :icon "hexagon"
+      }
+      {
+        :id "agents"
+        :label "AI AGENTS"
+        :short "AGNT"
+        :href "/agents"
+        :icon "bot"
+      }
+      {
+        :id "roles"
+        :label "ROLES"
+        :short "ROLE"
+        :href "/roles"
+        :icon "heart-handshake"
+      }
+      {
+        :id "quotes"
+        :label "QUOTES"
+        :short "QUOT"
+        :href "/quotes"
+        :icon "quote"
+      }
+      {
+        :id "citations"
+        :label "CITATIONS"
+        :short "CITE"
+        :href "/citations"
+        :icon "book"
+      }
+      {
+        :id "apps"
+        :label "APPS"
+        :short "APPS"
+        :href "/apps"
+        :icon "box"
+      }
+      {
+        :id "os"
+        :label "KERNEL OS"
+        :short "OS"
+        :href "/os"
+        :icon "layers"
+      }
+      {
+        :id "internet"
+        :label "INTERNET"
+        :short "NET"
+        :href "/internet"
+        :icon "globe"
+      }
+      {
+        :id "git"
+        :label "GIT AUDIT"
+        :short "GIT"
+        :href "/git"
+        :icon "compass"
+      }
+      {
+        :id "sitemap"
+        :label "SITEMAP"
+        :short "MAP"
+        :href "/sitemap"
+        :icon "sparkles"
+      }
+      {
+        :id "contributors"
+        :label "CONTRIBUTORS"
+        :short "CONTRIB"
+        :href "/contributors"
+        :icon "heart-handshake"
+      }
+      {
+        :id "funding"
+        :label "FUNDING"
+        :short "FUND"
+        :href "/funding"
+        :icon "coins"
+      }
+      {
+        :id "finance"
+        :label "OPEN LEDGER"
+        :short "FIN"
+        :href "/finance"
+        :icon "scale"
+      }
+      {
+        :id "movement"
+        :label "MOVEMENT"
+        :short "MOVE"
+        :href "/movement"
+        :icon "megaphone"
+      }
+      {
+        :id "faqs"
+        :label "FAQS"
+        :short "FAQ"
+        :href "/faqs"
+        :icon "book"
+      }
+    ]
+    :secondary-links [
+      {
+        :label "About"
+        :href "#[var:paths:about]"
+      }
+      {
+        :label "Quotes"
+        :href "#[var:paths:quotes]"
+      }
+      {
+        :label "Git"
+        :href "#[var:paths:git]"
+      }
+    ]
+    :status {
+      :sub-title "MACH-0"
+      :status-text "ACTIVATED"
+      :version-text "v0.0.1"
+    }
+    :styles {
+      :outer "px-3 sm:px-6 transition-all duration-300"
+      :inner "rounded-full surface backdrop-blur-2xl border border-cyan-500/30 shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-300"
+      :outer-wrapper "sticky z-header inset-x-0 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300"
+      :inner-pill "pointer-events-auto w-full sm:w-fit sm:max-w-full rounded-full surface backdrop-blur-2xl border border-cyan-500/30 shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-300"
+      :pill-height "h-14 sm:h-16"
+    }
+    :labels {
+      :theme-toggle "Toggle Theme Mode"
+      :theme-to-light "Switch to Light Mode"
+      :theme-to-dark "Switch to Dark Mode"
+      :audio-toggle "Toggle Ambient Audio"
+      :audio-init "Initialize Ambient Audio"
+      :audio-mute "Mute Ambient Audio"
+      :audio-unmute "Unmute Ambient Audio"
+      :open-menu "Open navigation menu"
+    }
+  }
+  :schema {
+    :brand {
+      :type "object"
+    }
+    :app {
+      :type "object"
+    }
+    :links {
+      :type "list"
+    }
+    :secondary-links {
+      :type "list"
+    }
+    :status {
+      :type "object"
+    }
+    :styles {
+      :type "object"
+    }
+    :labels {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "header"
+    :api {
+      :retrieve {}
+    }
+  }
+}

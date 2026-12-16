@@ -1,0 +1,9 @@
+{
+  :autoplay {
+    :root-margin-px 200
+    :fade-in-ms 1500
+    :fade-out-ms 1900
+    :volume 0.8
+    :unlock-events ["pointerdown" "keydown" "touchend"]
+  }
+}

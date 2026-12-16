@@ -1,0 +1,12 @@
+
+[#job 01
+ [:intent <::prompt JOB to adhere the project mechanics to the new implied topology from the file refactor with regressions>]]
+
+
+
+@step[app::* <::propmt EXTRICATE all hardcoded values into parametrization from models/ module in some singular appropiate way.
+                       WE want to change every site term, translation term, and content without breaking from pure config.
+                       we demand precise use of toml language types for proper strucure: multiple of instances are datatables.
+                       object names with appendaage properties are objects of course. use inline maps and tables apprpopiately.
+                       Make it 'make sense'.>]
+

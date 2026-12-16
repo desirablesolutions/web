@@ -1,0 +1,49 @@
+import { chromium } from 'playwright';
+
+const BASE = process.env.E2E_URL || 'http://127.0.0.1:4329';
+
+async function main() {
+  const browser = await chromium.launch({
+    executablePath: process.env.CHROME_PATH || '/usr/bin/chromium',
+  });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+
+  // 1. Landing page /
+  const resp = await page.goto(BASE, { waitUntil: 'networkidle' });
+  if (!resp || resp.status() !== 200) throw new Error(`GET / returned ${resp?.status()}`);
+  const h1 = await page.locator('h1').textContent();
+  if (!h1?.includes('Design that answers the call.')) {
+    throw new Error(`Unexpected H1: ${h1}`);
+  }
+
+  // 2. Trilingual switcher (EN -> FR -> HT)
+  await page.getByRole('button', { name: 'ht', exact: true }).click();
+  const htH1 = await page.locator('h1').textContent();
+  if (!htH1?.includes('reponn apèl la')) {
+    throw new Error(`Kreyòl switch failed: ${htH1}`);
+  }
+  await page.getByRole('button', { name: 'en', exact: true }).click();
+
+  // 3. Work filter
+  await page.getByRole('button', { name: 'humanitarian', exact: true }).click();
+  await page.getByRole('button', { name: 'all', exact: true }).click();
+
+  // 4. Subroutes & isolated account route (no public case management)
+  for (const route of ['/work', '/atlas', '/services', '/pricing', '/legal', '/humanitarian', '/account', '/dashboard']) {
+    const r = await page.goto(`${BASE}${route}`, { waitUntil: 'domcontentloaded' });
+    if (!r || r.status() !== 200) throw new Error(`GET ${route} returned ${r?.status()}`);
+  }
+
+  await browser.close();
+  if (errors.length > 0) {
+    throw new Error(`Page errors: ${errors.join('; ')}`);
+  }
+  console.log('E2E PASS: /, trilingual i18n, filters, /work, /atlas, /services, /pricing, /legal, /humanitarian, /account, /dashboard');
+}
+
+main().catch((err) => {
+  console.error('E2E FAIL:', err);
+  process.exit(1);
+});

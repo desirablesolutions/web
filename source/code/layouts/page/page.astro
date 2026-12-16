@@ -1,0 +1,91 @@
+---
+/**
+ * Universal Page Shell (Common Layout Invariants)
+ *
+ * Provides the unified layout invariant stack across all pages:
+ *  1. SEO & Base HTML Shell (<Layout>)
+ *  2. Refractive Glass Context (<LiquidGlassProvider>)
+ *  3. Sleek Scroll Progress Bar & Telemetry Rail (<SleekScrollWidget>)
+ *  4. Deep Celestial Space Stack (<BackgroundStack> with Parallax Vectors, Watermark & Optional Ambient Galaxy)
+ *  5. Top Announcement Banner (<Banner>)
+ *  6. Global Header Navigation (<Header>)
+ *  7. Semantic Main Region (<main id="main-content">) with slot
+ *  8. Universal Brand Footer (<Footer>)
+ */
+import Layout from '@/layouts/layout/layout.astro';
+import BackgroundStack from '@/ui/background.astro';
+import { LiquidGlassProvider } from '@/ui/components/glass';
+import { SleekScrollWidget } from '@/ui/widgets/scroll';
+import { Banner } from '@/ui/includes/banner';
+import { Header } from '@/ui/includes/header';
+import { Footer } from '@/ui/includes/footer';
+import { GalaxyBackgroundWidget } from '@/ui/widgets/galaxy';
+import { PixiDustOverlay } from '@/ui/components/dust';
+import { LivingUx } from '@/ui/components/living-ux';
+import { PageTransition } from '@/ui/includes/transition';
+import RouteAuditLedger from '@/ui/components/route-audit-ledger.astro';
+import { routesConf } from '@/configs/confs';
+import type { SchemaType } from '@/configs/confs';
+
+interface Props {
+  title: string;
+  description: string;
+  route?: string;
+  schemaType?: SchemaType;
+  mainClass?: string;
+  ambient?: boolean;
+}
+
+const {
+  title,
+  description,
+  route = '/',
+  schemaType = 'WebPage',
+  mainClass = routesConf.layouts.detail.mainClass,
+  ambient = false,
+} = Astro.props;
+---
+
+<Layout
+  title={title}
+  description={description}
+  route={route}
+  schemaType={schemaType}
+>
+  <div class="relative min-h-screen text-slate-900 dark:text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-clip">
+    <!-- Leaf LiquidGlass CSS Variable & Specular Layer (does not block child island hydration) -->
+    <LiquidGlassProvider client:idle />
+
+    <!-- Snappy Full-Page SVG Morph + Pixelation Route Transition (idle-hydrated for fast 3G first paint) -->
+    <PageTransition client:idle />
+
+    <!-- Sleek Scroll Progress Bar & Telemetry Rail -->
+    <SleekScrollWidget route={route} client:idle />
+
+    <!-- Universal Background Stack with Celestial Parallax Vectors & Watermark -->
+    <BackgroundStack>
+      {ambient && <GalaxyBackgroundWidget slot="ambient" client:idle />}
+      {ambient && <PixiDustOverlay slot="ambient" client:idle />}
+    </BackgroundStack>
+
+    <!-- Top Emergency Announcement Banner -->
+    <Banner client:load />
+
+    <!-- Global Navigation Header -->
+    <Header route={route} client:load />
+
+    <!-- Main Content Slot -->
+    <main id="main-content" class={mainClass}>
+      <slot />
+      {route !== '/' && route !== '/index.html' && (
+        <RouteAuditLedger route={route} title={title} />
+      )}
+    </main>
+
+    <!-- Global Brand Footer -->
+    <Footer client:visible />
+
+    <!-- Idle-hydrated Living UX layer (Cmd+K palette, mobile back-to-top, offline toast) -->
+    <LivingUx client:idle />
+  </div>
+</Layout>

@@ -1,0 +1,417 @@
+{
+  "bateson": {
+    "name": "Gregory Bateson",
+    "years": "1904 – 1980",
+    "role": "Anthropologist · Cyberneticist · Systems Epistemologist",
+    "signatureQuote": "Information is a difference which makes a difference.",
+    "summary": "Gregory Bateson bridged anthropology, biology, psychiatry, and cybernetics to show that mind is not trapped inside a skull — it is an immanent web of circular feedback loops connecting organisms, relationships, and ecosystems.",
+    "works": [
+      "Steps to an Ecology of Mind (1972)",
+      "Mind and Nature: A Necessary Unity (1979)",
+      "Communication: The Social Matrix of Psychiatry (1951)"
+    ],
+    "concepts": [
+      {
+        "id": "ecology-of-mind",
+        "title": "Ecology of Mind",
+        "formula": "Mind = Circular Pathways of Difference",
+        "description": "Cognition is a relational system spanning brain, body, tools, and environment. Cutting the feedback loop between a person and their ecology produces systemic pathology."
+      },
+      {
+        "id": "schismogenesis",
+        "title": "Schismogenesis",
+        "formula": "Symmetrical / Complementary Escalation",
+        "description": "Runaway positive feedback in human relationships or societies (arms races, polarization, extraction) that destabilizes the whole unless balanced by negative feedback and mutual trust."
+      },
+      {
+        "id": "deutero-learning",
+        "title": "Deutero-Learning",
+        "formula": "Learning II → Learning to Learn",
+        "description": "Beyond memorizing facts (Learning I), living minds learn the context and grammar of how to adapt — the exact foundation of LOGOS-OS's reflective Perceive → Reason → Act loop."
+      },
+      {
+        "id": "double-bind",
+        "title": "Double Bind Theory",
+        "formula": "Contradictory Injunctions + No Exit",
+        "description": "When an institution or platform traps a person between conflicting commands with no meta-communicative exit, cognition fractures. Sovereign software restores meta-communication and exit."
+      }
+    ]
+  },
+  "lacan": {
+    "name": "Jacques Lacan",
+    "years": "1901 – 1981",
+    "role": "Psychoanalyst · Structuralist · Borromean Topologist",
+    "signatureQuote": "The unconscious is structured like a language — and the only thing of which one can be guilty is having given ground relative to one's desire.",
+    "summary": "Jacques Lacan formalized psychoanalysis through structural linguistics, cybernetics, and knot topology — revealing how human subjectivity is knotted across the Real, the Symbolic, and the Imaginary (RSI), and how a fourth ring — Le Sinthome — binds a fragile mind back into sovereign coherence. This is the direct topological ancestor of LOGOS-OS's Operating Synthome and Triquetra.",
+    "works": [
+      "Écrits (1966)",
+      "Seminar II: The Ego in Freud's Theory & Cybernetics (1954–1955)",
+      "Seminar VII: The Ethics of Psychoanalysis (1959–1960)",
+      "Seminar XI: The Four Fundamental Concepts of Psychoanalysis (1964)",
+      "Seminar XXIII: Le Sinthome (1975–1976)"
+    ],
+    "concepts": [
+      {
+        "id": "borromean-sinthome",
+        "title": "Borromean Knot & Le Sinthome",
+        "formula": "R ⊗ S ⊗ I + Σ (Sinthome)",
+        "description": "The Real (lived trauma/materiality), Symbolic (language/law/code), and Imaginary (images/ego) interlock like the LOGOS Triquetra: if one breaks, all three unbind. Lacan's fourth ring — Le Sinthome — is the creative, self-authored knot that holds consciousness together, directly inspiring the LOGOS Operating Synthome."
+      },
+      {
+        "id": "mirror-stage",
+        "title": "The Mirror Stage & Specular Capture",
+        "formula": "Ego = Imaginary Identification (i(a))",
+        "description": "Algorithmic social feeds weaponize the Mirror Stage — trapping humans in endless Imaginary comparisons, narcissistic metrics, and specular capture. LOGOS-OS breaks the hall of mirrors by anchoring interfaces in grounded Symbolic observables."
+      },
+      {
+        "id": "signifier-big-other",
+        "title": "Signifier Chains & The Big Other",
+        "formula": "S₁ → S₂  (Subject $ barred by Autre)",
+        "description": "A signifier represents a subject for another signifier. Proprietary tech monopolies act as an opaque Big Other (Autre) dictating what can be seen or said; EDN-first, open-audit software returns the Symbolic register to democratic community stewardship."
+      },
+      {
+        "id": "objet-petit-a",
+        "title": "Objet petit a & Ethics of Desire",
+        "formula": "$ ◇ a  (Phantasm & Surplus Jouissance)",
+        "description": "Extractive capitalism farms surplus-jouissance (plus-de-jouir) by manufacturing perpetual craving without satisfaction. Lacan's ethics of desire demands we not cede our true teleological purpose to the market's algorithmic loops."
+      },
+      {
+        "id": "full-speech",
+        "title": "Full Speech vs. Empty Speech",
+        "formula": "Parole Pleine > Parole Vide",
+        "description": "Empty speech repeats hollow scripts and engagement bait; full speech transforms both speaker and listener through grounded truth. LOGOS-OS is engineered as a quiet sanctuary for full speech."
+      }
+    ]
+  },
+  "marx": {
+    "name": "Karl Marx",
+    "years": "1818 – 1883",
+    "role": "Political Economist · Philosopher of Labor · Theorist of the General Intellect",
+    "signatureQuote": "The development of fixed capital indicates to what degree general social knowledge has become a direct force of production — and to what degree the conditions of social life itself have come under the control of the general intellect.",
+    "summary": "Applied to the modern AI era, Karl Marx's core tenets diagnose the central contradiction of artificial intelligence: foundation models are crystallized 'General Intellect' — trained on the collective language, code, art, and science of humanity — yet enclosed behind private compute monopolies. LOGOS-OS operationalizes Marx's emancipatory resolution through citizen-owned local-first intelligence, cooperative compute, and mutual support contracts.",
+    "works": [
+      "Grundrisse — Fragment on Machines (1858)",
+      "Capital, Volume I: Critique of Political Economy (1867)",
+      "Economic and Philosophic Manuscripts of 1844",
+      "The German Ideology (1846)"
+    ],
+    "concepts": [
+      {
+        "id": "general-intellect-ai",
+        "title": "The General Intellect & Foundation Models",
+        "formula": "AI Weights = Congealed Collective Human Labor",
+        "description": "In the Grundrisse's 'Fragment on Machines', Marx foresaw an era where automated machinery embodies society's accumulated scientific and cultural knowledge. Modern LLMs are literally the General Intellect compressed into matrices — meaning privatizing AI encloses humanity's shared cognitive commons."
+      },
+      {
+        "id": "algorithmic-alienation",
+        "title": "Alienation (Entfremdung) in the AI Economy",
+        "formula": "Data Producer ≠ Model Owner",
+        "description": "Workers and citizens are alienated fourfold when their writing, code, and attention train proprietary models they must rent back as subscriptions. Local-first, open-weight sovereign tools return both the creative process and its output to the human."
+      },
+      {
+        "id": "automation-surplus-value",
+        "title": "Automation, Surplus Value & Post-Wage Distribution",
+        "formula": "Marginal Cognitive Cost → 0 ⇒ Shared Funding",
+        "description": "As AI drives the marginal cost of cognitive production toward zero, wage-mediated distribution collapses while surplus value concentrates in hyperscaler compute owners. LOGOS-OS replaces extractive rentierism with citizen-owned Shared Funding and Mutual Support Contracts."
+      },
+      {
+        "id": "commodity-fetishism-oracle",
+        "title": "Commodity Fetishism & The 'Black-Box Oracle' Illusion",
+        "formula": "Social Relations Disguised as Autonomous Machine",
+        "description": "Proprietary AI is marketed as a mystical, autonomous oracle rather than crystallized human labor and social choices. Transparent EDN schemas, auditable prompts, and local execution demystify the machine and restore human agency."
+      },
+      {
+        "id": "means-of-compute",
+        "title": "Ownership of the Means of Compute",
+        "formula": "Sovereign Node > Cloud Feudalism",
+        "description": "In the 21st century, the decisive means of production are GPUs, weights, and data pipelines. Democratizing the means of compute through P2P mesh cooperatives and local-first devices is the material prerequisite for human freedom in an AI world."
+      }
+    ]
+  },
+  "grandparents": [
+    {
+      "id": "claude-shannon",
+      "index": "01",
+      "name": "Claude Shannon",
+      "years": "1916 – 2001",
+      "domain": "Information",
+      "epithet": "Father of Information Theory",
+      "keyWork": "A Mathematical Theory of Communication (1948)",
+      "coreIdea": "Quantified information as entropy (H = -Σ p log₂ p), separating signal from noise and proving that reliable communication is possible over noisy channels through coding.",
+      "logosLink": "Grounds LOGOS-OS's low-entropy, zero-noise signal pipelines."
+    },
+    {
+      "id": "john-von-neumann",
+      "index": "02",
+      "name": "John von Neumann",
+      "years": "1903 – 1957",
+      "domain": "Loops & Systems",
+      "epithet": "Architect of Computation & Self-Reproducing Automata",
+      "keyWork": "Theory of Self-Reproducing Automata (1966)",
+      "coreIdea": "Unified stored-program computing, game theory, and cellular automata — demonstrating how formal systems can store instructions, replicate, and coordinate complex state.",
+      "logosLink": "Inspires our deterministic local-first state machine and recursive config IR."
+    },
+    {
+      "id": "roger-penrose",
+      "index": "03",
+      "name": "Roger Penrose",
+      "years": "1931 – Present",
+      "domain": "Loops & Systems",
+      "epithet": "Geometer of Mind & Non-Computable Reality",
+      "keyWork": "The Emperor's New Mind (1989) · The Road to Reality (2004)",
+      "coreIdea": "Argues via Gödelian insight and geometry (Penrose tilings, twistor theory) that human understanding transcends blind algorithmic computation and remains anchored in lived consciousness.",
+      "logosLink": "Reminds LOGOS-OS that software serves human consciousness — never replaces it."
+    },
+    {
+      "id": "leo-buscaglia",
+      "index": "04",
+      "name": "Leo Buscaglia",
+      "years": "1924 – 1998",
+      "domain": "Relationship",
+      "epithet": "Educator of Human Relationship & Pedagogical Love",
+      "keyWork": "Love (1972) · Living, Loving and Learning (1982)",
+      "coreIdea": "Taught that love, warmth, and genuine human relationship are learned practices — not sentimental accidents — and form the true anchor of education, healing, and community.",
+      "logosLink": "Directly shapes L.O.V.E as a human-centered safety net coded from pure love."
+    },
+    {
+      "id": "norbert-wiener",
+      "index": "05",
+      "name": "Norbert Wiener",
+      "years": "1894 – 1964",
+      "domain": "Cybernetics",
+      "epithet": "Founder of Cybernetics",
+      "keyWork": "Cybernetics (1948) · The Human Use of Human Beings (1950)",
+      "coreIdea": "Defined cybernetics as control and communication in the animal and the machine, warning that automation without human ethics enslaves rather than liberates.",
+      "logosLink": "Anchors our ethical cybernetic loop: perception, feedback, and humane actuation."
+    },
+    {
+      "id": "stafford-beer",
+      "index": "06",
+      "name": "Stafford Beer",
+      "years": "1926 – 2002",
+      "domain": "Cybernetics",
+      "epithet": "Architect of the Viable System Model",
+      "keyWork": "Brain of the Firm (1972) · Designing Freedom (1974)",
+      "coreIdea": "Designed recursive, democratic cybernetic organizations (Project Cybersyn) where real-time feedback empowers workers rather than top-down bureaucrats.",
+      "logosLink": "Blueprints our democratic, zero-bureaucracy Trust × Production loops."
+    },
+    {
+      "id": "heinz-von-foerster",
+      "index": "07",
+      "name": "Heinz von Foerster",
+      "years": "1911 – 2002",
+      "domain": "Cybernetics",
+      "epithet": "Pioneer of Second-Order Cybernetics",
+      "keyWork": "Observing Systems (1981)",
+      "coreIdea": "Shifted cybernetics from observed systems to observing systems — and formulated the Ethical Imperative: 'Act always so as to increase the number of choices.'",
+      "logosLink": "Guides our sovereign user agency and transparent observability."
+    },
+    {
+      "id": "w-ross-ashby",
+      "index": "08",
+      "name": "W. Ross Ashby",
+      "years": "1903 – 1972",
+      "domain": "Loops & Systems",
+      "epithet": "Formulator of Requisite Variety",
+      "keyWork": "An Introduction to Cybernetics (1956)",
+      "coreIdea": "Proved the Law of Requisite Variety: only variety can absorb variety. A resilient system must match the diversity of its environment to remain stable.",
+      "logosLink": "Explains why LOGOS-OS embraces all 12 human sectors and every language."
+    },
+    {
+      "id": "maturana-varela",
+      "index": "09",
+      "name": "Humberto Maturana & Francisco Varela",
+      "years": "1928–2021 · 1946–2001",
+      "domain": "Relationship",
+      "epithet": "Theorists of Autopoiesis & Enactive Mind",
+      "keyWork": "Autopoiesis and Cognition (1980) · The Tree of Knowledge (1987)",
+      "coreIdea": "Showed that living systems continuously self-produce through structural coupling with their world, and that cognition is an embodied, relational act of bringing forth a world.",
+      "logosLink": "Informs LOGOS-OS as a living, self-maintaining synthome."
+    },
+    {
+      "id": "charles-sanders-peirce",
+      "index": "10",
+      "name": "Charles Sanders Peirce",
+      "years": "1839 – 1914",
+      "domain": "Information",
+      "epithet": "Founder of Triadic Semiotics & Pragmaticism",
+      "keyWork": "Collected Papers · Logic as Semiotic",
+      "coreIdea": "Modeled meaning as an irreducible triad — Sign, Object, and Interpretant — grounding symbols in verifiable reality and abductive discovery.",
+      "logosLink": "Powers the Mach 1 kernel's non-hallucinatory triadic grounding."
+    },
+    {
+      "id": "donella-meadows",
+      "index": "11",
+      "name": "Donella Meadows",
+      "years": "1941 – 2001",
+      "domain": "Loops & Systems",
+      "epithet": "Master of Systems Thinking & Leverage Points",
+      "keyWork": "Thinking in Systems (2008) · Leverage Points (1999)",
+      "coreIdea": "Mapped stocks, flows, and feedback loops — showing that the highest leverage point in any system is shifting its goals and underlying paradigm.",
+      "logosLink": "Drives our paradigm shift from attention extraction to human preservation."
+    },
+    {
+      "id": "alan-turing",
+      "index": "12",
+      "name": "Alan Turing",
+      "years": "1912 – 1954",
+      "domain": "Information",
+      "epithet": "Pioneer of Universal Computation & Morphogenesis",
+      "keyWork": "On Computable Numbers (1936) · The Chemical Basis of Morphogenesis (1952)",
+      "coreIdea": "Defined universal computation and later revealed how simple local reaction-diffusion feedback loops generate rich biological patterns across nature.",
+      "logosLink": "Bridges formal computation with living, organic feedback architecture."
+    },
+    {
+      "id": "karl-popper",
+      "index": "13",
+      "name": "Karl Popper",
+      "years": "1902 – 1994",
+      "domain": "Cybernetics",
+      "epithet": "Architect of the Open Society & Paradox of Tolerance",
+      "keyWork": "The Open Society and Its Enemies (1945) · The Logic of Scientific Discovery (1934)",
+      "coreIdea": "Formulated the Paradox of Tolerance: unlimited tolerance extended to intolerant or monopolistic forces inevitably destroys tolerance itself — proving that an open society must actively defend its constitutional boundaries and falsifiable truth.",
+      "logosLink": "Grounds the LOGOS DCO Constitution's anti-monopoly boundaries and binding Big-Tech boycott."
+    },
+    {
+      "id": "yonatan-zunger",
+      "index": "14",
+      "name": "Yonatan Zunger",
+      "years": "Contemporary",
+      "domain": "Relationship",
+      "epithet": "Systems Architect of Tolerance as a Peace Treaty",
+      "keyWork": "Tolerance Is Not a Moral Precept (2017)",
+      "coreIdea": "Reframed Karl Popper's Paradox of Tolerance in clear game-theoretic and civic terms: tolerance is a mutual peace treaty rather than a suicide pact — when an actor breaks the treaty through domination or exploitation, the community is no longer bound to tolerate that breach.",
+      "logosLink": "Clarifies why withdrawing consent from extractive Big Tech monopolies is a defensive civic covenant, not hostility."
+    }
+  ],
+  "haitianContributors": [
+    {
+      "id": "antenor-firmin",
+      "index": "H1",
+      "name": "Anténor Firmin",
+      "years": "1850 – 1911",
+      "field": "Systems Anthropology & Epistemic Equality",
+      "keyWork": "De l'égalité des races humaines (1885)",
+      "contribution": "A towering Haitian anthropologist, jurist, and statesman who dismantled 19th-century pseudoscientific hierarchies using rigorous empirical method — advancing a unified, relational systems view of human intelligence, dignity, and universal equality decades ahead of his peers.",
+      "logosLink": "Anchors LOGOS-OS's international, zero-exclusion principle: every human mind is sovereign and equal."
+    },
+    {
+      "id": "jean-price-mars",
+      "index": "H2",
+      "name": "Jean Price-Mars",
+      "years": "1876 – 1969",
+      "field": "Cultural Systems, Ethnology & Collective Memory",
+      "keyWork": "Ainsi parla l'oncle (1928)",
+      "contribution": "Physician, ethnologist, and diplomat who showed how oral tradition, community ritual, and shared cultural memory act as living information-preservation loops that sustain a people's identity and resilience against colonial erasure.",
+      "logosLink": "Inspires LOGOS-OS's local-first cultural memory vaults and community-owned knowledge commons."
+    },
+    {
+      "id": "michel-rolph-trouillot",
+      "index": "H3",
+      "name": "Michel-Rolph Trouillot",
+      "years": "1949 – 2012",
+      "field": "Historical Information Systems & Archive Theory",
+      "keyWork": "Silencing the Past: Power and the Production of History (1995)",
+      "contribution": "Renowned Haitian anthropologist and theorist who exposed the four moments where power injects silence into information systems — fact creation, archive assembly, narrative retrieval, and retrospective significance.",
+      "logosLink": "Directly motivates LOGOS-OS's public-audit Git mirror and tamper-evident semantic archival."
+    }
+  ],
+  "haitianRevolution": {
+    "title": "Toussaint Louverture & The Haitian Revolution (1791–1804)",
+    "subtitle": "The only successful self-liberation of enslaved people in modern history — forged through constitutional deliberation, decentralized intelligence networks, spiritual solidarity, and the courage of femme and gender-nonconforming commanders.",
+    "signatureQuote": "In overthrowing me, you have cut down in Saint-Domingue only the trunk of the tree of liberty; it will spring up again by the roots, for they are numerous and deep.",
+    "attribution": "Toussaint Louverture · Upon his capture by Napoleon's forces, 1802",
+    "deliberations": [
+      {
+        "id": "bois-caiman",
+        "year": "1791",
+        "title": "Bois Caïman & Decentralized Ignition",
+        "summary": "On the night of August 14, 1791, Mambo Cécile Fatiman and Dutty Boukman convened enslaved delegates across plantations in the northern plains, forging a sacred oath of solidarity and decentralized communication that sparked the uprising."
+      },
+      {
+        "id": "constitution-1801",
+        "year": "1801",
+        "title": "The 1801 Constitutional Deliberations",
+        "summary": "Toussaint Louverture convened a constitutional assembly in Saint-Domingue, authoring the first constitution in the Atlantic world to permanently abolish slavery and declare every person born free and equal before the law regardless of color."
+      },
+      {
+        "id": "fort-de-joux",
+        "year": "1802–1803",
+        "title": "Betrayal, Capture & The Tree of Liberty",
+        "summary": "Lured to a parley under a false flag of truce by Napoleon's general Leclerc, Toussaint was deported to the freezing mountain prison of Fort de Joux in France, where he died in April 1803 — leaving behind a resilient, leaderless-capable movement whose roots could not be uprooted."
+      },
+      {
+        "id": "vertieres-1804",
+        "year": "1803–1804",
+        "title": "Arcahaie, Vertières & Sovereign Independence",
+        "summary": "Under Jean-Jacques Dessalines, Henri Christophe, and Catherine Flon's stitched blue-and-red banner, the Armée Indigène defeated Napoleon's expedition at Vertières and proclaimed the free Republic of Haiti on January 1, 1804."
+      }
+    ],
+    "colleagues": [
+      {
+        "id": "cecile-fatiman",
+        "name": "Cécile Fatiman",
+        "years": "1771 – 1883",
+        "role": "Mambo (Vodou Priestess) & Co-Architect of Bois Caïman",
+        "account": "Presided alongside Dutty Boukman over the August 1791 Bois Caïman assembly, uniting disparate African nations and plantation networks into a single unbreakable liberation movement."
+      },
+      {
+        "id": "sanite-belair",
+        "name": "Suzanne “Sanité” Bélair",
+        "years": "1781 – 1802",
+        "role": "Lieutenant, Armée Indigène · National Heroine",
+        "account": "Fought on the front lines against Napoleon's forces. Captured and sentenced to execution in October 1802, she refused a blindfold, stared down the firing squad, and shouted: “Viv libète! A ba esklavaj!”"
+      },
+      {
+        "id": "romaine-la-prophetesse",
+        "name": "Romaine-la-Prophétesse (Romaine Rivière)",
+        "years": "fl. 1791 – 1792",
+        "role": "Gender-Nonconforming / Femme-Presenting Commander & Prophetess",
+        "account": "A historically documented free Black planter and spiritual leader in southern Saint-Domingue who dressed in women's attire, spoke as a prophetess, and led an insurgent army of thousands of formerly enslaved fighters to liberate Léogâne and Jacmel."
+      },
+      {
+        "id": "catherine-flon",
+        "name": "Catherine Flon",
+        "years": "1772 – 1831",
+        "role": "Revolutionary Seamstress & Creator of the Haitian Flag",
+        "account": "At the Congress of Arcahaie on May 18, 1803, she sewed the blue and red bands together after the colonial white stripe was torn away — giving birth to the sovereign flag of Haiti."
+      },
+      {
+        "id": "jean-jacques-dessalines",
+        "name": "Jean-Jacques Dessalines",
+        "years": "1758 – 1806",
+        "role": "Commander-in-Chief & Founder of Independent Haiti",
+        "account": "Carried Toussaint's roots to final victory at the Battle of Vertières and authored the 1804 Haitian Declaration of Independence: “Live free or die.”"
+      }
+    ]
+  },
+  "citations": [
+    { "label": "Gregory Bateson", "category": "Cybernetics", "url": "https://en.wikipedia.org/wiki/Gregory_Bateson" },
+    { "label": "Steps to an Ecology of Mind", "category": "Cybernetics", "url": "https://en.wikipedia.org/wiki/Steps_to_an_Ecology_of_Mind" },
+    { "label": "Jacques Lacan", "category": "Psychoanalysis", "url": "https://en.wikipedia.org/wiki/Jacques_Lacan" },
+    { "label": "Borromean rings & Sinthome", "category": "Psychoanalysis", "url": "https://en.wikipedia.org/wiki/Sinthome" },
+    { "label": "Claude Shannon", "category": "Information", "url": "https://en.wikipedia.org/wiki/Claude_Shannon" },
+    { "label": "John von Neumann", "category": "Loops & Systems", "url": "https://en.wikipedia.org/wiki/John_von_Neumann" },
+    { "label": "Roger Penrose", "category": "Loops & Systems", "url": "https://en.wikipedia.org/wiki/Roger_Penrose" },
+    { "label": "Leo Buscaglia", "category": "Relationship", "url": "https://en.wikipedia.org/wiki/Leo_Buscaglia" },
+    { "label": "Norbert Wiener", "category": "Cybernetics", "url": "https://en.wikipedia.org/wiki/Norbert_Wiener" },
+    { "label": "Stafford Beer & Project Cybersyn", "category": "Cybernetics", "url": "https://en.wikipedia.org/wiki/Stafford_Beer" },
+    { "label": "Heinz von Foerster", "category": "Cybernetics", "url": "https://en.wikipedia.org/wiki/Heinz_von_Foerster" },
+    { "label": "W. Ross Ashby", "category": "Loops & Systems", "url": "https://en.wikipedia.org/wiki/W._Ross_Ashby" },
+    { "label": "Humberto Maturana & Autopoiesis", "category": "Relationship", "url": "https://en.wikipedia.org/wiki/Humberto_Maturana" },
+    { "label": "Francisco Varela", "category": "Relationship", "url": "https://en.wikipedia.org/wiki/Francisco_Varela" },
+    { "label": "Charles Sanders Peirce", "category": "Information", "url": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce" },
+    { "label": "Donella Meadows", "category": "Loops & Systems", "url": "https://en.wikipedia.org/wiki/Donella_Meadows" },
+    { "label": "Alan Turing", "category": "Information", "url": "https://en.wikipedia.org/wiki/Alan_Turing" },
+    { "label": "Anténor Firmin", "category": "Haiti", "url": "https://en.wikipedia.org/wiki/Ant%C3%A9nor_Firmin" },
+    { "label": "Jean Price-Mars", "category": "Haiti", "url": "https://en.wikipedia.org/wiki/Jean_Price-Mars" },
+    { "label": "Michel-Rolph Trouillot", "category": "Haiti", "url": "https://en.wikipedia.org/wiki/Michel-Rolph_Trouillot" },
+    { "label": "Toussaint Louverture", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/Toussaint_Louverture" },
+    { "label": "Haitian Revolution", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/Haitian_Revolution" },
+    { "label": "Cécile Fatiman", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/C%C3%A9cile_Fatiman" },
+    { "label": "Sanité Bélair", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/Sanit%C3%A9_B%C3%A9lair" },
+    { "label": "Romaine-la-Prophétesse", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/Romaine-la-Proph%C3%A9tesse" },
+    { "label": "Catherine Flon", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/Catherine_Flon" },
+    { "label": "Jean-Jacques Dessalines", "category": "Haitian Revolution", "url": "https://en.wikipedia.org/wiki/Jean-Jacques_Dessalines" }
+  ]
+}

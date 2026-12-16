@@ -1,0 +1,61 @@
+graph TB
+
+    subgraph controllers
+        direction TB
+        services["services (API & DI)"]
+        hooks["hooks (useAccount, usePayment, useNewsletter, useAudioFeedback)"]
+        db["db (local storage & cache)"]
+        utils["utils (yaml, toml, audio, journal, assets, registry)"]
+
+        services --> hooks
+        utils --> services
+        hooks --> db
+    end
+
+    subgraph models
+        direction TB
+        confs["confs (*.toml)"]
+        configs["configs (typed loaders)"]
+        data["data (*.yaml)"]
+        stores["stores (Zustand)"]
+        types["types (TypeScript)"]
+        content["content (blog markdown)"]
+        assets["assets (images)"]
+
+        confs --> configs
+        data --> configs
+        configs --> stores
+        types --> configs
+        types --> stores
+    end
+
+    subgraph views
+        direction TB
+        ui["ui (views: hero, story, about, architecture, economy, manifesto, journal, ...)"]
+        components["components (glass, icons, vector-field, ...)"]
+        layouts["layouts (page, layout, content)"]
+        includes["includes (header, footer, banner, profile, transition, view)"]
+        widgets["widgets (galaxy, phaneron, scroll)"]
+        styles["styles (global.css & modules)"]
+
+        styles --> ui
+        components --> ui
+        widgets --> ui
+        ui --> layouts
+        includes --> layouts
+    end
+
+    subgraph routing
+        routes["routes (pages.ts, data.ts)"]
+        catchall["pages/[...slug].astro (Catch-all)"]
+        detail["pages/journal/[slug].astro"]
+        endpoints["pages/api/*.json.ts"]
+
+        routes --> catchall
+        routes --> endpoints
+    end
+
+    models --informs--> controllers
+    controllers --supplies--> views
+    views --assembled in--> catchall
+    views --assembled in--> detail

@@ -1,0 +1,54 @@
+@Namespace[logos-os:system:context
+          [:uses [meta <::path ../logos-os.web.love>]]]
+
+;; ─────────────────────────────────────────────────────────────────────────────
+;; agent/context.love — ACTIVE COGNITIVE RUNTIME CONTEXT FOR AGENTS
+;; ─────────────────────────────────────────────────────────────────────────────
+
+[#context default 
+  [:intent <::prompt "Maintain and build LOGOS-OS web architecture with strict-MVC topology, zero mistakes, conf & YAML data separation, DI services, collapsed catch-all routing, and unified dual-tier audio.">]
+  [:uses [<::path ../designs/topology.mermaid>
+          <::path ../designs/filetree.mermaid>
+          <::path ../logos-os.web.love>]]
+  
+  [:architecture
+    [:paradigm :strict-mvc]
+    [:source-root <::path source/code>]
+    [:topology
+      [:models
+        [:confs   <::path source/code/models/confs>   ;; Human-edited copy & infrastructure configs (.toml)
+        [:configs <::path source/code/models/configs> ;; Typed loaders (index.ts, site, seo, watermark, etc.)
+        [:data    <::path source/code/models/data>    ;; Rich domain collections in YAML (*.yaml, loadYaml)
+        [:stores  <::path source/code/models/stores>  ;; Zustand reactive stores (useAudioStore, useTelemetryStore, etc.)
+        [:types   <::path source/code/models/types>   ;; Core TypeScript interface definitions
+        [:content <::path source/code/models/content> ;; Astro content collection sources (blog markdown)
+        [:assets  <::path source/code/models/assets>]] ;; Image and media assets]]
+      [:controllers
+        [:services <::path source/code/controllers/services> ;; DI API container (api.ts) & singletons
+        [:hooks    <::path source/code/controllers/hooks>    ;; React hooks (useAccount, usePayment, useNewsletter, useAudioFeedback)
+        [:db       <::path source/code/controllers/db>       ;; Local storage repos & telemetry caches
+        [:utils    <::path source/code/controllers/utils>]]   ;; toml, yaml, audio, journal, assets, registry]]
+      [:views
+        [:ui         <::path source/code/views/ui>         ;; Domain views (hero, story, about, architecture, economy, etc.)
+        [:components <::path source/code/views/components> ;; Reusable components (icons, glass, vector-field, etc.)
+        [:layouts    <::path source/code/views/layouts>    ;; Astro layouts (layout, page, content)
+        [:includes   <::path source/code/views/includes>   ;; Partial includes (header, footer, banner, profile, transition, view)
+        [:widgets    <::path source/code/views/widgets>    ;; Interactive widgets (galaxy, phaneron, scroll)
+        [:styles     <::path source/code/views/styles>]]   ;; global.css, tokens, surface modules]]
+      [:routes
+        [:pages <::path source/code/routes/pages.ts>  ;; Slug resolvers and route table mapping
+        [:data  <::path source/code/routes/data.ts>]]  ;; API route descriptors]]
+      [:pages
+        [:catchall <::path source/code/pages/[...slug].astro> ;; Unified catch-all route for all routes.toml views
+        [:journal  <::path source/code/pages/journal/[slug].astro> ;; Dynamic content collection post route
+        [:static   <::path source/code/pages/404.astro>
+        [:rss      <::path source/code/pages/rss.xml.js>
+        [:api      <::path source/code/pages/api>]]]]]]]       ;; Static JSON endpoints (account, payment, share, telemetry)]]
+
+  [:invariants
+    [:in-folder-discipline "Every view, component, layout, include, and widget must reside in its own dedicated typology in-folder. No dangling files."]
+    [:zero-hardcoding "Aggressively avoid hardcoded links, email addresses, or copy. Reference models/confs or models/data."]
+    [:rich-data-yaml "All structured data must be encoded in YAML (.yaml) using loadYaml. JSON is prohibited for data models."]
+    [:di-api-layer "Component state access and client mutations route through controllers/services/api.ts and controllers/hooks/."]
+    [:unified-audio "Dual-tier authority in AudioController: master mute (global) and music mute lens (Chopin track). Web Audio spacey synth."]
+    [:collapsed-routes "Top-level routes are data in routes.toml, rendered statically by pages/[...slug].astro."]]]

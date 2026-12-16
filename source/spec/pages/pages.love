@@ -1,0 +1,5 @@
+@Namespace[spec:pages]
+
+[#module pages
+ [:role ::Controller]
+ [:intent <::text Astro file-based entrypoints: catch-all [...slug].astro, journal/[slug].astro, 404.astro, rss.xml.js, and JSON API routes mirroring code/pages/.>]]

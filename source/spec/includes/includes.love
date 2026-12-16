@@ -1,0 +1,13 @@
+@Namespace[spec:includes]
+
+[#module includes
+ [:intent <::text Single-instance layout chrome and shell UI modules under source/code/ui/includes/.>]
+ [:typology ::IncludeViewIR]
+ [:members [
+    [:banner    {:ui "ui/includes/banner.tsx"     :conf "confs/banner.edn"}]
+    [:header    {:ui "ui/includes/header.tsx"     :conf "confs/header.edn"}]
+    [:footer    {:ui "ui/includes/footer.tsx"     :conf "confs/footer.edn"}]
+    [:profile   {:ui "ui/includes/profile.tsx"    :conf "confs/account-profile.edn"}]
+    [:screen    {:ui "ui/includes/screen.tsx"     :conf "confs/routes.edn"}]
+    [:transition {:ui "ui/includes/transition.tsx" :conf "confs/transition.edn"}]
+ ]]]

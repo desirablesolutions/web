@@ -1,0 +1,40 @@
+{:props {:chip {:label "#[var:brand:version]"}
+         :headline {:words ["LOGIONTIC" "GROWTH" "AND" "OBSERVATION" "SYNTHOME"]
+                    :gradient-word "OBSERVATION"
+                    :underline-word "SYNTHOME"}
+         :subtitle {:body "An Operating System for your Mind's Information, your Heart's Desires, & your Soul's Family - for all Humankind."}
+         :cta {:primary {:label "Try LOGOS"
+                         :href "#[var:urls:space]"}
+               :secondary {:label "Learn More"
+                           :href "#[var:paths:about]"
+                           :icon "graduation-cap"}}
+         :question {:lead "WHO ARE"
+                    :accent "YOU?"
+                    :body "We are each a sum of the Totality of choices ever made."
+                    :quote "LOGOS is a sheaf of that Totality to help correct our Loops."}
+         :metrics [{:key "totalDownloads"
+                    :label "Downloads"
+                    :glyph "↓"
+                    :tone "text-cyan-400"
+                    :value "5"}
+                   {:key "synapticPulses"
+                    :label "Visitors"
+                    :glyph "⏱"
+                    :tone "text-amber-400"
+                    :value "5"}
+                   {:key "githubStars"
+                    :label "Stars"
+                    :glyph "★"
+                    :tone "text-rose-400"
+                    :value "1"}]
+         :proof {:items ["Soverign" "Secure" "Sexy"]}}
+ :schema {:chip {:type "object"}
+          :headline {:type "object"}
+          :subtitle {:type "object"}
+          :cta {:type "object"}
+          :question {:type "object"}
+          :metrics {:type "list"}
+          :proof {:type "object"}}
+ :data {:adapter "edn"
+        :module "hero"
+        :api {:retrieve {}}}}

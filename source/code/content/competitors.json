@@ -1,0 +1,168 @@
+{
+  "offenders": [
+    {
+      "slug": "apple",
+      "name": "Apple",
+      "monogram": "A",
+      "accent": "from-slate-400/25 via-rose-500/20 to-slate-950",
+      "tagline": "Walled-Garden Rent Extraction & Cobalt/Supply-Chain Exploitation",
+      "summary": "Enforces a 30% App Store monopoly toll, locks user hardware against right-to-repair, and relies on opaque cobalt and assembly supply chains repeatedly documented for severe labor abuses.",
+      "harms": [
+        "Supply-chain cobalt mining in DR Congo linked by Amnesty International to hazardous child labor and displaced mining communities.",
+        "Foxconn / Zhengzhou factory labor conditions documented by China Labor Watch including excessive overtime and worker suppression.",
+        "US DOJ antitrust lawsuit (2024) alleging illegal smartphone monopoly maintenance via walled-garden lock-in and API suppression.",
+        "Anti-repair serialization and planned obsolescence generating massive global e-waste."
+      ],
+      "logosReplacement": "LOGOS Pocket (open-hardware phone with kill-switches) + zero-commission sovereign app distribution.",
+      "citations": [
+        { "label": "Amnesty International — 'This Is What We Die For': Human Rights Abuses in DRC Cobalt Supply Chains", "category": "Labor & Supply Chain", "publisher": "Amnesty International", "year": "2016–2024", "url": "https://www.amnesty.org/en/documents/afr62/3183/2016/en/" },
+        { "label": "U.S. Department of Justice — Civil Antitrust Lawsuit Against Apple (Smartphone Monopoly)", "category": "Antitrust", "publisher": "US DOJ", "year": "2024", "url": "https://www.justice.gov/opa/pr/justice-department-sues-apple-monopolizing-smartphone-markets" }
+      ]
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft",
+      "monogram": "M",
+      "accent": "from-sky-500/25 via-rose-500/20 to-slate-950",
+      "tagline": "AI Data-Center Emissions Surge, Enterprise Lock-In & OS Telemetry",
+      "summary": "Expands carbon- and water-intensive hyperscale data centers for proprietary AI while embedding OS-level telemetry (Recall) and locking public institutions into perpetual enterprise licensing.",
+      "harms": [
+        "Microsoft's own 2024 Environmental Sustainability Report disclosed a ~29% increase in total greenhouse gas emissions since 2020 driven by AI data-center expansion.",
+        "Massive freshwater consumption in drought-stressed regions (e.g., West Des Moines, Arizona) for hyperscale cooling.",
+        "Pervasive Windows telemetry and Recall screenshot capture eroding personal workstation privacy.",
+        "Enterprise cloud & Office 365 lock-in extracting recurring public-sector and small-business rent."
+      ],
+      "logosReplacement": "LOGOS-OS Mach 1 (zero-telemetry local-first OS) + Solar Home Mainframe eliminating cloud rent.",
+      "citations": [
+        { "label": "Microsoft 2024 Environmental Sustainability Report (29.1% Emissions Increase)", "category": "Environment", "publisher": "Microsoft Sustainability", "year": "2024", "url": "https://www.microsoft.com/en-us/corporate-responsibility/sustainability/report" },
+        { "label": "AP News — AI Data Centers' Freshwater Usage in Iowa & Drought Regions", "category": "Environment", "publisher": "Associated Press", "year": "2023–2024", "url": "https://apnews.com/article/chatgpt-gpt4-iowa-ai-water-consumption-microsoft-f551fde98083d17a7e8d904f8be822c4" }
+      ]
+    },
+    {
+      "slug": "google",
+      "name": "Google / Alphabet",
+      "monogram": "G",
+      "accent": "from-amber-500/25 via-rose-500/20 to-slate-950",
+      "tagline": "Ad-Tech Surveillance Monopoly & Search Capture",
+      "summary": "Monetizes global human attention and behavioral profiles through illegal search and ad-tech monopolies, turning the open web into an SEO-polluted extraction funnel.",
+      "harms": [
+        "U.S. Federal Court ruling (2024, Judge Amit Mehta) finding Google illegally maintained a monopoly in general search and search text ads.",
+        "Global behavioral surveillance infrastructure tracking billions of users across Chrome, Android, and third-party trackers.",
+        "2024 Environmental Report revealing a ~48% surge in GHG emissions since 2019 due to AI data-center electricity demand.",
+        "Military cloud contracts (Project Nimbus) sparking widespread employee and human-rights protests."
+      ],
+      "logosReplacement": "Peircean Citation DAG (ad-free verified discovery) + Sovereign Browser + Local-First Workspace.",
+      "citations": [
+        { "label": "U.S. v. Google LLC — Federal Antitrust Ruling Finding Illegal Search Monopoly", "category": "Antitrust", "publisher": "US DOJ / D.D.C.", "year": "2024", "url": "https://www.justice.gov/opa/pr/justice-department-wins-landmark-monopoly-case-against-google" },
+        { "label": "Google 2024 Environmental Report (48% Emissions Increase Since 2019)", "category": "Environment", "publisher": "Google Sustainability", "year": "2024", "url": "https://sustainability.google/reports/" }
+      ]
+    },
+    {
+      "slug": "amazon",
+      "name": "Amazon",
+      "monogram": "a",
+      "accent": "from-orange-500/25 via-rose-500/20 to-slate-950",
+      "tagline": "Algorithmic Worker Surveillance, Union Busting & Cloud Centralization",
+      "summary": "Subjects warehouse and delivery workers to relentless algorithmic pacing while extracting monopoly marketplace fees from small merchants and centralizing the internet onto AWS.",
+      "harms": [
+        "OSHA and Strategic Organizing Center reports documenting warehouse injury rates significantly higher than industry averages under algorithmic time-off-task tracking.",
+        "FTC & 17-State Attorney General antitrust lawsuit (2023) alleging illegal monopoly maintenance and coercive seller fees.",
+        "Systematic anti-union campaigns across US and European fulfillment centers.",
+        "Ring surveillance camera law-enforcement partnerships normalizing neighborhood mass monitoring."
+      ],
+      "logosReplacement": "Zero-rent Cooperative Commerce Ledgers + P2P Sheaf Hosting replacing AWS centralization.",
+      "citations": [
+        { "label": "FTC & 17 State AGs — Antitrust Lawsuit Against Amazon for Illegal Monopoly Maintenance", "category": "Antitrust", "publisher": "Federal Trade Commission", "year": "2023", "url": "https://www.ftc.gov/news-events/news/press-releases/2023/09/ftc-sues-amazon-illegally-maintaining-monopoly-power" },
+        { "label": "OSHA — Citations Against Amazon Warehouses for Ergonomic & Safety Hazards", "category": "Labor", "publisher": "US Dept. of Labor / OSHA", "year": "2023–2024", "url": "https://www.osha.gov/news/newsreleases/national/01182023" }
+      ]
+    },
+    {
+      "slug": "meta",
+      "name": "Meta",
+      "monogram": "∞",
+      "accent": "from-blue-500/25 via-rose-500/20 to-slate-950",
+      "tagline": "Engagement-Driven Outrage Amplification & Youth Mental Health Harm",
+      "summary": "Profits from algorithmic feeds engineered to maximize outrage, polarization, and adolescent compulsion while harvesting intimate social graphs across Facebook, Instagram, and WhatsApp.",
+      "harms": [
+        "UN Independent International Fact-Finding Mission on Myanmar (2018) found Facebook played a 'determining role' in spreading hate speech fueling violence against the Rohingya.",
+        "Bipartisan 41-State Attorney General lawsuit (2023) alleging Meta knowingly designed addictive features harming youth mental health.",
+        "Cambridge Analytica scandal exposing unauthorized harvesting of 87M+ user profiles for political manipulation.",
+        "Massive cross-app metadata surveillance even on encrypted messaging platforms."
+      ],
+      "logosReplacement": "Consent-gated Anytype-style URI Channels + Offline Mesh Watch with 0% algorithmic feed manipulation.",
+      "citations": [
+        { "label": "UN OHCHR — Report of the Independent International Fact-Finding Mission on Myanmar", "category": "Human Rights", "publisher": "UN Human Rights Council", "year": "2018", "url": "https://www.ohchr.org/en/hr-bodies/hrc/myanmar-ffm/index" },
+        { "label": "41 State Attorneys General — Federal Lawsuit Against Meta Over Youth Mental Health Harm", "category": "Public Health", "publisher": "Multi-State AG Coalition", "year": "2023", "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-bipartisan-lawsuit-against-meta" }
+      ]
+    },
+    {
+      "slug": "netflix",
+      "name": "Netflix",
+      "monogram": "N",
+      "accent": "from-red-500/25 via-rose-500/20 to-slate-950",
+      "tagline": "Culture Financialization, Creator Residual Erosion & Rent-Only Access",
+      "summary": "Replaced permanent cultural ownership with perpetual subscription rent, opaque algorithmic greenlighting, and aggressive suppression of writer/actor residuals.",
+      "harms": [
+        "WGA and SAG-AFTRA 2023 strikes exposing opaque streaming viewership metrics used to eliminate fair creator residuals.",
+        "Permanent licensing lock-in where cultural works vanish overnight with zero archival ownership for subscribers.",
+        "Algorithmic attention-retention design optimizing passive binge consumption over active human creativity."
+      ],
+      "logosReplacement": "Direct Community Patronage + Permanent Local-First Creative Archives (/roles/arts).",
+      "citations": [
+        { "label": "Writers Guild of America — 2023 Streaming Transparency & Residuals Summary", "category": "Labor & Culture", "publisher": "WGA", "year": "2023", "url": "https://www.wgacontract2023.org/" }
+      ]
+    }
+  ],
+  "matrix": [
+    { "name": "Notion", "category": "PKM & Notes", "replaces": "Knowledge & Citation Graph", "why": "Proprietary cloud lock-in & AI upsells replaced by 100% offline Markdown/EDN graph." },
+    { "name": "Obsidian", "category": "PKM & Notes", "replaces": "Knowledge & Citation Graph", "why": "Closed-source core & paid sync replaced by open-source sheafable P2P channels." },
+    { "name": "Roam Research", "category": "PKM & Notes", "replaces": "Knowledge & Citation Graph", "why": "$15/mo cloud database replaced by permanent local Peircean citation DAG." },
+    { "name": "Evernote", "category": "PKM & Notes", "replaces": "Knowledge & Citation Graph", "why": "Aggressive paywalls & bloat replaced by sovereign zero-rent notebooks." },
+    { "name": "Apple Notes", "category": "PKM & Notes", "replaces": "Knowledge & Citation Graph", "why": "iCloud hardware lock-in replaced by cross-platform portable vaults." },
+    { "name": "Salesforce", "category": "CRM & Ops", "replaces": "Contracts of Desire Ledger", "why": "Extractive enterprise seat tolls replaced by open-audit cooperative relationship graphs." },
+    { "name": "HubSpot", "category": "CRM & Ops", "replaces": "Contracts of Desire Ledger", "why": "Surveillance marketing funnels replaced by consent-gated patron channels." },
+    { "name": "Monday.com", "category": "Work & Projects", "replaces": "Foremerge Task Mesh", "why": "Per-seat SaaS rent replaced by deterministic local-first CRDT boards." },
+    { "name": "Asana", "category": "Work & Projects", "replaces": "Foremerge Task Mesh", "why": "Cloud-only task silos replaced by offline-capable peer coordination." },
+    { "name": "Jira", "category": "Work & Projects", "replaces": "Foremerge Task Mesh", "why": "Heavy bureaucratic ticket bloat replaced by semantic ChangeSet tracking." },
+    { "name": "Linear", "category": "Work & Projects", "replaces": "Foremerge Task Mesh", "why": "Proprietary cloud issue tracker replaced by local-first Git/Foremerge parity." },
+    { "name": "ClickUp", "category": "Work & Projects", "replaces": "Foremerge Task Mesh", "why": "Bloated SaaS monolith replaced by composable .love metaprogramming phases." },
+    { "name": "Trello", "category": "Work & Projects", "replaces": "Foremerge Task Mesh", "why": "Atlassian account lock-in replaced by zero-account local kanban sheaves." },
+    { "name": "Airtable", "category": "Databases", "replaces": "ViewConfIR EDN Tables", "why": "Row-limit paywalls replaced by unlimited local EDN/CRDT relational views." },
+    { "name": "Coda", "category": "Databases", "replaces": "ViewConfIR EDN Tables", "why": "Cloud doc lock-in replaced by verifiable declarative .love modules." },
+    { "name": "Google Docs", "category": "Office Suites", "replaces": "Sovereign Document Studio", "why": "Ad-tech data harvesting replaced by encrypted local-first collaborative editing." },
+    { "name": "Google Sheets", "category": "Office Suites", "replaces": "Mutual-Credit Ledger", "why": "Cloud tracking replaced by auditable double-entry local spreadsheets." },
+    { "name": "Google Drive", "category": "Cloud Storage", "replaces": "Solar Home Mainframe + Sheaves", "why": "Centralized cloud rent replaced by content-addressed family mainframe storage." },
+    { "name": "Microsoft 365", "category": "Office Suites", "replaces": "Sovereign Document Studio", "why": "Perpetual subscription rent & telemetry replaced by owned open software." },
+    { "name": "Apple iCloud", "category": "Cloud Storage", "replaces": "Solar Home Mainframe + Sheaves", "why": "Ecosystem lock-in replaced by portable cross-OS encrypted vaults." },
+    { "name": "Dropbox", "category": "Cloud Storage", "replaces": "P2P URI Channel Sync", "why": "Monthly storage tolls replaced by direct peer-to-peer CRDT replication." },
+    { "name": "Box", "category": "Cloud Storage", "replaces": "P2P URI Channel Sync", "why": "Enterprise rentier silos replaced by capability-scoped URI channels." },
+    { "name": "Slack", "category": "Messaging", "replaces": "Encrypted Peer Channels", "why": "90-day history paywalls replaced by permanent local-first encrypted chat." },
+    { "name": "Microsoft Teams", "category": "Messaging", "replaces": "Encrypted Peer Channels", "why": "Heavy enterprise surveillance replaced by calm, zero-telemetry peer rooms." },
+    { "name": "Discord", "category": "Messaging", "replaces": "Encrypted Peer Channels", "why": "Unencrypted centralized servers replaced by sovereign community sheaves." },
+    { "name": "WhatsApp", "category": "Messaging", "replaces": "Offline Mesh Watch", "why": "Meta metadata harvesting replaced by zero-tower LoRa/Wi-Fi Direct mesh." },
+    { "name": "Zoom", "category": "Messaging", "replaces": "P2P WebRTC Enclave", "why": "Time-capped cloud meetings replaced by direct end-to-end encrypted calls." },
+    { "name": "Google Search", "category": "Search & Web", "replaces": "Peircean Citation DAG", "why": "SEO spam & ad-ranking replaced by verified primary-source citation graphs." },
+    { "name": "Chrome", "category": "Search & Web", "replaces": "Sovereign Browser & Canvas", "why": "Ad-tech tracking engine replaced by perceptual-filter calm browser." },
+    { "name": "Safari", "category": "Search & Web", "replaces": "Sovereign Browser & Canvas", "why": "Apple WebKit lock-in replaced by open cross-platform sovereign runtime." },
+    { "name": "X / Twitter", "category": "Social & Media", "replaces": "Signed Witness Feed", "why": "Outrage algorithms replaced by chronological, cryptographically signed feeds." },
+    { "name": "Facebook", "category": "Social & Media", "replaces": "Neighborhood Commons Mesh", "why": "Surveillance ad-engine replaced by consent-gated local community boards." },
+    { "name": "Instagram", "category": "Social & Media", "replaces": "Living Creative Archive", "why": "Compulsive dopamine loops replaced by direct patron portfolios." },
+    { "name": "TikTok", "category": "Social & Media", "replaces": "Teleomata Focus & Media", "why": "Attention-fragmenting feeds replaced by intentional human-paced media." },
+    { "name": "LinkedIn", "category": "Social & Media", "replaces": "Sovereign Identity & Roles", "why": "Corporate status theater replaced by verifiable skill & mutual-aid proof." },
+    { "name": "GitHub", "category": "Dev & Infra", "replaces": "Local Git + Foremerge Mesh", "why": "Microsoft centralized hosting replaced by federated local-first Git audits." },
+    { "name": "AWS", "category": "Dev & Infra", "replaces": "Solar Home Mainframe + P2P", "why": "Hyperscale cloud monopoly replaced by distributed family & community nodes." },
+    { "name": "Azure", "category": "Dev & Infra", "replaces": "Solar Home Mainframe + P2P", "why": "Carbon-heavy enterprise cloud replaced by solar-powered edge compute." },
+    { "name": "Google Cloud", "category": "Dev & Infra", "replaces": "Solar Home Mainframe + P2P", "why": "Centralized compute rent replaced by cooperative compute commons." },
+    { "name": "OpenAI / ChatGPT", "category": "AI & Compute", "replaces": "Local WebGPU / Swarm Enclave", "why": "Closed cloud surveillance AI replaced by private local & federated models." },
+    { "name": "Zapier", "category": "Automation", "replaces": "Sheafable URI Connectors", "why": "Per-task webhook tolls replaced by mathematical sheaf restriction maps." },
+    { "name": "Make.com", "category": "Automation", "replaces": "Sheafable URI Connectors", "why": "Brittle cloud glue replaced by declarative .love metaprogramming phases." },
+    { "name": "QuickBooks", "category": "Finance & Commerce", "replaces": "Mutual-Credit & Escrow Ledger", "why": "Intuit rentier lock-in replaced by open double-entry cooperative ledgers." },
+    { "name": "Stripe", "category": "Finance & Commerce", "replaces": "Zero-Rent Peer Clearing", "why": "2.9%+ extraction fees replaced by direct mutual-credit clearing." },
+    { "name": "Shopify", "category": "Finance & Commerce", "replaces": "Sovereign Merch & Co-Op Store", "why": "Platform tolls & data capture replaced by open-source community storefronts." },
+    { "name": "Venmo / PayPal", "category": "Finance & Commerce", "replaces": "Mutual-Credit & Escrow Ledger", "why": "Account freezes & fees replaced by transparent peer escrow covenants." },
+    { "name": "Figma", "category": "Design & Media", "replaces": "Sovereign Spatial Canvas", "why": "Seat-locked cloud canvas replaced by local-first vector & shader studio." },
+    { "name": "Canva", "category": "Design & Media", "replaces": "Sovereign Spatial Canvas", "why": "Template paywalls replaced by open-licensed community design kits." },
+    { "name": "Substack", "category": "Publishing", "replaces": "Direct Journal + RSS + Patronage", "why": "10% platform cut replaced by self-hosted Astro/RSS + direct patronage." },
+    { "name": "Patreon", "category": "Publishing", "replaces": "Direct Solidarity Covenants", "why": "Intermediary fees replaced by zero-overhead Contracts of Desire." }
+  ]
+}

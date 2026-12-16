@@ -1,0 +1,37 @@
+{
+  :props {
+    :badge "TECHNOLOGICAL REVOLUTION · PUBLIC INFRASTRUCTURE"
+    :title-lead "THE"
+    :title-accent "MOVEMENT"
+    :subtitle "A peaceful technological and civic revolution replacing Big Tech monopolies and unaccountable surveillance infrastructure with open, non-profit, human-owned computing."
+    :styles {
+      :outer "relative w-full"
+      :inner "max-w-6xl mx-auto px-4 sm:px-6 pt-4 sm:pt-6 pb-24"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+      :required true
+    }
+    :title-lead {
+      :type "text"
+      :required true
+    }
+    :title-accent {
+      :type "text"
+      :required true
+    }
+    :subtitle {
+      :type "text"
+      :required true
+    }
+    :styles {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "json"
+    :source "content/movement.json"
+  }
+}

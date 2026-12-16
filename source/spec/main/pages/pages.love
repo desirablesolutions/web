@@ -1,0 +1,13 @@
+@Namespace[logos:web:spec:pages]
+
+[#page index
+  [:title "LOGOS-OS // Mach 1 — Created from Pure Love. To Save a Life."]
+  [:layout "Page.astro"]
+  [:handler "pages/[...slug].astro"]
+  [:views [:hero :story :features :leaders :pricing :testimonials :faq]]
+  [:controller "ScrollOrchestrator"]
+  [:theme "LiquidGlassProvider"]
+  [:audio "AudioController"]
+  [:canvas-2d "PixiDustOverlay"]
+  [:canvas-3d "GalaxyOrbCanvas"]
+  [:status :fulfilled]]

@@ -1,0 +1,5 @@
+@Namespace[spec:types]
+
+[#module types
+ [:role ::Model]
+ [:intent <::text Shared TypeScript domain interfaces for confs, navigation, registry, and telemetry mirroring code/types/.>]]

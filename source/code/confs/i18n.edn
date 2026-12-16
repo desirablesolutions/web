@@ -1,0 +1,42 @@
+{
+  :i18n {
+    :default "en"
+    :storage-key "logos-locale"
+    :button-title "Language"
+    :menu-title "Language"
+  }
+  :languages [
+    {
+      :code "en"
+      :label "English"
+    }
+    {
+      :code "fr"
+      :label "Français"
+    }
+    {
+      :code "es"
+      :label "Español"
+    }
+    {
+      :code "ht"
+      :label "Kreyòl"
+    }
+    {
+      :code "pt"
+      :label "Português"
+    }
+    {
+      :code "uk"
+      :label "Українська"
+    }
+    {
+      :code "ar"
+      :label "عربي"
+    }
+    {
+      :code "ja"
+      :label "日本語"
+    }
+  ]
+}

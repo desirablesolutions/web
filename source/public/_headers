@@ -1,0 +1,19 @@
+# Ensure HTML documents are always revalidated so cleared/warm caches never point to stale hashed /_astro/* chunks after a deploy
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*/
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Content-hashed Astro bundles are immutable
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=604800

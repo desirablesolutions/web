@@ -1,0 +1,5 @@
+@Namespace[spec:ui:components:living-ux]
+
+[#module living-ux
+ [:role ::ViewController]
+ [:intent <::text Idle-hydrated UX layer providing mobile back-to-top thumb pill, offline/online resilience toast, save-data adaptation, scroll-direction tracking, and haptic micro-feedback.>]]

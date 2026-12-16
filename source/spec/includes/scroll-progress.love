@@ -1,0 +1,20 @@
+@Namespace[spec:includes:scroll-progress]
+
+[#include scroll-progress
+ [:intent <::text Top luminescent progress beam and floating right-hand cosmic waypoint rail with depth telemetry and apex return.>]
+ [:source <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/ui/components/scrollrail.tsx>]
+ [:config <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code/confs/scroll.edn>]]
+
+@::model:schema :: [
+    :waypoints List[:id :label :short-label :order]
+    :depth [:percent Number]
+    :on [
+        :jump Action[#[scroll::to-waypoint]]
+        :apex Action[#[scroll::to-apex]]
+    ]
+]
+
+@::data :: [
+    :adapter "edn"
+    :module "scroll"
+]

@@ -1,0 +1,81 @@
+{
+  :favicons {
+    :ico "/favicons/favicon.ico"
+    :svg "/favicons/favicon.svg"
+    :png16 "/favicons/favicon-16x16.png"
+    :png32 "/favicons/favicon-32x32.png"
+    :apple-touch-icon "/favicons/apple-touch-icon.png"
+    :android-chrome192 "/favicons/android-chrome-192x192.png"
+    :android-chrome512 "/favicons/android-chrome-512x512.png"
+    :mstile150 "/favicons/mstile-150x150.png"
+    :browser-xml "/favicons/browserconfig.xml"
+    :manifest "/favicons/site.webmanifest"
+    :tile-color "#[var:colors:void]"
+    :tile-image "/favicons/mstile-150x150.png"
+    :theme-color-light "#f0f9ff"
+    :theme-color-dark "#[var:colors:void]"
+    :mask-icon-color "#06b6d4"
+  }
+  :links [
+    {
+      :rel "icon"
+      :type "image/svg+xml"
+      :href "/favicons/favicon.svg"
+    }
+    {
+      :rel "alternate icon"
+      :type "image/x-icon"
+      :href "/favicons/favicon.ico"
+    }
+    {
+      :rel "icon"
+      :type "image/png"
+      :sizes "16x16"
+      :href "/favicons/favicon-16x16.png"
+    }
+    {
+      :rel "icon"
+      :type "image/png"
+      :sizes "32x32"
+      :href "/favicons/favicon-32x32.png"
+    }
+    {
+      :rel "apple-touch-icon"
+      :sizes "180x180"
+      :href "/favicons/apple-touch-icon.png"
+    }
+    {
+      :rel "mask-icon"
+      :href "/favicons/favicon.svg"
+      :color "#06b6d4"
+    }
+    {
+      :rel "manifest"
+      :href "/favicons/site.webmanifest"
+    }
+  ]
+  :meta [
+    {
+      :name "theme-color"
+      :content "#f0f9ff"
+      :media "(prefers-color-scheme: light)"
+    }
+    {
+      :name "theme-color"
+      :content "#[var:colors:void]"
+      :media "(prefers-color-scheme: dark)"
+    }
+    {
+      :name "msapplication-TileColor"
+      :content "#[var:colors:void]"
+    }
+    {
+      :name "msapplication-TileImage"
+      :content "/favicons/mstile-150x150.png"
+    }
+    {
+      :name "msapplication-config"
+      :content "/favicons/browserconfig.xml"
+    }
+  ]
+}

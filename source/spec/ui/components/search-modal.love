@@ -1,0 +1,5 @@
+@Namespace[spec:ui:components:search-modal]
+
+[#module search-modal
+ [:role ::ViewController]
+ [:intent <::text Mobile-friendly, data and actions aware search modal triggered from desktop header (beside Mute) and mobile sidebar, indexing routes, 12 sectors, world zones, merch, and quick actions.>]]

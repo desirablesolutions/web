@@ -1,0 +1,467 @@
+{
+  :props {
+    :items [
+      {
+        :id "voting-governance"
+        :domain "DIRECT & LIQUID DEMOCRACY"
+        :title "Ballot"
+        :subtitle "Neighborhood Co-Op Vote & Quorum"
+        :badge "QUORUM 94.2%"
+        :badge-tone "emerald"
+        :pos "top-[6%] left-[1.5%]"
+        :float "animate-cosmic-float-1"
+        :delay "-1.2s"
+        :rx -10
+        :ry 22
+        :large false
+        :width-class "w-64"
+        :graph-type "vote-bars"
+        :vote-options [
+          {
+            :label "Ratify Commons"
+            :pct 78
+            :color "bg-emerald-400"
+          }
+          {
+            :label "Amend Allocation"
+            :pct 16
+            :color "bg-cyan-400"
+          }
+          {
+            :label "Veto"
+            :pct 6
+            :color "bg-rose-400"
+          }
+        ]
+        :tasks [
+          {
+            :done true
+            :text "ZK-Sybil Proof Verified (0x9f…3a)"
+          }
+          {
+            :done true
+            :text "Delegate 40% weight → Bioregion-7"
+          }
+          {
+            :done false
+            :text "Sign Quadratic Ballot (16 credits)"
+          }
+        ]
+        :footer "142,890 Verified Citizens • Ends 04h 12m"
+      }
+      {
+        :id "mental-health-sanctuary"
+        :domain "MENTAL HEALTH & SOMATIC CARE"
+        :title "Somatics"
+        :subtitle "HRV Recovery & Peer Check-In"
+        :badge "COHERENCE 91%"
+        :badge-tone "pink"
+        :pos "top-[32%] left-[1%]"
+        :float "animate-cosmic-float-2"
+        :delay "-4.8s"
+        :rx 11
+        :ry 24
+        :large false
+        :width-class "w-64"
+        :graph-type "sparkline"
+        :spark-points [
+          42
+          48
+          45
+          58
+          64
+          61
+          74
+          82
+          79
+          88
+          91
+          94
+        ]
+        :spark-stroke "#f472b6"
+        :spark-fill "rgba(244,114,182,0.18)"
+        :metrics [
+          {
+            :label "Vagal Tone"
+            :value "74 ms ↑"
+          }
+          {
+            :label "Peer Listeners"
+            :value "28 Live"
+          }
+        ]
+        :tasks [
+          {
+            :done true
+            :text "4-7-8 Somatic Breathwork Sync"
+          }
+          {
+            :done true
+            :text "Zero-Log Encrypted Sanctuary Circle"
+          }
+          {
+            :done false
+            :text "18:00 Trauma-Informed Peer Check-In"
+          }
+        ]
+        :footer "Local Enclave • Zero Telemetry Extraction"
+      }
+      {
+        :id "economic-commons-ledger"
+        :domain "POST-EXTRACTIVE ECONOMY"
+        :title "Ledger"
+        :subtitle "Zero-Fee Local Trade & Payroll"
+        :badge "GINI -31%"
+        :badge-tone "cyan"
+        :pos "top-[61%] left-[1.5%]"
+        :float "animate-cosmic-float-3"
+        :delay "-7.5s"
+        :rx -12
+        :ry 22
+        :large false
+        :width-class "w-64"
+        :graph-type "dual-spark"
+        :spark-points [
+          20
+          26
+          31
+          29
+          38
+          45
+          52
+          61
+          68
+          79
+          86
+          95
+        ]
+        :secondary-points [
+          78
+          72
+          69
+          64
+          58
+          53
+          49
+          42
+          38
+          34
+          29
+          24
+        ]
+        :spark-stroke "#38bdf8"
+        :secondary-stroke "#fbbf24"
+        :metrics [
+          {
+            :label "Time Reclaimed"
+            :value "+18.4h/wk"
+          }
+          {
+            :label "Zero-Rent Pool"
+            :value "◈ 1.42M"
+          }
+        ]
+        :tasks [
+          {
+            :done true
+            :text "Settle Bioregional Mutual Credit"
+          }
+          {
+            :done true
+            :text "Route 12% Dividend → Care Pool"
+          }
+          {
+            :done false
+            :text "Audit Supply-Chain Carbon Proof"
+          }
+        ]
+        :footer "Sator Clearinghouse • 0% Rentier Fee"
+      }
+      {
+        :id "epistemic-provenance-dag"
+        :domain "POST-WEB EPISTEMIC GRAPH"
+        :title "Provenance"
+        :subtitle "Verified Claims & Lab Citations"
+        :badge "0 HALLUCINATION"
+        :badge-tone "amber"
+        :pos "top-[6%] right-[1.5%]"
+        :float "animate-cosmic-float-2"
+        :delay "-2.6s"
+        :rx -10
+        :ry -22
+        :large false
+        :width-class "w-64"
+        :graph-type "dag"
+        :dag-nodes [
+          {
+            :id "Sign"
+            :x 16
+            :y 50
+            :color "#38bdf8"
+          }
+          {
+            :id "Dataset"
+            :x 48
+            :y 22
+            :color "#a855f7"
+          }
+          {
+            :id "Proof"
+            :x 48
+            :y 78
+            :color "#fbbf24"
+          }
+          {
+            :id "Truth"
+            :x 84
+            :y 50
+            :color "#34d399"
+          }
+        ]
+        :tasks [
+          {
+            :done true
+            :text "38 Primary Lab Replications Linked"
+          }
+          {
+            :done true
+            :text "SCSPL Formal Logic Proof Checked"
+          }
+          {
+            :done false
+            :text "Challenge Outlier Claim #118"
+          }
+        ]
+        :footer "Triadic Grounding: Sign → Object → Proof"
+      }
+      {
+        :id "civic-crisis-dispatch"
+        :domain "MUTUAL-AID & CIVIC DISPATCH"
+        :title "Dispatch"
+        :subtitle "Clinic, Food & Solar Routing"
+        :badge "14 ACTIVE TASKS"
+        :badge-tone "purple"
+        :pos "top-[34%] right-[1%]"
+        :float "animate-cosmic-float-3"
+        :delay "-6.1s"
+        :rx 12
+        :ry -24
+        :large false
+        :width-class "w-64"
+        :graph-type "bars"
+        :bar-values [
+          65
+          88
+          94
+          72
+          96
+          84
+          91
+        ]
+        :bar-labels [
+          "Med"
+          "Food"
+          "Grid"
+          "Care"
+          "Mesh"
+          "H2O"
+          "Shelter"
+        ]
+        :tasks [
+          {
+            :done true
+            :text "Dispatch Insulin Cold-Chain Node #4"
+          }
+          {
+            :done true
+            :text "Micro-Grid Solar Surplus Shared (42kWh)"
+          }
+          {
+            :done false
+            :text "Verify Elder Wellness Check-In (3/4)"
+          }
+        ]
+        :footer "Foremerge Swarm • Sub-50ms Consensus"
+      }
+      {
+        :id "participatory-budget-ring"
+        :domain "PARTICIPATORY PUBLIC BUDGET"
+        :title "Treasury"
+        :subtitle "Transparent Public Budget Split"
+        :badge "$4.8M POOL"
+        :badge-tone "emerald"
+        :pos "top-[63%] right-[1.5%]"
+        :float "animate-cosmic-float-1"
+        :delay "-9.2s"
+        :rx -11
+        :ry -22
+        :large false
+        :width-class "w-64"
+        :graph-type "radial"
+        :radial-pct 84
+        :metrics [
+          {
+            :label "Clinical & Mental"
+            :value "38%"
+          }
+          {
+            :label "Open Housing"
+            :value "31%"
+          }
+          {
+            :label "Agro-Ecology"
+            :value "19%"
+          }
+          {
+            :label "Mesh Infra"
+            :value "12%"
+          }
+        ]
+        :tasks [
+          {
+            :done true
+            :text "Rebalance Q4 Mental Health Grant"
+          }
+          {
+            :done false
+            :text "Cosign Multi-Sig Disbursement"
+          }
+        ]
+        :footer "100% On-Manifold Auditable Receipt"
+      }
+      {
+        :id "clinical-solidarity-covenant"
+        :domain "CLINICAL SOLIDARITY POOL"
+        :title "Escrow"
+        :subtitle "Direct Medical Relief Pool"
+        :badge "LIVE ESCROW"
+        :badge-tone "rose"
+        :pos "top-[86%] left-[4%]"
+        :float "animate-cosmic-float-2"
+        :delay "-3.4s"
+        :rx 10
+        :ry 20
+        :large true
+        :width-class "w-60"
+        :graph-type "progress"
+        :radial-pct 76
+        :tasks [
+          {
+            :done true
+            :text "Zero-Overhead Surgical Fund Active"
+          }
+          {
+            :done false
+            :text "Unlock Next Treatment Milestone"
+          }
+        ]
+      }
+      {
+        :id "bioregional-ecology-sensor"
+        :domain "BIOREGIONAL ECOLOGY MESH"
+        :title "Watershed"
+        :subtitle "Local Soil & Air Quality Sensors"
+        :badge "AQI 14 • PURE"
+        :badge-tone "emerald"
+        :pos "top-[86%] right-[4%]"
+        :float "animate-cosmic-float-3"
+        :delay "-8.3s"
+        :rx 10
+        :ry -20
+        :large true
+        :width-class "w-60"
+        :graph-type "sparkline"
+        :spark-points [
+          60
+          65
+          70
+          74
+          79
+          83
+          88
+          92
+          95
+        ]
+        :spark-stroke "#34d399"
+        :spark-fill "rgba(52,211,153,0.16)"
+        :tasks [
+          {
+            :done true
+            :text "Soil Carbon Sequestration +4.2%"
+          }
+          {
+            :done true
+            :text "Aquifer Recharge Sensor #19 Online"
+          }
+        ]
+      }
+      {
+        :id "teleomata-personal-goals"
+        :domain "TELEOMATA HABIT DAG"
+        :title "Focus"
+        :subtitle "Daily Deep-Work & Habit Log"
+        :badge "96% FOCUS"
+        :badge-tone "cyan"
+        :pos "top-[16%] left-[20%]"
+        :float "animate-cosmic-float-3"
+        :delay "-5.1s"
+        :rx -12
+        :ry 18
+        :large true
+        :width-class "w-52"
+        :graph-type "radial"
+        :radial-pct 96
+        :tasks [
+          {
+            :done true
+            :text "0 Algorithmic Doomscroll"
+          }
+          {
+            :done true
+            :text "90m Deep Research Synthesis"
+          }
+        ]
+      }
+      {
+        :id "federated-swarm-node"
+        :domain "LOCAL-FIRST AI SWARM"
+        :title "Swarm"
+        :subtitle "Private Local AI Device Sync"
+        :badge "12 AGENTS"
+        :badge-tone "amber"
+        :pos "top-[16%] right-[20%]"
+        :float "animate-cosmic-float-1"
+        :delay "-10.4s"
+        :rx -12
+        :ry -18
+        :large true
+        :width-class "w-52"
+        :graph-type "bars"
+        :bar-values [82 95 78 91 88]
+        :bar-labels ["N1" "N2" "N3" "N4" "N5"]
+        :tasks [
+          {
+            :done true
+            :text "Keys Held in Local WebCrypto"
+          }
+          {
+            :done true
+            :text "Foremerge CRDT State Synced"
+          }
+        ]
+      }
+    ]
+  }
+  :schema {
+    :items {
+      :type "list"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "mocks"
+    :api {
+      :retrieve {}
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  :props {
+    :badge "ORIGIN & TELEOLOGY TRANSMISSION"
+    :title "About the Architect & The Living System"
+    :subtitle "LOGOS-OS Mach 1 is an independent cognitive research operating system born at the intersection of mathematical sacred geometry, local neural sovereignty, and an urgent human preservation mission."
+    :genesis {
+      :log-title "Genesis Log // Preserving the Life of the Architect"
+      :architect "AREPO"
+      :paragraphs ["In late 2025, after years of independent research into teleological cognition, category-theoretic memory structures, and neuro-symbolic runtimes, the sole architect of LOGOS (AREPO) suffered acute medical decline. Confronted with escalating clinical emergencies and the severe financial precarity of specialized treatments, an unprecedented covenant was forged: instead of surrendering, every remaining ounce of energy and intellectual devotion was dedicated to engineering this sovereign micro-universe." "LOGOS-OS is not a corporate venture or a predatory surveillance tool. It is an open-source, local-first operating synthome designed to emancipate human consciousness from algorithmic dopamine exploitation, while raising urgent life-saving capital to sustain the architect through critical care."]
+      :quote "We believe that a single human life preserved is worth infinitely more than algorithmic shareholder extraction. Every line of this operating synthome is coded from pure love — an invitation to reclaim cognitive sovereignty and stand alongside the human being who gave it breath."
+    }
+    :pillars-section {
+      :tag "Ontological Invariants"
+      :title "The Three Invariant Pillars of LOGOS"
+      :pillars [
+        {
+          :id "sovereignty"
+          :icon "Shield"
+          :number "1. Sovereign Privacy"
+          :text "Absolute zero telemetry. Everything executes inside the user's local memory space using local WASM and embedded LLM engines. Your thoughts and coordinate graphs never leak to extractive corporate cloud silos."
+        }
+        {
+          :id "teleology"
+          :icon "Orbit"
+          :number "2. Teleological Agency"
+          :text "Technology anchored to teleology — purpose and life. Rather than trapping users in infinite scroll loops, LOGOS assists in crystallizing purpose, executing multi-step intentions, and reclaiming human time-capital."
+        }
+        {
+          :id "covenant"
+          :icon "Heart"
+          :number "3. The Preservation Covenant"
+          :text "Direct community solidarity. Backers and donors ignite stars in the Arquilian Manifold, receiving sovereign software licenses while directly funding the urgent medical treatment of AREPO."
+        }
+      ]
+    }
+    :cta {
+      :title "Join the Covenant & Explore the Micro-Universe"
+      :description "Every contribution directly supports life-saving medical care and accelerates the release of the sovereign LOGOS-OS kernel."
+      :gofundme-url "#[var:urls:gofundme]"
+      :gofundme-label "Support Who Is AREPO on GoFundMe"
+      :manifesto-url "#[var:paths:manifesto]"
+      :manifesto-label "Read The Manifesto"
+      :architecture-url "#[var:paths:architecture]"
+      :architecture-label "Explore Architecture"
+    }
+  }
+  :schema {
+    :badge {
+      :type "text"
+    }
+    :title {
+      :type "text"
+    }
+    :subtitle {
+      :type "text"
+    }
+    :genesis {
+      :type "object"
+    }
+    :pillars-section {
+      :type "object"
+    }
+    :cta {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "about"
+    :api {
+      :retrieve {}
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "founderCapUsd": 30000,
+  "founderCapNote": "The founder's personal living draw is permanently capped at ~$30,000/year (below modest/poverty-threshold living standards for life) solely to sustain basic health, housing, and full-time infrastructure building. 100% of all remaining funds go directly into non-profit infrastructure, paid contributors, security audits, and community relief.",
+  "allocations": [
+    { "category": "Contributor Bounties", "pct": 40, "color": "bg-cyan-400" },
+    { "category": "Open Infra & Hardware R&D", "pct": 25, "color": "bg-emerald-400" },
+    { "category": "Founder Stipend (Capped $30K/yr)", "pct": 18, "color": "bg-amber-400" },
+    { "category": "Security & Legal Defense", "pct": 10, "color": "bg-purple-400" },
+    { "category": "Community Crisis Relief", "pct": 7, "color": "bg-rose-400" }
+  ],
+  "ledger": [
+    { "id": "TX-001", "date": "2026-08-14", "type": "INFLOW", "category": "Patronage", "description": "Founding Commons Circle grant", "amountUsd": 5000, "hash": "sha256:9f2a...4c11" },
+    { "id": "TX-002", "date": "2026-08-20", "type": "OUTFLOW", "category": "Founder Stipend", "description": "Founder monthly living & medical draw (capped <= $2,500/mo)", "amountUsd": -2200, "hash": "sha256:4b8e...7d02" },
+    { "id": "TX-003", "date": "2026-09-02", "type": "INFLOW", "category": "Patronage", "description": "Sovereign Mesh Collective contribution", "amountUsd": 3200, "hash": "sha256:1c77...a903" },
+    { "id": "TX-004", "date": "2026-09-10", "type": "OUTFLOW", "category": "Infrastructure", "description": "Domain, static build mirrors & CI verification nodes", "amountUsd": -420, "hash": "sha256:8e41...3f29" },
+    { "id": "TX-005", "date": "2026-09-21", "type": "INFLOW", "category": "Community", "description": "Open Cybernetics Readers micro-donations", "amountUsd": 2450, "hash": "sha256:7a3d...11e4" },
+    { "id": "TX-006", "date": "2026-09-25", "type": "OUTFLOW", "category": "Founder Stipend", "description": "Founder monthly living & medical draw (capped <= $2,500/mo)", "amountUsd": -2200, "hash": "sha256:3d90...c815" },
+    { "id": "TX-007", "date": "2026-10-08", "type": "INFLOW", "category": "Solidarity", "description": "Haiti Diaspora Builders mesh fund", "amountUsd": 1800, "hash": "sha256:6f12...5b80" },
+    { "id": "TX-008", "date": "2026-10-18", "type": "OUTFLOW", "category": "Contributor Bounties", "description": "Localization & EDN verification contributor payouts", "amountUsd": -1600, "hash": "sha256:2e55...9a44" },
+    { "id": "TX-009", "date": "2026-10-29", "type": "INFLOW", "category": "Patronage", "description": "Anonymous Security Auditor contribution", "amountUsd": 1250, "hash": "sha256:c418...77f1" },
+    { "id": "TX-010", "date": "2026-11-05", "type": "OUTFLOW", "category": "Hardware R&D", "description": "Solar LoRa mesh beacon & RISC-V test bench parts", "amountUsd": -1180, "hash": "sha256:5b73...2d68" },
+    { "id": "TX-011", "date": "2026-11-15", "type": "INFLOW", "category": "Merch", "description": "Founding Merch & supporter net proceeds", "amountUsd": 1150, "hash": "sha256:a901...6e33" },
+    { "id": "TX-012", "date": "2026-11-18", "type": "OUTFLOW", "category": "Legal Defense", "description": "Defensive prior-art archival & copyleft filing prep", "amountUsd": -650, "hash": "sha256:d320...8c99" }
+  ]
+}

@@ -1,0 +1,14 @@
+{:project "desirablesolutions"
+ :version "1.0.0"
+ :source-dir "source"
+ :code-dir "source/code"
+ :spec-dir "source/spec"
+ :confs-dir "source/code/confs"
+ :dist-dir "source/dist"
+ :job-file "job.love"
+ :obs-script ".agents/db/observe.bb"
+ :commands {:gen-conf ["bun" "run" "gen:conf"]
+            :check-assets ["bun" "run" "check:assets"]
+            :test ["bun" "test"]
+            :astro-check ["bun" "run" "check"]
+            :build ["bun" "run" "build"]}}

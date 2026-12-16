@@ -1,0 +1,5 @@
+@Namespace[spec:utils]
+
+[#module utils
+ [:role ::Controller]
+ [:intent <::text Pure utility helpers for assets, audio, data, i18n, journal, screen registry, store definition, and story mirroring code/utils/.>]]

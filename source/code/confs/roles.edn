@@ -1,0 +1,37 @@
+{
+  :props {
+    :badge "INTERNATIONAL COGNITIVE SAFETY NET"
+    :title-lead "ROLES &"
+    :title-accent "REAL-WORLD USE CASES"
+    :subtitle "Every person on Earth deserves calm, private, offline-first tools. Explore how LOGOS directly supports humanitarian aid workers, farmers, elders, musicians, service workers, clinicians, and every neighbor."
+    :back-label "All 12 Human Sectors"
+    :workflows-heading "Everyday Workflows"
+    :capabilities-heading "Sovereign Offline Capabilities"
+    :cta-primary-label "Explore World Safety Net"
+    :cta-primary-href "#[var:paths:world]"
+    :cta-secondary-label "Audit Open Source in Git"
+    :cta-secondary-href "#[var:paths:git]"
+  }
+  :schema {
+    :badge { :type "text" }
+    :title-lead { :type "text" }
+    :title-accent { :type "text" }
+    :subtitle { :type "text" }
+    :back-label { :type "text" }
+    :workflows-heading { :type "text" }
+    :capabilities-heading { :type "text" }
+    :cta-primary-label { :type "text" }
+    :cta-primary-href { :type "text" }
+    :cta-secondary-label { :type "text" }
+    :cta-secondary-href { :type "text" }
+  }
+  :data {
+    :adapter "edn"
+    :module "roles"
+    :collection "roles"
+    :source "content/roles.json"
+    :api {
+      :retrieve {}
+    }
+  }
+}

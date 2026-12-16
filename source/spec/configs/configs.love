@@ -1,0 +1,6 @@
+@Namespace[spec:configs]
+
+[#module configs
+ [:role ::Model]
+ [:intent <::text Typed EDN conf loaders, ViewConfIR surface bindings, and style token projections mirroring code/configs/.>]
+ [:exports [configs confs core loader styles surface]]]

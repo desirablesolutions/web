@@ -1,0 +1,309 @@
+{
+  "globalGoals": [
+    {
+      "id": "mesh-resilience",
+      "code": "GOAL-01",
+      "title": "Zero-Tower Sovereign Mesh",
+      "metric": "0 central servers required",
+      "description": "Deploy offline-first peer-to-peer communication and emergency coordination that survives telecom blackouts, state shutdowns, and grid collapse."
+    },
+    {
+      "id": "witness-integrity",
+      "code": "GOAL-02",
+      "title": "Tamper-Evident Human Rights Archive",
+      "metric": "Cryptographic local signing",
+      "description": "Give civilians, medics, and journalists locally signed, timestamped testimony vaults that cannot be silently erased by platform moderation or state censorship."
+    },
+    {
+      "id": "mutual-aid-commons",
+      "code": "GOAL-03",
+      "title": "Direct Mutual-Aid & Supply Ledgers",
+      "metric": "0% extractive intermediary rent",
+      "description": "Replace opaque, rent-seeking relief pipelines with open-audit community ledgers for food, clean water, medicine, and neighborhood solar micro-grids."
+    },
+    {
+      "id": "portable-identity",
+      "code": "GOAL-04",
+      "title": "Borderless Cognitive Sovereignty",
+      "metric": "100% local-first memory vault",
+      "description": "Ensure displaced families carry their medical records, education credentials, and cooperative treaties across borders without depending on hostile registries."
+    }
+  ],
+  "regions": [
+    {
+      "id": "haiti",
+      "name": "Haiti",
+      "subregion": "Port-au-Prince · Artibonite · Cap-Haïtien",
+      "lat": 18.97,
+      "lon": -72.28,
+      "flagship": true,
+      "severity": 98,
+      "resourceCrisis": 94,
+      "humanRights": 97,
+      "displaced": "700,000+ internally displaced (IOM / UN OCHA)",
+      "violations": [
+        "Armed gang territorial capture across ~85% of metropolitan Port-au-Prince",
+        "Systematic attacks on hospitals, schools, and food/fuel transit corridors",
+        "Widespread gender-based violence and recruitment of children by armed groups"
+      ],
+      "crisisSummary": "Armed gang territorial capture, severed food and fuel corridors, collapsed municipal power and clean water grids, and mass urban displacement.",
+      "logosHelp": [
+        "Offline Mesh Neighborhood Watch: Encrypted peer-to-peer alerts that work with zero cell towers or central internet so neighbors warn each other of gang movements in real time.",
+        "Community Infrastructure Makers: Local-first blueprints and shared parts ledgers for neighborhood solar micro-grids, clean water filtration, and clinic power.",
+        "Safe-Corridor & Mutual-Aid Routing: Community-verified safe transit paths for nurses, students, food convoys, and families.",
+        "Tamper-Evident Human Rights Archive: Cryptographically timestamped citizen documentation that cannot be erased or silenced."
+      ],
+      "seedRecords": [
+        { "code": "HT-MESH-01", "sector": "Communications", "title": "Port-au-Prince Zero-Tower Neighborhood Relay", "status": "SEED", "detail": "Peer-to-peer LoRa/Wi-Fi Direct alert mesh for Delmas, Carrefour, and Pétion-Ville corridors during cellular outages." },
+        { "code": "HT-PWR-02", "sector": "Energy & Water", "title": "Clinic Solar Micro-Grid & Filtration Ledger", "status": "SEED", "detail": "Shared parts inventory and wiring blueprints for 12V/48V lithium-iron-phosphate clinic backups and UV water points." },
+        { "code": "HT-SAFE-03", "sector": "Transit", "title": "Verified Safe-Corridor Dispatch", "status": "SEED", "detail": "Local-first signed route advisories for nurses, teachers, and Artibonite food convoys." },
+        { "code": "HT-WIT-04", "sector": "Human Rights", "title": "Signed Civilian Witness Vault", "status": "SEED", "detail": "Offline hash-chained incident documentation synced opportunistically to diaspora mirrors." }
+      ]
+    },
+    {
+      "id": "sudan",
+      "name": "Sudan",
+      "subregion": "Khartoum · Darfur · Kordofan",
+      "lat": 15.5,
+      "lon": 32.56,
+      "flagship": false,
+      "severity": 95,
+      "resourceCrisis": 93,
+      "humanRights": 96,
+      "displaced": "11M+ displaced — world's largest displacement crisis (UNHCR)",
+      "violations": [
+        "Indiscriminate urban shelling and targeted ethnic violence in Darfur",
+        "Deliberate obstruction of humanitarian food convoys and IPC Phase 5 famine conditions",
+        "Repeated nationwide telecommunications blackouts crippling volunteer Emergency Response Rooms"
+      ],
+      "crisisSummary": "Widespread armed conflict, severe famine corridors, hospital destruction, and rolling telecom blackouts cutting off emergency aid rooms.",
+      "logosHelp": [
+        "Offline Emergency Response Room coordination for volunteer neighborhood kitchens and clinics.",
+        "Zero-trust local-first supply ledgers tracking grain, medicine, and clean water.",
+        "Encrypted witness archival for displaced communities."
+      ],
+      "seedRecords": [
+        { "code": "SD-ERR-01", "sector": "Mutual Aid", "title": "Emergency Response Room (ERR) Offline Ledger", "status": "SEED", "detail": "Local-first inventory and communal kitchen coordination across Khartoum and Omdurman during telecom blackouts." },
+        { "code": "SD-FOOD-02", "sector": "Nutrition", "title": "Darfur Grain & Famine Corridor Tracker", "status": "SEED", "detail": "Community-verified millet/sorghum stock and clean water distribution logs in Zamzam and El Fasher." },
+        { "code": "SD-MED-03", "sector": "Medical", "title": "Triage & Trauma Supply Sync", "status": "SEED", "detail": "Peer-synced clinic stocklists for antibiotics, IV fluids, and maternal care kits." }
+      ]
+    },
+    {
+      "id": "levant",
+      "name": "Gaza & Levant",
+      "subregion": "Eastern Mediterranean Corridor",
+      "lat": 31.5,
+      "lon": 34.47,
+      "flagship": false,
+      "severity": 96,
+      "resourceCrisis": 97,
+      "humanRights": 98,
+      "displaced": "1.9M+ displaced (~90% of Gaza population, UN OCHA)",
+      "violations": [
+        "Severe restrictions on clean water, electricity, fuel, and medical supply entry",
+        "Destruction of civilian housing, hospitals, water desalination, and sanitation systems",
+        "Acute food insecurity and recurring telecommunications blackouts"
+      ],
+      "crisisSummary": "Extreme scarcity of clean water, electricity, and medical supplies alongside severe civilian displacement and damaged infrastructure.",
+      "logosHelp": [
+        "Offline medical triage and solar micro-node power sharing.",
+        "Community water-point mapping and verified humanitarian distribution logs.",
+        "Immutable, locally signed human-rights testimony."
+      ],
+      "seedRecords": [
+        { "code": "LV-H2O-01", "sector": "Water", "title": "Desalination & Potable Water Point Map", "status": "SEED", "detail": "Offline-cached status of operational wells, solar pumps, and water-truck schedules." },
+        { "code": "LV-MED-02", "sector": "Medical", "title": "Field Clinic Triage & Solar Power Pool", "status": "SEED", "detail": "Local battery-bank load balancing and trauma supply handoff checklists." },
+        { "code": "LV-WIT-03", "sector": "Human Rights", "title": "Immutable Timestamped Documentation", "status": "SEED", "detail": "Cryptographically signed media and testimony preserved locally against blackout loss." }
+      ]
+    },
+    {
+      "id": "drc",
+      "name": "DR Congo",
+      "subregion": "North & South Kivu",
+      "lat": -1.65,
+      "lon": 29.22,
+      "flagship": false,
+      "severity": 91,
+      "resourceCrisis": 88,
+      "humanRights": 93,
+      "displaced": "7.3M+ internally displaced (UNHCR / OCHA)",
+      "violations": [
+        "Conflict-mineral extraction (cobalt, coltan, gold) funding armed militias in eastern DRC",
+        "Mass displacement around Goma and artisanal mining communities",
+        "Severe child labor and hazardous unmonitored mining conditions"
+      ],
+      "crisisSummary": "Extractive conflict-mineral exploitation, displaced mining communities, and lack of local oversight over resource flows.",
+      "logosHelp": [
+        "Open cooperative mineral-origin ledgers returning value to local miners.",
+        "Offline community safety beacons and displacement shelter coordination.",
+        "Transparent local governance and mutual-aid tracking."
+      ],
+      "seedRecords": [
+        { "code": "CD-COOP-01", "sector": "Commons Ledger", "title": "Artisanal Miner Cooperative Origin Log", "status": "SEED", "detail": "Open-audit mineral custody records shifting pricing leverage from militias to local miner unions." },
+        { "code": "CD-SHEL-02", "sector": "Displacement", "title": "Goma & Kivu IDP Shelter Capacity Sync", "status": "SEED", "detail": "Low-bandwidth shelter, clean water, and clinic availability board." }
+      ]
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar",
+      "subregion": "Sagaing · Karen · Rakhine",
+      "lat": 21.9,
+      "lon": 95.9,
+      "flagship": false,
+      "severity": 88,
+      "resourceCrisis": 83,
+      "humanRights": 92,
+      "displaced": "3.4M+ internally displaced (UNHCR)",
+      "violations": [
+        "Military junta internet blackouts, surveillance, and censorship of independent media",
+        "Airstrikes on civilian villages, clinics, and displaced camps",
+        "Arbitrary detention of journalists, teachers, and civic organizers"
+      ],
+      "crisisSummary": "State internet shutdowns, civic repression, and rural displacement cutting communities off from verified information.",
+      "logosHelp": [
+        "Censorship-resistant peer-to-peer mesh communication.",
+        "Encrypted local civic documentation and medical coordination.",
+        "Offline school curriculum and community radio sync."
+      ],
+      "seedRecords": [
+        { "code": "MM-MESH-01", "sector": "Digital Rights", "title": "Sagaing Anti-Blackout Mesh Relay", "status": "SEED", "detail": "Delay-tolerant encrypted packet relay bypassing state-mandated telecom shutdowns." },
+        { "code": "MM-EDU-02", "sector": "Education", "title": "Offline Community School Archive", "status": "SEED", "detail": "Local-first multilingual curriculum and mobile clinic handbooks for displaced villages." }
+      ]
+    },
+    {
+      "id": "yemen",
+      "name": "Yemen",
+      "subregion": "Sana'a · Taiz · Aden",
+      "lat": 15.35,
+      "lon": 44.2,
+      "flagship": false,
+      "severity": 90,
+      "resourceCrisis": 94,
+      "humanRights": 89,
+      "displaced": "4.5M+ internally displaced; 18M+ needing humanitarian aid (UN OCHA)",
+      "violations": [
+        "Protracted conflict-driven collapse of water, sanitation, and public healthcare",
+        "Acute malnutrition and disrupted food/fuel import corridors",
+        "Landmine contamination and restrictions on humanitarian worker movement"
+      ],
+      "crisisSummary": "Critical groundwater depletion, disrupted food imports, and fragmented public utilities.",
+      "logosHelp": [
+        "Neighborhood solar micro-grid and water-rationing coordination.",
+        "Offline clinic inventory and maternal-care checklists.",
+        "Zero-rent local cooperative exchange ledgers."
+      ],
+      "seedRecords": [
+        { "code": "YE-H2O-01", "sector": "Water", "title": "Taiz & Sana'a Aquifer Rationing Ledger", "status": "SEED", "detail": "Community-governed borehole pumping schedules and rainwater cistern maintenance." },
+        { "code": "YE-MAT-02", "sector": "Healthcare", "title": "Offline Maternal & Nutrition Triage", "status": "SEED", "detail": "Zero-connectivity clinical checklists and local pharmacy stock coordination." }
+      ]
+    },
+    {
+      "id": "sahel",
+      "name": "Sahel Belt",
+      "subregion": "Mali · Niger · Burkina Faso",
+      "lat": 14.5,
+      "lon": -1.5,
+      "flagship": false,
+      "severity": 86,
+      "resourceCrisis": 91,
+      "humanRights": 84,
+      "displaced": "4.0M+ displaced across the Central Sahel (UNHCR)",
+      "violations": [
+        "Armed group blockades isolating rural farming towns from markets and clinics",
+        "Closure of thousands of schools and health centers across border zones",
+        "Compounding climate desertification eroding arable land and water access"
+      ],
+      "crisisSummary": "Accelerating desertification, acute water stress, crop failure, and rural insecurity isolating farming villages.",
+      "logosHelp": [
+        "100% offline soil, rainfall, and seed-bank stewardship logs.",
+        "Cooperative water-well maintenance and solar irrigation planning.",
+        "Peer-to-peer regional early-warning alerts."
+      ],
+      "seedRecords": [
+        { "code": "SH-AG-01", "sector": "Agriculture", "title": "Drought-Resilient Seed Bank & Soil Log", "status": "SEED", "detail": "Offline village ledger tracking zaï-pit water retention, millet yields, and shared seed reserves." },
+        { "code": "SH-WARN-02", "sector": "Safety", "title": "Rural Corridor Early-Warning Mesh", "status": "SEED", "detail": "Low-power solar relay alerting pastoral and farming communities to road blockades." }
+      ]
+    },
+    {
+      "id": "horn",
+      "name": "Horn of Africa",
+      "subregion": "Somalia · Ethiopia · Kenya Border",
+      "lat": 5.15,
+      "lon": 46.19,
+      "flagship": false,
+      "severity": 85,
+      "resourceCrisis": 90,
+      "humanRights": 82,
+      "displaced": "6.5M+ displaced across regional conflict and climate corridors (UNHCR)",
+      "violations": [
+        "Recurrent multi-season drought and El Niño flooding wiping out pastoral livelihoods",
+        "Conflict-induced disruption of food aid and rural health services",
+        "Acute clean-water scarcity in displacement settlements"
+      ],
+      "crisisSummary": "Recurrent climate drought, livestock loss, and water-access pressure across pastoralist communities.",
+      "logosHelp": [
+        "Offline pasture and borehole water-level telemetry.",
+        "Community-led mutual-aid grain and shelter coordination.",
+        "Low-battery, low-bandwidth mobile cognitive tools."
+      ],
+      "seedRecords": [
+        { "code": "HA-PAST-01", "sector": "Water & Pasture", "title": "Borehole & Grazing Corridor Telemetry", "status": "SEED", "detail": "Peer-updated borehole depth and pasture availability map for pastoralist herders." },
+        { "code": "HA-AID-02", "sector": "Mutual Aid", "title": "Cross-Border Settlement Supply Ledger", "status": "SEED", "detail": "Transparent local grain and water-point distribution across Dadaab and border camps." }
+      ]
+    },
+    {
+      "id": "andes",
+      "name": "Venezuela & Andes",
+      "subregion": "Caracas · Maracaibo · Border Corridors",
+      "lat": 8.0,
+      "lon": -66.0,
+      "flagship": false,
+      "severity": 80,
+      "resourceCrisis": 82,
+      "humanRights": 81,
+      "displaced": "7.7M+ refugees and migrants across Latin America (R4V / UNHCR)",
+      "violations": [
+        "Civic space restrictions, arbitrary detentions, and censorship of independent news",
+        "Chronic electrical grid instability and public healthcare shortages",
+        "Large-scale cross-border displacement requiring portable identity and records"
+      ],
+      "crisisSummary": "Power-grid instability, economic erosion, and large-scale cross-border migration.",
+      "logosHelp": [
+        "Portable sovereign digital memory vaults that cross borders safely.",
+        "Zero-rent cooperative trade and neighborhood mutual-aid ledgers.",
+        "Offline educational and medical reference libraries."
+      ],
+      "seedRecords": [
+        { "code": "VE-VAULT-01", "sector": "Portable Identity", "title": "Cross-Border Encrypted Credential Vault", "status": "SEED", "detail": "Local-first storage for medical records, diplomas, and family contacts across Andean transit routes." },
+        { "code": "VE-COOP-02", "sector": "Local Economy", "title": "Zero-Rent Neighborhood Exchange Ledger", "status": "SEED", "detail": "Offline-capable cooperative trade and remittance-free mutual-support accounting." }
+      ]
+    },
+    {
+      "id": "bengal",
+      "name": "Bengal Delta",
+      "subregion": "Bangladesh · Coastal Sundarbans",
+      "lat": 22.8,
+      "lon": 89.5,
+      "flagship": false,
+      "severity": 79,
+      "resourceCrisis": 87,
+      "humanRights": 74,
+      "displaced": "1.0M+ Rohingya refugees + millions facing coastal climate displacement",
+      "violations": [
+        "Severe cyclone surges and saltwater intrusion destroying freshwater aquifers",
+        "Overcrowded refugee settlements with restricted connectivity and livelihood rights",
+        "Climate-driven loss of coastal farmland threatening smallholder survival"
+      ],
+      "crisisSummary": "Sea-level rise, cyclone surges, and freshwater salinization threatening millions of coastal farming families.",
+      "logosHelp": [
+        "Offline cyclone early-warning mesh and shelter capacity tracking.",
+        "Community rainwater-harvesting and salt-tolerant crop logs.",
+        "Local-first coastal resilience maker blueprints."
+      ],
+      "seedRecords": [
+        { "code": "BD-CYC-01", "sector": "Climate Safety", "title": "Sundarbans Cyclone Shelter Capacity Mesh", "status": "SEED", "detail": "Offline shelter headcount, storm-surge alerts, and boat-evacuation routing." },
+        { "code": "BD-H2O-02", "sector": "Water & Crops", "title": "Rainwater Harvesting & Salt-Tolerant Seed Log", "status": "SEED", "detail": "Community-owned pond-sand-filter maintenance and saline-resistant rice stewardship." }
+      ]
+    }
+  ]
+}

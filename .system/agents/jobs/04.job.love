@@ -1,0 +1,58 @@
+@Namepace[logos-os:web:system:agent:jobs]
+
+
+[#! step
+ [:kind ::procedure]
+ [:intent <::info Logical Unit of Work for Job Metaprograms and Spatiotemporal Trajectories, logged and verified.>]
+ [:input ::anything]]
+@::result :: @execute[#[:input]]
+
+[#@ job
+ [:kind ::construct]
+ [:parameters [:intent :goal :status :targets]]
+ [:intent <::info Intentful Goal against targets for desired outcome. >]]
+@::finally :: [#job:finally [:intent <::info Final step in sequence.>]]
+
+[#job 04 update:views
+ [:intent <::prompt JOB to update views for logos-os:web project according to spec herein.>]
+ [:goal <::prompt UPDATE website views for logos-os for mobile and operator configuration, correcting small mistakes and refactrng dead patterns out.>]
+ [:status ::done]
+ [:date <::date 13-11-2026>]
+ [:targets [code <::path /home/arepo/Documents/SOFTWARE/LOGOS-OS/web/source/code>]]]
+
+@::steps ::List[Step] :: [
+    @step:finally[conclude [
+        :action <::prompt Successfully verified and completed all steps: styled hero lightmode typography with glow and larger description, made storyboard viewport container full height (100dvh/screen) with utilities cleanly extracted to controllers/utils/story.ts, redesigned account profile dropdown under language-switcher in mobile sidebar, vendored lightweight TypeScript validation and EDN parser, implemented global /lib module, converted all JSON/YAML data to .edn, eliminated hardcoded data globally, and brought all .toml confs into idiomatic table/datatable structure without dangling variables. Verified with zero errors on astro check and production build. >
+    ]]
+    @step[mobile:hero [
+        :action <::prompt STYLE lightmode text to be light in lightmode as well as dark please, to ensure its legibility using appropiate
+                                         simple tailwind and ensuring global css does not prevent this.  same as description text underneath, but make it slightly bigger
+                                         slight text shadow glow for legibility.>]]
+    @step[mobile:storyboard [
+        :action <::prompt STYLE storyboard container to be full viewport height on all browser and devices. It should be fixed on scroll 100%
+                                                in and feel smooth going through the slides (cleanup code export to utilies all possible). >]]
+    @step[mobile:sidebar [
+        :action <::prompt REDESIGN  account dropdown menu UNDER language-switcher sub-component instead >].
+    @step[data [
+        :action <::prompt FACTOR OUT ALL data hardcoded and embed into application /data modules as .edn, always, globally. 
+                           CONVERT ALL json data to edn perfectly, infering types as they load in to keep the loader data-agnostic, use a small
+                           typescript types exportable validation library, load into vendors/ then impl globally in /lib module, then apply to the entire
+                           application tree.There should be no hardcoded values what so ever>
+    ]]
+    @step[confs [
+        :action <::prompt DISTINCT FROM DATA, confs are to be in pure idiomatic .toml files.>
+    ]]
+
+]
+
+@::rules ::List[Rule] :: [
+    :never [
+      :confs:dangling-vars <::prompt AVOID making top-level variable declarations without a dattable or object, no dangling key vals.>
+    ]
+
+    :always [
+        :confs:style <::prompt use idiomatic toml file convention to represent different data and their soucrces appropiately, objects with singleton proeprties
+                                for single constructs are objects, and lists of data of the same shape are datatables. inline maps and vectors are encouraged
+                                where appropiate.>
+    ]
+]

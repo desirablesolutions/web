@@ -1,0 +1,1845 @@
+{
+  "assets": {
+    "asset": [
+      {
+        "name": "logo",
+        "tags": [
+          "brand",
+          "vector",
+          "static"
+        ],
+        "src": "/assets/logos.svg"
+      },
+      {
+        "name": "logo-animated",
+        "tags": [
+          "brand",
+          "vector",
+          "animated"
+        ],
+        "src": "/assets/logos.animated.svg"
+      },
+      {
+        "name": "logo-light-animated",
+        "tags": [
+          "brand",
+          "vector",
+          "animated"
+        ],
+        "src": "/assets/logos.light.animated.svg"
+      },
+      {
+        "name": "logo-2x",
+        "tags": [
+          "brand",
+          "raster"
+        ],
+        "src": "/assets/logos.2x.png"
+      },
+      {
+        "name": "logo-raster",
+        "tags": [
+          "brand",
+          "raster"
+        ],
+        "src": "/assets/logos.png"
+      },
+      {
+        "name": "hero",
+        "tags": [
+          "media"
+        ],
+        "src": "/assets/hero.png"
+      },
+      {
+        "name": "banner",
+        "tags": [
+          "media"
+        ],
+        "src": "/assets/banner.png"
+      },
+      {
+        "name": "pricing",
+        "tags": [
+          "media"
+        ],
+        "src": "/assets/pricing.png"
+      },
+      {
+        "name": "testimonies",
+        "tags": [
+          "media"
+        ],
+        "src": "/assets/testimonies.png"
+      },
+      {
+        "name": "media-1",
+        "tags": [
+          "media"
+        ],
+        "src": "/assets/media-1.png"
+      },
+      {
+        "name": "media-2",
+        "tags": [
+          "media"
+        ],
+        "src": "/assets/media-2.png"
+      },
+      {
+        "name": "milky-way",
+        "tags": [
+          "media",
+          "backdrop"
+        ],
+        "src": "/assets/milky-way-galaxy.webp"
+      },
+      {
+        "name": "og-cover",
+        "tags": [
+          "media",
+          "social"
+        ],
+        "src": "/assets/ytcover.png"
+      },
+      {
+        "name": "orb-wireframe",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/orb-wireframe.svg"
+      },
+      {
+        "name": "nebula-3",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/3.svg"
+      },
+      {
+        "name": "nebula-4",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/4.opt.svg"
+      },
+      {
+        "name": "nebula-5",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/5.opt.svg"
+      },
+      {
+        "name": "nebula-6",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/6.opt.svg"
+      },
+      {
+        "name": "nebula-7",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/7.opt.svg"
+      },
+      {
+        "name": "nebula-8",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/8.opt.svg"
+      },
+      {
+        "name": "nebula-9",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/9.opt.svg"
+      },
+      {
+        "name": "nebula-10",
+        "tags": [
+          "vector",
+          "nebula"
+        ],
+        "src": "/assets/vectors/10.opt.svg"
+      },
+      {
+        "name": "chopin",
+        "tags": [
+          "sound",
+          "music"
+        ],
+        "src": "/assets/sounds/chopin-9.wav"
+      },
+      {
+        "name": "cursor",
+        "tags": [
+          "cursor"
+        ],
+        "src": "/assets/cursor-triquetra.svg"
+      },
+      {
+        "name": "cursor-pointer",
+        "tags": [
+          "cursor"
+        ],
+        "src": "/assets/cursor-triquetra-pointer.svg"
+      },
+      {
+        "name": "cinzel-regular",
+        "tags": [
+          "font"
+        ],
+        "src": "/fonts/CinzelDecorative-Regular.ttf"
+      },
+      {
+        "name": "cinzel-bold",
+        "tags": [
+          "font"
+        ],
+        "src": "/fonts/CinzelDecorative-Bold.ttf"
+      },
+      {
+        "name": "lathusca",
+        "tags": [
+          "font"
+        ],
+        "src": "/fonts/AwesomelathuscaRegular.woff"
+      },
+      {
+        "name": "atkinson-regular",
+        "tags": [
+          "font"
+        ],
+        "src": "/fonts/atkinson-regular.woff"
+      },
+      {
+        "name": "atkinson-bold",
+        "tags": [
+          "font"
+        ],
+        "src": "/fonts/atkinson-bold.woff"
+      }
+    ],
+    "frame": {
+      "pattern": "/images/orion-frames/frame_{index}.jpg"
+    }
+  },
+  "audio": {
+    "autoplay": {
+      "rootMarginPx": 200,
+      "fadeInMs": 1500,
+      "fadeOutMs": 1900,
+      "volume": 0.8,
+      "unlockEvents": [
+        "pointerdown",
+        "keydown",
+        "touchend"
+      ]
+    }
+  },
+  "banner": {
+    "banner": {
+      "ariaLabel": "GoFundMe",
+      "desktopPrefix": "GoFundMe",
+      "desktopMessage": "Support AREPO forge a better phaneron.",
+      "mobileMessage": "My GoFundMe....",
+      "ctaMobileLabel": "Support Me",
+      "ctaDesktopLabel": "Support AREPO",
+      "dismissLabel": "Close Banner",
+      "questions": [
+        "What is peace?",
+        "Where is meaning?",
+        "What is love?"
+      ]
+    }
+  },
+  "favicons": {
+    "favicons": {
+      "ico": "/favicons/favicon.ico",
+      "svg": "/favicons/favicon.svg",
+      "png16": "/favicons/favicon-16x16.png",
+      "png32": "/favicons/favicon-32x32.png",
+      "appleTouchIcon": "/favicons/apple-touch-icon.png",
+      "androidChrome192": "/favicons/android-chrome-192x192.png",
+      "androidChrome512": "/favicons/android-chrome-512x512.png",
+      "mstile150": "/favicons/mstile-150x150.png",
+      "browserXml": "/favicons/browserconfig.xml",
+      "manifest": "/favicons/site.webmanifest",
+      "tileColor": "#020617",
+      "tileImage": "/favicons/mstile-150x150.png",
+      "themeColorLight": "#f0f9ff",
+      "themeColorDark": "#020617",
+      "maskIconColor": "#06b6d4"
+    },
+    "links": [
+      {
+        "rel": "icon",
+        "type": "image/svg+xml",
+        "href": "/favicons/favicon.svg"
+      },
+      {
+        "rel": "alternate icon",
+        "type": "image/x-icon",
+        "href": "/favicons/favicon.ico"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "sizes": "16x16",
+        "href": "/favicons/favicon-16x16.png"
+      },
+      {
+        "rel": "icon",
+        "type": "image/png",
+        "sizes": "32x32",
+        "href": "/favicons/favicon-32x32.png"
+      },
+      {
+        "rel": "apple-touch-icon",
+        "sizes": "180x180",
+        "href": "/favicons/apple-touch-icon.png"
+      },
+      {
+        "rel": "mask-icon",
+        "href": "/favicons/favicon.svg",
+        "color": "#06b6d4"
+      },
+      {
+        "rel": "manifest",
+        "href": "/favicons/site.webmanifest"
+      }
+    ],
+    "meta": [
+      {
+        "name": "theme-color",
+        "content": "#f0f9ff",
+        "media": "(prefers-color-scheme: light)"
+      },
+      {
+        "name": "theme-color",
+        "content": "#020617",
+        "media": "(prefers-color-scheme: dark)"
+      },
+      {
+        "name": "msapplication-TileColor",
+        "content": "#020617"
+      },
+      {
+        "name": "msapplication-TileImage",
+        "content": "/favicons/mstile-150x150.png"
+      },
+      {
+        "name": "msapplication-config",
+        "content": "/favicons/browserconfig.xml"
+      }
+    ]
+  },
+  "footer": {
+    "brand": {
+      "name": "L.O.G.O.S",
+      "description": "THE LOGIONTIC GROWTH AND OBSERVATION SYNTHOME - AN OPERATING SYSTEM FOR HUMAN LIFE.",
+      "watermarkText": "L.O.G.O.S"
+    },
+    "downloads": [
+      {
+        "id": "linux",
+        "label": "LINUX",
+        "alertMessage": "LOGOS Linux: AppImage, Flatpak, and Debian tarballs available for sovereign deployment."
+      },
+      {
+        "id": "windows",
+        "label": "WINDOWS",
+        "alertMessage": "LOGOS Windows: MSIX and standalone x64 binaries ready for installation."
+      },
+      {
+        "id": "mac",
+        "label": "MAC",
+        "alertMessage": "LOGOS macOS: Universal binary (Apple Silicon & Intel) signed for macOS 13+."
+      },
+      {
+        "id": "web",
+        "label": "WEB",
+        "alertMessage": "LOGOS Web: Launching sovereign browser client at logos.whoisarepo.space."
+      },
+      {
+        "id": "iot",
+        "label": "IoT",
+        "alertMessage": "LOGOS IoT: Headless ARM/RISC-V telemetry daemon for edge sensor mesh nodes."
+      },
+      {
+        "id": "ios",
+        "label": "iOS",
+        "alertMessage": "LOGOS iOS: TestFlight build for sovereign mobile cognition."
+      },
+      {
+        "id": "android",
+        "label": "ANDROID",
+        "alertMessage": "LOGOS Android: Sovereign APK available in releases."
+      },
+      {
+        "id": "SERVER",
+        "label": "SERVER",
+        "alertMessage": "LOGOS Server: Sovereign APK available in releases."
+      }
+    ],
+    "columns": [
+      {
+        "title": "SYSTEM",
+        "links": [
+          {
+            "label": "App",
+            "href": "https://logos.whoisarepo.space",
+            "isExternal": true,
+            "isSpecial": true
+          },
+          {
+            "label": "Architecture",
+            "href": "/architecture"
+          },
+          {
+            "label": "Economy",
+            "href": "/economy"
+          },
+          {
+            "label": "Updates",
+            "href": "/updates"
+          },
+          {
+            "label": "Journal",
+            "href": "/journal"
+          },
+          {
+            "label": "Git",
+            "href": "/git"
+          }
+        ]
+      },
+      {
+        "title": "TREATISES",
+        "links": [
+          {
+            "label": "Manifesto",
+            "href": "/manifesto"
+          },
+          {
+            "label": "Kernel",
+            "href": "/architecture"
+          },
+          {
+            "label": "Value",
+            "href": "/economy"
+          },
+          {
+            "label": "Quotes",
+            "href": "/quotes"
+          }
+        ]
+      },
+      {
+        "title": "MISSION",
+        "links": [
+          {
+            "label": "About",
+            "href": "/about"
+          },
+          {
+            "label": "Updates",
+            "href": "/updates"
+          },
+          {
+            "label": "Theory",
+            "href": "/theory"
+          },
+          {
+            "label": "World",
+            "href": "/world"
+          },
+          {
+            "label": "Roles",
+            "href": "/roles"
+          }
+        ]
+      },
+      {
+        "title": "LEGAL",
+        "links": [
+          {
+            "label": "Privacy",
+            "href": "#privacy"
+          },
+          {
+            "label": "Terms",
+            "href": "#terms"
+          },
+          {
+            "label": "Sitemap",
+            "href": "/sitemap"
+          },
+          {
+            "label": "Impressum",
+            "href": "#impressum"
+          },
+          {
+            "label": "Security",
+            "href": "#security"
+          }
+        ]
+      }
+    ],
+    "legal": {
+      "copyright": "© 2026-3000 WHOISAREPO? ALL RIGHTS RESERVED."
+    },
+    "styles": {
+      "container": "relative pt-24 pb-12 overflow-hidden z-20 border-t border-cyan-500/20 backdrop-blur-2xl bg-slate-950/35 light:bg-white/40 shadow-[0_-8px_32px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.08)] transition-all duration-300",
+      "gradientBackdrop": "absolute inset-0 bg-gradient-to-t from-slate-950/40 via-slate-950/20 to-transparent light:from-white/[0.85] light:via-white/[0.45] pointer-events-none",
+      "glowEffect": "absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-64 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.10),transparent_70%)] pointer-events-none rounded-full",
+      "watermarkContainer": "relative mt-16 text-center select-none flex items-center justify-center py-6 sm:py-10"
+    }
+  },
+  "hero": {
+    "chip": {
+      "label": "MACH-0+v0.0.1"
+    },
+    "headline": {
+      "words": [
+        "LOGIONTIC",
+        "GROWTH",
+        "AND",
+        "OBSERVATION",
+        "SYNTHOME."
+      ],
+      "gradientWord": "OBSERVATION",
+      "underlineWord": "SYNTHOME"
+    },
+    "subtitle": {
+      "body": "An Operating System for your mind's information, your heart's desires, & your soul's family - for all humankind."
+    },
+    "cta": {
+      "primary": {
+        "label": "Try LOGOS",
+        "href": "https://logos.whoisarepo.space"
+      },
+      "secondary": {
+        "label": "Learn More",
+        "href": "/about",
+        "icon": "graduation-cap"
+      }
+    },
+    "question": {
+      "lead": "WHO ARE",
+      "accent": "YOU?",
+      "body": "The sovereign cognitive architecture for the post-information era.",
+      "quote": "\"We built the universe in a browser because a single life means the world to us.\""
+    },
+    "metrics": [
+      {
+        "key": "totalDownloads",
+        "label": "Total Downloads",
+        "glyph": "↓",
+        "tone": "text-cyan-400",
+        "value": "15"
+      },
+      {
+        "key": "synapticPulses",
+        "label": "Weekly Visitors",
+        "glyph": "⏱",
+        "tone": "text-amber-400",
+        "value": "2,840,119,500"
+      },
+      {
+        "key": "githubStars",
+        "label": "Stars",
+        "glyph": "★",
+        "tone": "text-rose-400",
+        "value": "126,933"
+      }
+    ],
+    "proof": {
+      "items": [
+        "Soverign",
+        "Secure",
+        "Sexy"
+      ]
+    }
+  },
+  "i18n": {
+    "i18n": {
+      "default": "en",
+      "storageKey": "logos-locale",
+      "buttonTitle": "Language",
+      "menuTitle": "Language"
+    },
+    "languages": [
+      {
+        "code": "en",
+        "label": "English"
+      },
+      {
+        "code": "fr",
+        "label": "Français"
+      },
+      {
+        "code": "es",
+        "label": "Español"
+      },
+      {
+        "code": "ht",
+        "label": "Kreyòl"
+      },
+      {
+        "code": "pt",
+        "label": "Português"
+      },
+      {
+        "code": "uk",
+        "label": "Українська"
+      },
+      {
+        "code": "ar",
+        "label": "عربي"
+      }
+    ]
+  },
+  "header": {
+    "brand": {
+      "name": "LOGOS",
+      "badge": "OS",
+      "title": "L.O.G.O.S O.S",
+      "homeLabel": "L.O.G.O.S O.S Home",
+      "logoAlt": "LOGOS Sacred Geometry Triquetra"
+    },
+    "app": {
+      "label": "LOGOS",
+      "href": "https://logos.whoisarepo.space",
+      "title": "Open App"
+    },
+    "secondaryLinks": [
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Quotes",
+        "href": "/quotes"
+      },
+      {
+        "label": "Git",
+        "href": "/git"
+      }
+    ],
+    "status": {
+      "subTitle": "MACH-0",
+      "statusText": "ACTIVATED",
+      "versionText": "v0.0.1"
+    },
+    "styles": {
+      "outerWrapper": "sticky z-header inset-x-0 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-300",
+      "innerPill": "pointer-events-auto w-full sm:w-fit sm:max-w-full rounded-full surface backdrop-blur-2xl border border-cyan-500/30 shadow-[0_12px_40px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.15)] transition-all duration-300",
+      "pillHeight": "h-14 sm:h-16"
+    },
+    "labels": {
+      "themeToggle": "Toggle Theme Mode",
+      "themeToLight": "Switch to Light Mode",
+      "themeToDark": "Switch to Dark Mode",
+      "audioToggle": "Toggle Ambient Audio",
+      "audioInit": "Initialize Ambient Audio",
+      "audioMute": "Mute Ambient Audio",
+      "audioUnmute": "Unmute Ambient Audio",
+      "openMenu": "Open navigation menu"
+    }
+  },
+  "pricing": {
+    "header": {
+      "badge": "TIERS OF SUPPORT",
+      "subtitle": "From free open-core access to autonomous multi-agent production mesh."
+    },
+    "title": {
+      "lead": "Support",
+      "accent": "Tiers"
+    },
+    "billing": {
+      "monthly": "MONTHLY",
+      "annual": "ANNUAL",
+      "annualBadge": "-50% REDUCED",
+      "annualNote": "billed annually"
+    },
+    "card": {
+      "tierLabel": "Tier",
+      "capabilities": "CORE CAPABILITIES",
+      "perMonth": "/ mo",
+      "joinTemplate": "Join {index}: {name}"
+    },
+    "membership": {
+      "baseUrl": "https://whoisarepo.space/membership"
+    }
+  },
+  "accountProfile": {
+    "app": {
+      "version": "v0.0.4"
+    },
+    "member": {
+      "name": "Visitior",
+      "handle": "@username",
+      "plan": "Visit Tiers",
+      "tier": "none",
+      "statusLabel": "Visitor",
+      "online": true
+    },
+    "labels": {
+      "signIn": "Sign in",
+      "profile": "Profile & membership",
+      "plan": "Plan",
+      "memberStatus": "Member status",
+      "version": "Version",
+      "help": "Help"
+    },
+    "menu": {
+      "helpHref": "/support"
+    }
+  },
+  "routes": {
+    "layouts": {
+      "landing": {
+        "mainClass": "relative z-10 w-full overflow-x-clip"
+      },
+      "detail": {
+        "mainClass": "relative z-10 w-full overflow-x-clip pt-4 sm:pt-8 pb-20"
+      }
+    },
+    "routes": [
+      {
+        "id": "home",
+        "path": "/",
+        "layout": "landing",
+        "ambient": true,
+        "schemaType": "SoftwareApplication",
+        "title": "LOGOS Operating System",
+        "description": "Logiontic Growth and Observations Synthom. The sovereign neuro-symbolic cognitive architecture and celestial micro-universe. Coded from pure love to preserve the life of the architect.",
+        "screens": [
+          "hero",
+          "story",
+          "features",
+          "pricing",
+          "testimonials",
+          "faq"
+        ],
+        "waypoints": [
+          {
+            "id": "hero",
+            "label": "Apex & Sovereign Synthome",
+            "shortLabel": "APEX",
+            "order": "01"
+          },
+          {
+            "id": "story",
+            "label": "Orion's Belt Scroll Movie",
+            "shortLabel": "STORY",
+            "order": "02"
+          },
+          {
+            "id": "features",
+            "label": "Cybernetic Cognition Matrix",
+            "shortLabel": "FEAT",
+            "order": "03"
+          },
+          {
+            "id": "pricing",
+            "label": "Sator Calibration Tiers",
+            "shortLabel": "TIERS",
+            "order": "04"
+          },
+          {
+            "id": "testimonials",
+            "label": "Foundations of Peace",
+            "shortLabel": "PEACE",
+            "order": "05"
+          },
+          {
+            "id": "faq",
+            "label": "Diagnostics & FAQ",
+            "shortLabel": "FAQ",
+            "order": "06"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "07"
+          }
+        ]
+      },
+      {
+        "id": "about",
+        "path": "/about",
+        "name": "about",
+        "layout": "detail",
+        "schemaType": "AboutPage",
+        "title": "About the Architect & LOGOS-OS // A Sovereign Micro-Universe",
+        "description": "The genesis of LOGOS-OS Mach 1: An independent cognitive research operating system crafted by an architect confronting critical health decline, re-anchoring technology to human life.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Origin & Genesis",
+            "shortLabel": "ORIG",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ],
+        "nav": {
+          "label": "ABOUT",
+          "short": "ABT",
+          "order": 0,
+          "icon": "compass"
+        }
+      },
+      {
+        "id": "architecture",
+        "path": "/architecture",
+        "name": "architecture",
+        "layout": "detail",
+        "schemaType": "SoftwareApplication",
+        "title": "Cognitive Kernel & The Arquilian Manifold // LOGOS-OS",
+        "description": "Technical and ontological specifications of LOGOS-OS Mach 1. Discover the 3-tier cybernetic loop: semantic perception, teleological reasoning, and sovereign actuation.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Cognitive Kernel & Manifold",
+            "shortLabel": "KERN",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ],
+        "nav": {
+          "label": "ARCHITECTURE",
+          "short": "ARCH",
+          "order": 1,
+          "icon": "layers"
+        }
+      },
+      {
+        "id": "economy",
+        "path": "/economy",
+        "name": "economy",
+        "layout": "detail",
+        "schemaType": "SoftwareApplication",
+        "title": "The Teleological Economy: Value Re-Anchored to Life // LOGOS-OS",
+        "description": "Liberating human consciousness from algorithmic dopamine extraction. Explore the three-pillar economic architecture, calculate reclaimed time-capital, and discover sovereign access tiers.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Teleological Economy",
+            "shortLabel": "ECON",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ],
+        "nav": {
+          "label": "ECONOMY",
+          "short": "ECON",
+          "order": 2,
+          "icon": "coins"
+        }
+      },
+      {
+        "id": "updates",
+        "path": "/updates",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Updates & Kernel Changelog // LOGOS-OS Mach 1",
+        "description": "Latest telemetry, kernel architecture dispatches, and evolutionary updates on the LOGOS-OS living system.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Living Updates Timeline",
+            "shortLabel": "UPDT",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ],
+        "nav": {
+          "label": "UPDATES",
+          "short": "UPDT",
+          "order": 3,
+          "icon": "satellite"
+        }
+      },
+      {
+        "id": "manifesto",
+        "path": "/manifesto",
+        "name": "manifesto",
+        "layout": "detail",
+        "schemaType": "CreativeWork",
+        "title": "The Teleological Manifesto: Why a Micro-Universe Was Coded to Save a Life // LOGOS-OS",
+        "description": "The foundational treatise of LOGOS-OS Mach 1. The pathology of algorithmic dopamine extraction, the four invariant axioms of sovereign cognition, and the sacred covenant of human preservation.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Teleological Manifesto",
+            "shortLabel": "MANI",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ],
+        "nav": {
+          "label": "MANIFESTO",
+          "short": "MANI",
+          "order": 4,
+          "icon": "scroll"
+        }
+      },
+      {
+        "id": "journal",
+        "path": "/journal",
+        "name": "journal",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Journal // Field Notes from the Kernel // LOGOS-OS",
+        "description": "Field notes from the LOGOS kernel: architecture, semiotic theory, teleological navigation, semantic archival, and the reasoning behind the observables.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Transmissions & Field Notes",
+            "shortLabel": "JRNL",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ],
+        "nav": {
+          "label": "JOURNAL",
+          "short": "JRNL",
+          "order": 5,
+          "icon": "book"
+        }
+      },
+      {
+        "id": "account",
+        "path": "/account",
+        "name": "account",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Account Dashboard // LOGOS-OS",
+        "description": "Sovereign account dashboard: patronage plan, live node status, kernel build telemetry, and support.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Account Dashboard",
+            "shortLabel": "ACCT",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "account-plan",
+        "path": "/account/plan",
+        "name": "account",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Plan & Patronage // Account // LOGOS-OS",
+        "description": "Manage your LOGOS-OS sovereign patronage plan and runtime entitlements.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Plan & Patronage",
+            "shortLabel": "PLAN",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "account-status",
+        "path": "/account/status",
+        "name": "account",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Member Status // Account // LOGOS-OS",
+        "description": "Live node telemetry, Trust XP, economic residual, and Hopf coherence status.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Member Status",
+            "shortLabel": "STAT",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "account-version",
+        "path": "/account/version",
+        "name": "account",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Kernel Version // Account // LOGOS-OS",
+        "description": "Kernel runtime version and compiled app.edn SHA-256 provenance.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Kernel Version",
+            "shortLabel": "VER",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "account-help",
+        "path": "/account/help",
+        "name": "account",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Help & Support // Account // LOGOS-OS",
+        "description": "Documentation, manifesto, updates timeline, and community support channels.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Help & Support",
+            "shortLabel": "HELP",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "quotes",
+        "path": "/quotes",
+        "name": "quotes",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Quotes & Intellectual Lineage // LOGOS-OS",
+        "description": "Inspirational quotations from R.J. Rummel, Norbert Wiener, Stafford Beer, Johan Galtung, Heinz von Foerster, Hannah Arendt, and Charlie Chaplin on peace, freedom, and human rights.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Voices of Peace & Freedom",
+            "shortLabel": "QUOT",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "git",
+        "path": "/git",
+        "name": "git",
+        "layout": "detail",
+        "schemaType": "SoftwareSourceCode",
+        "title": "Git Audit Explorer // logos-os // LOGOS-OS",
+        "description": "Read-only public audit mirror of the logos-os organization repositories: web, logos-core, love-lang, foremerge, and conf-lib.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "logos-os Repository Audit",
+            "shortLabel": "GIT",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "git-org",
+        "path": "/git/org",
+        "name": "git",
+        "layout": "detail",
+        "schemaType": "Organization",
+        "title": "logos-os Organization // Public Audit Repositories // LOGOS-OS",
+        "description": "Centered organization profile for logos-os: browse web, logos-core, love-lang, foremerge, and conf-lib read-only public audit repositories.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "logos-os Org Profile",
+            "shortLabel": "ORG",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "theory",
+        "path": "/theory",
+        "name": "theory",
+        "layout": "detail",
+        "schemaType": "CollectionPage",
+        "title": "Theory Compendium // Cybernetics, Information, Loops & Relationship // LOGOS-OS",
+        "description": "A research compendium of Gregory Bateson's cybernetics, 12 grandparents of information theory, loops, systems, and human relationship, plus 3 pioneering Haitian contributors.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Theory Research Compendium",
+            "shortLabel": "THRY",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "world",
+        "path": "/world",
+        "name": "world",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "World Crisis & Sovereign Relief Heatmap // LOGOS-OS",
+        "description": "Interactive full-viewport bitmap world heatmap of global resource crises and human rights violations — featuring Haiti as the flagship example of neighborhood watch, anti-gang resilience, and community infrastructure makers.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "World Crisis Heatmap",
+            "shortLabel": "WRLD",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "roles",
+        "path": "/roles",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "CollectionPage",
+        "title": "Roles & Real-World Use Cases // LOGOS-OS",
+        "description": "Explore how LOGOS-OS supports all 12 human sectors — from humanitarian aid and farmers to elders, musicians, clinicians, and everyday workers.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "All 12 Human Sectors",
+            "shortLabel": "ROLE",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "roles-education",
+        "path": "/roles/education",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Students & Lifelong Learners // Roles // LOGOS-OS",
+        "description": "Quiet, ad-free study graphs and permanent offline personal knowledge."
+      },
+      {
+        "id": "roles-healthcare",
+        "path": "/roles/healthcare",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Nurses, Doctors & Humanitarian Medics // Roles // LOGOS-OS",
+        "description": "Calm shift handoffs, offline clinical checklists, and humanitarian triage."
+      },
+      {
+        "id": "roles-agriculture",
+        "path": "/roles/agriculture",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Farmers & Land Stewards // Roles // LOGOS-OS",
+        "description": "Offline field logs, seed banks, and cooperative harvest planning."
+      },
+      {
+        "id": "roles-service",
+        "path": "/roles/service",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Service, Kitchen & Hospitality Workers // Roles // LOGOS-OS",
+        "description": "Clear shift schedules, calm checklists, and protected off-the-clock life."
+      },
+      {
+        "id": "roles-media",
+        "path": "/roles/media",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Journalists, Witness & Storytellers // Roles // LOGOS-OS",
+        "description": "Encrypted notebooks, verifiable source trails, and censorship-resistant archives."
+      },
+      {
+        "id": "roles-civic",
+        "path": "/roles/civic",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Humanitarian Aid & Community Organizers // Roles // LOGOS-OS",
+        "description": "Transparent mutual-aid ledgers, neighborhood watch, and democratic coordination."
+      },
+      {
+        "id": "roles-commerce",
+        "path": "/roles/commerce",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Shopkeepers, Freelancers & Co-op Founders // Roles // LOGOS-OS",
+        "description": "Zero-rent business tools you own outright with no endless SaaS tolls."
+      },
+      {
+        "id": "roles-care",
+        "path": "/roles/care",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Parents, Elders & Family Caregivers // Roles // LOGOS-OS",
+        "description": "Simple medication reminders, shared family schedules, and private memory vaults."
+      },
+      {
+        "id": "roles-trades",
+        "path": "/roles/trades",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Mechanics, Builders & Infra Makers // Roles // LOGOS-OS",
+        "description": "Offline repair manuals, micro-grid blueprints, and deterministic engineering specs."
+      },
+      {
+        "id": "roles-transport",
+        "path": "/roles/transport",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Drivers, Couriers & Supply Runners // Roles // LOGOS-OS",
+        "description": "Lightweight route logs, safe-corridor checks, and low-battery dispatch."
+      },
+      {
+        "id": "roles-arts",
+        "path": "/roles/arts",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Musicians, Writers & Cultural Makers // Roles // LOGOS-OS",
+        "description": "Protected studio flow, living creative archives, and direct community patronage."
+      },
+      {
+        "id": "roles-everyone",
+        "path": "/roles/everyone",
+        "name": "roles",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Retirees, Migrants & Every Neighbor // Roles // LOGOS-OS",
+        "description": "No border, no status, no fee required — a free international cognitive safety net."
+      },
+      {
+        "id": "sitemap",
+        "path": "/sitemap",
+        "name": "sitemap",
+        "layout": "detail",
+        "schemaType": "WebPage",
+        "title": "Sitemap // Complete Route Index // LOGOS-OS",
+        "description": "Complete directory of all registered routes, treatises, role use cases, public audit repos, and XML feeds on LOGOS-OS.",
+        "waypoints": [
+          {
+            "id": "main-content",
+            "label": "Complete Route Index",
+            "shortLabel": "SMAP",
+            "order": "01"
+          },
+          {
+            "id": "footer",
+            "label": "Operating Synthome & Terminal",
+            "shortLabel": "TERM",
+            "order": "02"
+          }
+        ]
+      },
+      {
+        "id": "updates-conf-lib-v1",
+        "path": "/updates/conf-lib-v1",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "TechArticle",
+        "title": "v0.4.0 · Isolated @logos-os/conf Library & Single-Bundle app.edn Boot // Updates // LOGOS-OS",
+        "description": "Extracted a standalone MVC configuration library with ViewConfIR and compile-time SHA-256 bundle validation."
+      },
+      {
+        "id": "updates-web-ui-routing-registry",
+        "path": "/updates/web-ui-routing-registry",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "TechArticle",
+        "title": "v0.3.8 · Registry-Driven Astro Routing & Theme-Aware Glass Chrome // Updates // LOGOS-OS",
+        "description": "Unified all site routes under routeRegistry and upgraded header, footer, and journal surfaces."
+      },
+      {
+        "id": "updates-love-metalanguage-spec",
+        "path": "/updates/love-metalanguage-spec",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "TechArticle",
+        "title": "v0.3.2 · Bracket-Only RPN Lisp & .love Metaprogram Spec Subsystem // Updates // LOGOS-OS",
+        "description": "Formalized the L.O.V.E declarative schema and bracket-only RPN Lisp grammar."
+      },
+      {
+        "id": "updates-foremerge-swarm-mesh",
+        "path": "/updates/foremerge-swarm-mesh",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "TechArticle",
+        "title": "v0.3.0 · Local-First Semantic Coordination & ChangeSet Verification // Updates // LOGOS-OS",
+        "description": "Deterministic multi-agent intent publishing, semantic scope claiming, and zero-conflict ChangeSet reconciliation."
+      },
+      {
+        "id": "updates-kernel-mach1-runtime",
+        "path": "/updates/kernel-mach1-runtime",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "TechArticle",
+        "title": "v0.2.5 · Mach 1 Neuro-Symbolic Kernel & Peirce Triadic Grounding // Updates // LOGOS-OS",
+        "description": "Core perception-reasoning-actuation cybernetic loop grounding raw sensory streams into verifiable semantic observables."
+      },
+      {
+        "id": "updates-sovereign-desktop-alpha",
+        "path": "/updates/sovereign-desktop-alpha",
+        "name": "updates",
+        "layout": "detail",
+        "schemaType": "TechArticle",
+        "title": "v0.5.0 · Sovereign Desktop & Mobile Alpha Binaries // Updates // LOGOS-OS",
+        "description": "Planned local-first alpha packages for Linux, macOS, Windows, and mobile edge nodes."
+      }
+    ]
+  },
+  "sections": {
+    "features": {
+      "badge": "LINEAR FEEDBACK LOOP",
+      "titleLead": "Perceive → Reason →",
+      "titleAccent": "Act",
+      "subtitle": "A linear cybernetic feedback loop that restores perception and trust—rewarding verified stewardship with XP and higher-order production rules calibrated to economic residual and future potential.",
+      "useCasesBadge": "INTERNATIONAL COGNITIVE SAFETY NET",
+      "useCasesTitleLead": "Built For",
+      "useCasesTitleAccent": "Every Human Mind",
+      "useCasesSubtitle": "No one left behind. Whether you study, heal, farm, drive, parent, create, or are finding your footing — LOGOS is your calm, private safety net for everyday thinking."
+    },
+    "leaders": {
+      "badge": "REASONING ALLIANCE",
+      "titleLead": "Powering Tomorrow’s",
+      "titleAccent": "Cognitive Leaders",
+      "subtitle": "Trusted by the world’s most visionary organizations to orchestrate collective intelligence at scale."
+    },
+    "testimonials": {
+      "badge": "INTELLECTUAL LINEAGE",
+      "titleLead": "Foundations of",
+      "titleAccent": "Peace & Freedom",
+      "subtitle": "Cyberneticists, conflict theorists, and sociologists on systemic conflict, sovereign cognition, and the architecture of human rights.",
+      "ctaLabel": "READ THE MANIFESTO",
+      "ctaHref": "/manifesto"
+    },
+    "starNaming": {
+      "badge": "STAR REGISTRY",
+      "titleLead": "Ignite Your Star",
+      "titleAccent": "In Orion",
+      "subtitle": "Every supporter permanently ignites a living coordinate inside the 3D Arquilian Galaxy. Leave your imprint on this universe.",
+      "submitLabel": "IGNITE MY STAR IN THE ARQUILIAN ORB",
+      "pledgeAmounts": [
+        "25",
+        "50",
+        "100",
+        "250"
+      ]
+    },
+    "faq": {
+      "badge": "INQUIRIES",
+      "titleLead": "Frequently",
+      "titleAccent": "Asked",
+      "titleTail": "Questions",
+      "searchPlaceholder": "Search topics..."
+    }
+  },
+  "seo": {
+    "seo": {
+      "defaultTitle": "LOGOS-OS | Logiontic Growth and Observations Synthome",
+      "defaultDescription": "Logiontic Growth and Observations Synthome. Coded from pure love to preserve the life of the architect.",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      "viewport": "width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=5",
+      "formatDetection": "telephone=no",
+      "colorScheme": "light dark"
+    },
+    "openGraph": {
+      "siteName": "LOGOS-OS",
+      "defaultType": "website",
+      "locale": "en_US",
+      "imageWidth": 1200,
+      "imageHeight": 630,
+      "defaultAlt": "LOGOS-OS | Logiontic Growth and Observations Synthome"
+    },
+    "twitter": {
+      "card": "summary_large_image",
+      "site": "@logos_os",
+      "creator": "@logos_os",
+      "defaultAlt": "LOGOS-OS | Sacred Geometry Triquetra & Orion Galaxy"
+    },
+    "organization": {
+      "name": "WHOISAREPO?",
+      "url": "https://joinlogos.club",
+      "logo": "/assets/logos.2x.png",
+      "sameAs": [
+        "https://logos.whoisarepo.space",
+        "https://gofundme.com/f/helpwhoisarepo",
+        "https://github.com/logos-os",
+        "https://x.com/logos_os",
+        "https://youtube.com/@logos-os"
+      ]
+    },
+    "softwareApplication": {
+      "name": "LOGOS-OS",
+      "operatingSystem": "Cross-platform WebAssembly / WebGL / Linux / macOS / Windows",
+      "applicationCategory": "OperatingSystemApplication",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    },
+    "medicalCondition": {
+      "name": "Medical Emergency",
+      "therapy": "Dental, Therapy, Gastro",
+      "donationTarget": "https://gofundme.com/f/helpwhoisarepo",
+      "donationName": "HELP WHOISAREPO"
+    }
+  },
+  "site": {
+    "site": {
+      "name": "LOGOS-OS",
+      "shortName": "LOGOS-OS",
+      "title": "LOGOS-OS | Logiontic Growth and Observations Synthome",
+      "tagline": "Logiontic Growth and Observations Synthome",
+      "description": "Logiontic Growth and Observations Synthome. Coded from pure love to preserve the life of the architect.",
+      "url": "https://joinlogos.club",
+      "author": "AREPO",
+      "organization": "WHOISAREPO?",
+      "version": "MACH-0+v0.0.1",
+      "kernelArch": "LOGIONTIC",
+      "copyright": "© 2026 WHOISAREPO? ALL RIGHTS RESERVED."
+    },
+    "social": {
+      "twitter": "https://x.com/logos_os",
+      "twitterHandle": "@logos_os",
+      "github": "https://github.com/logos-os",
+      "discord": "https://discord.gg/logos-os",
+      "linkedin": "https://linkedin.com/company/logos-os",
+      "donation": "https://gofundme.com/f/helpwhoisarepo",
+      "sameAs": [
+        "https://logos.whoisarepo.space",
+        "https://gofundme.com/f/helpwhoisarepo",
+        "https://github.com/logos-os",
+        "https://x.com/logos_os",
+        "https://youtube.com/@logos-os"
+      ]
+    }
+  },
+  "story": {
+    "section": {
+      "id": "story",
+      "ariaLabel": "Who are you?",
+      "totalFrames": 47,
+      "frameDir": "/images/orion-frames",
+      "audio": "/assets/sounds/chopin-9.wav",
+      "scrollVh": 900
+    },
+    "controls": {
+      "audioTitle": "Toggle audio"
+    }
+  },
+  "transition": {
+    "transition": {
+      "cols": 7,
+      "rows": 7,
+      "durationMs": 444,
+      "label": "L.O.G.O.S",
+      "sublabel": "Compiling...",
+      "prefix": ""
+    },
+    "morphPaths": {
+      "initial": "M 0 0 L 100 0 L 100 100 Q 50 100 0 100 Z",
+      "mid": "M 0 0 L 100 0 L 100 72 Q 50 108 0 72 Z",
+      "final": "M 0 0 L 100 0 L 100 0 Q 50 0 0 0 Z"
+    },
+    "palette": {
+      "cells": [
+        "#a9abb6",
+        "#082f49",
+        "#0f172a",
+        "#b952d8d5",
+        "#042f2e"
+      ],
+      "stroke": "rgba(56,189,248,0.18)",
+      "strokeWidth": 0.05
+    },
+    "grid": {
+      "cellPadding": 0.18,
+      "staggerMax": 0.14,
+      "jitterModulus": 10,
+      "jitterScale": 0.06
+    },
+    "filter": {
+      "morphRadius": 2.5,
+      "turbulenceType": "fractalNoise",
+      "turbulenceFrequency": 0.08,
+      "turbulenceOctaves": 1,
+      "displacementScale": 10,
+      "xChannelSelector": "R",
+      "yChannelSelector": "G"
+    },
+    "motion": {
+      "pathDuration": 0.28,
+      "cellDuration": 0.18,
+      "badgeDuration": 0.22,
+      "exitFadeDuration": 0.14,
+      "navigateDelayMs": 230,
+      "pathEase": [
+        0.22,
+        1,
+        0.36,
+        1
+      ],
+      "cellEase": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "badgeEase": "easeOut"
+    },
+    "gradient": {
+      "from": "#020617",
+      "fromOpacity": 0.96,
+      "mid": "#083344",
+      "midOpacity": 0.92,
+      "to": "#020617",
+      "toOpacity": 0.96
+    }
+  },
+  "variables": {},
+  "watermark": {
+    "watermark": {
+      "assetSrc": "/assets/logos.svg",
+      "altText": "LOGOS Triquetra"
+    },
+    "sizes": {
+      "halo": "w-[800px] h-[800px] sm:w-[1100px] sm:h-[1100px]",
+      "ring": "w-[600px] h-[600px] sm:w-[850px] sm:h-[850px]",
+      "mark": "w-[340px] h-[340px] sm:w-[560px] sm:h-[560px] lg:w-[740px] lg:h-[740px]"
+    },
+    "styles": {
+      "container": "pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] select-none flex items-center justify-center transition-opacity duration-1000 will-change-transform",
+      "halo": "absolute rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.15),rgba(99,102,241,0.05)_45%,transparent_70%)]",
+      "ring": "absolute rounded-full border border-cyan-400/15 border-dashed opacity-40",
+      "mark": "relative opacity-25 dark:opacity-30 hover:opacity-45 transition-opacity duration-700",
+      "markFilter": "w-full h-full object-contain filter drop-shadow-[0_0_45px_rgba(56,189,248,0.7)] drop-shadow-[0_0_90px_rgba(99,102,241,0.4)]"
+    },
+    "animation": {
+      "rotationSpeed": 0.03,
+      "pulseSpeed": 0.0018,
+      "pulseAmplitude": 0.025,
+      "scrollDriftLimit": 0
+    }
+  },
+  "features": {
+    "coreFeatures": [
+      {
+        "id": "natural-language-command",
+        "title": "Natural Language Command",
+        "tagline": "Language as Power",
+        "description": "Control your entire digital environment with conversational fluency. 97% intent recognition accuracy across 40+ languages with sub-100ms response time.",
+        "metric": "97% ACCURACY • 40+ LANGUAGES • <100MS",
+        "iconName": "MessageSquareCode",
+        "category": "perceive"
+      },
+      {
+        "id": "unified-virtual-fabric",
+        "title": "Unified Virtual Fabric",
+        "tagline": "Unlimited Interoperable Nodes",
+        "description": "Weave an infinite set of apps into a single, intelligent tapestry. Bi-directional sync with zero data loss guarantee transforms fragmented workflows into unified cognition.",
+        "metric": "250+ INTEGRATIONS • ZERO DATA LOSS",
+        "iconName": "Layers",
+        "category": "perceive"
+      },
+      {
+        "id": "generative-observables",
+        "title": "Generative Observables",
+        "tagline": "Reflective Data Topology",
+        "description": "Every piece of information becomes a living, queryable entity. Process 10,000+ data points per second with context-aware intelligence and neuro-ontic indexing.",
+        "metric": "10,000+ OPS/SEC • CONTEXT-AWARE",
+        "iconName": "Eye",
+        "category": "perceive"
+      },
+      {
+        "id": "peirce-triadic-semiotics",
+        "title": "Peirce Triadic Semiotics",
+        "tagline": "Grounded Non-Hallucinatory Logic",
+        "description": "Resolves Signs into Objects and Interpretants using Charles Sanders Peirce triadic logic, guaranteeing formal symbolic grounding and eliminating LLM confabulation.",
+        "metric": "TRIADIC GROUNDING • ZERO CONFABULATION",
+        "iconName": "Cpu",
+        "category": "reason"
+      },
+      {
+        "id": "value-alignment-protocol",
+        "title": "Value Alignment Protocol",
+        "tagline": "Cryptographic Consensus",
+        "description": "Sync teams of any size in real-time with cryptographically verified consensus. 99.9% precision means your collective consciousness never suffers goal drift.",
+        "metric": "99.9% ALIGNMENT • P2P CONSENSUS",
+        "iconName": "ShieldCheck",
+        "category": "reason"
+      },
+      {
+        "id": "decentralized-synapse",
+        "title": "Decentralized Synapse Ledger",
+        "tagline": "Zero-Knowledge Cognitive Proofs",
+        "description": "Peer-to-peer federated synchronization of epistemic state changes using succinct zero-knowledge state transition proofs across sovereign edge nodes.",
+        "metric": "ZK STATE PROOFS • P2P EDGE FEDERATION",
+        "iconName": "Layers",
+        "category": "reason"
+      },
+      {
+        "id": "sovereign-micro-kernel",
+        "title": "Sovereign Local-First Micro-Kernel",
+        "tagline": "Zero-Trust Sandboxed WASM Runtime",
+        "description": "Deterministic state machine running directly in-browser and on-device via isolated WASM micro-runtimes with sub-1ms cold starts and cryptographic sandboxing.",
+        "metric": "<1MS COLD START • 100% LOCAL-FIRST",
+        "iconName": "Cpu",
+        "category": "act"
+      },
+      {
+        "id": "semantic-archival",
+        "title": "Semantic Archival & IPFS",
+        "tagline": "Perpetual State Memory",
+        "description": "Never lose a thought. Content-addressable storage backed by IPFS and local IndexedDB repositories ensures every mental state is immutable and globally reachable.",
+        "metric": "∞ RETENTION • CONTENT-ADDRESSABLE",
+        "iconName": "Database",
+        "category": "act"
+      },
+      {
+        "id": "telemetry-alignment",
+        "title": "Autonomous Drift Correction",
+        "tagline": "Real-Time Dynamic Recalibration",
+        "description": "Continuous cybernetic feedback loops with real-time goal tracking. Predictive drift detection and automatic steering keep autonomous agent workflows on target.",
+        "metric": "REAL-TIME • PREDICTIVE • SELF-STEERING",
+        "iconName": "Activity",
+        "category": "act"
+      },
+      {
+        "id": "framework-agnostic",
+        "title": "Framework Agnostic & Open Core",
+        "tagline": "Universal Runtime Integration",
+        "description": "Logic-driven library cores compile universally across React, Vue, Svelte, Solid, Node, Bun, and bare metal POSIX environments without proprietary lock-in.",
+        "metric": "REACT • VUE • SOLID • SVELTE • POSIX",
+        "iconName": "Cpu",
+        "category": "act"
+      }
+    ],
+    "useCases": [
+      {
+        "slug": "education",
+        "sector": "01",
+        "badge": "Education",
+        "icon": "graduation-cap",
+        "accent": "cyan",
+        "title": "Students & Lifelong Learners",
+        "desc": "Keep your notes, research, and study goals organized in one quiet space — with zero ads, zero distractions, and clear memory of what you've learned.",
+        "benefit": "Calm focus, yours forever"
+      },
+      {
+        "slug": "healthcare",
+        "sector": "02",
+        "badge": "Healthcare",
+        "icon": "stethoscope",
+        "accent": "rose",
+        "title": "Nurses, Doctors & Healers",
+        "desc": "Cut through chaotic shift handoffs and paperwork with fast, private checklists and grounded references that keep your attention on patients.",
+        "benefit": "Less burnout, safer handoffs"
+      },
+      {
+        "slug": "agriculture",
+        "sector": "03",
+        "badge": "Agriculture",
+        "icon": "sprout",
+        "accent": "emerald",
+        "title": "Farmers & Land Stewards",
+        "desc": "Track planting seasons, weather notes, soil health, and harvest plans right on your device — even miles away from cell towers or Wi-Fi.",
+        "benefit": "Works 100% offline in the field"
+      },
+      {
+        "slug": "service",
+        "sector": "04",
+        "badge": "Service",
+        "icon": "utensils",
+        "accent": "amber",
+        "title": "Hospitality & Everyday Workers",
+        "desc": "Stay on top of rotating shifts, team checklists, and daily tasks without juggling five noisy apps or losing track of your personal time.",
+        "benefit": "Clear shifts, less daily stress"
+      },
+      {
+        "slug": "media",
+        "sector": "05",
+        "badge": "Media",
+        "icon": "newspaper",
+        "accent": "sky",
+        "title": "Journalists & Storytellers",
+        "desc": "Organize interviews, verify every source link, and write freely knowing your drafts and contacts stay encrypted on your own hardware.",
+        "benefit": "Private drafts, verified sources"
+      },
+      {
+        "slug": "civic",
+        "sector": "06",
+        "badge": "Civic & Public",
+        "icon": "landmark",
+        "accent": "indigo",
+        "title": "Organizers & Public Servants",
+        "desc": "Coordinate neighborhood needs, public commitments, and community budgets transparently so neighbors can see and trust every step.",
+        "benefit": "Open trust, clear coordination"
+      },
+      {
+        "slug": "commerce",
+        "sector": "07",
+        "badge": "Work & Trade",
+        "icon": "briefcase",
+        "accent": "violet",
+        "title": "Shopkeepers, Freelancers & Founders",
+        "desc": "Run your projects, invoices, and goals without paying endless subscription tolls or handing your business history to big tech.",
+        "benefit": "Zero rent, full ownership"
+      },
+      {
+        "slug": "care",
+        "sector": "08",
+        "badge": "Care & Home",
+        "icon": "heart-handshake",
+        "accent": "pink",
+        "title": "Parents, Elders & Caregivers",
+        "desc": "Share medications, school schedules, grocery lists, and treasured family memories privately with the people you love — never sold to advertisers.",
+        "benefit": "Safe, private family hub"
+      },
+      {
+        "slug": "trades",
+        "sector": "09",
+        "badge": "Trades & Tech",
+        "icon": "wrench",
+        "accent": "orange",
+        "title": "Mechanics, Builders & Engineers",
+        "desc": "Keep blueprints, repair manuals, parts lists, and code specs at your fingertips in a fast local workspace that never locks you out.",
+        "benefit": "Instant specs, zero lock-in"
+      },
+      {
+        "slug": "transport",
+        "sector": "10",
+        "badge": "Transport",
+        "icon": "truck",
+        "accent": "teal",
+        "title": "Drivers, Couriers & Logistics",
+        "desc": "Plan routes, track deliveries, and log mileage cleanly on the road with lightweight tools designed for quick glances and low battery use.",
+        "benefit": "Smooth routes, low-friction logs"
+      },
+      {
+        "slug": "arts",
+        "sector": "11",
+        "badge": "Arts & Culture",
+        "icon": "palette",
+        "accent": "fuchsia",
+        "title": "Artists, Musicians & Makers",
+        "desc": "Protect your creative flow from algorithmic noise. Keep sketches, lyrics, and studio archives alive and directly connected to your supporters.",
+        "benefit": "Uninterrupted creative flow"
+      },
+      {
+        "slug": "everyone",
+        "sector": "12",
+        "badge": "Everyone",
+        "icon": "globe",
+        "accent": "lime",
+        "title": "Retirees, Migrants & Every Neighbor",
+        "desc": "Between jobs, retired, neurodivergent, displaced, or simply human — no status, border, or fee is required. Your mind deserves a free, safe home.",
+        "benefit": "Free forever · No one excluded"
+      }
+    ]
+  }
+}

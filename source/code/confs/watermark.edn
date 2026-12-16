@@ -1,0 +1,47 @@
+{
+  :props {
+    :watermark {
+      :asset-src "#[var:media:logo]"
+      :alt-text "LOGOS Triquetra"
+    }
+    :sizes {
+      :halo "w-[800px] h-[800px] sm:w-[1100px] sm:h-[1100px]"
+      :ring "w-[600px] h-[600px] sm:w-[850px] sm:h-[850px]"
+      :mark "w-[340px] h-[340px] sm:w-[560px] sm:h-[560px] lg:w-[740px] lg:h-[740px]"
+    }
+    :styles {
+      :container "pointer-events-none fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[1] select-none flex items-center justify-center transition-opacity duration-1000 will-change-transform"
+      :halo "absolute rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.15),rgba(99,102,241,0.05)_45%,transparent_70%)]"
+      :ring "absolute rounded-full border border-cyan-400/15 border-dashed opacity-40"
+      :mark "relative opacity-25 dark:opacity-30 hover:opacity-45 transition-opacity duration-700"
+      :mark-filter "w-full h-full object-contain filter drop-shadow-[0_0_45px_rgba(56,189,248,0.7)] drop-shadow-[0_0_90px_rgba(99,102,241,0.4)]"
+    }
+    :animation {
+      :rotation-speed 0.03
+      :pulse-speed 0.0018
+      :pulse-amplitude 0.025
+      :scroll-drift-limit 0
+    }
+  }
+  :schema {
+    :watermark {
+      :type "object"
+    }
+    :sizes {
+      :type "object"
+    }
+    :styles {
+      :type "object"
+    }
+    :animation {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "watermark"
+    :api {
+      :retrieve {}
+    }
+  }
+}

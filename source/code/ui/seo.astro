@@ -1,0 +1,178 @@
+---
+import { site } from '@/configs/confs';
+import { asset } from '@/utils/assets';
+import { favicons } from '@/configs/confs';
+import { seo, buildStructuredData, type SchemaType } from '@/configs/confs';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  canonicalUrl?: string;
+  type?: 'website' | 'article' | 'profile' | 'software';
+  route?: string;
+  schemaType?: SchemaType;
+  publishedTime?: string;
+  keywords?: string;
+  noIndex?: boolean;
+}
+
+const {
+  title = seo.defaultTitle,
+  description = seo.defaultDescription,
+  image = asset('hero'),
+  canonicalUrl,
+  type = seo.openGraph.defaultType,
+  route = Astro.url.pathname,
+  schemaType = route === '/manifesto' || route.startsWith('/journal/')
+    ? 'CreativeWork'
+    : route === '/journal'
+    ? 'Blog'
+    : route === '/about'
+    ? 'AboutPage'
+    : 'SoftwareApplication',
+  publishedTime,
+  keywords,
+  noIndex = false,
+} = Astro.props;
+
+const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : site.url;
+const cleanRoute = route === '/' ? '' : route.replace(/\/+$/, '');
+const canonical = canonicalUrl || `${siteUrl}${cleanRoute}`;
+const fullImageUrl = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? '' : '/'}${image}`;
+const imageAlt = `${title} — ${seo.openGraph.siteName}`;
+const robotsDirective = noIndex ? 'noindex, nofollow' : seo.robots;
+
+// Programmatic BreadcrumbList JSON-LD derived from the current route path
+const segments = cleanRoute.split('/').filter(Boolean);
+const breadcrumbItems = [
+  { '@type': 'ListItem', position: 1, name: seo.openGraph.siteName, item: siteUrl },
+  ...segments.map((seg, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 2,
+    name: seg.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+    item: `${siteUrl}/${segments.slice(0, idx + 1).join('/')}`,
+  })),
+];
+
+const primaryGraph = buildStructuredData({
+  title,
+  description,
+  canonicalUrl: canonical,
+  imageUrl: fullImageUrl,
+  schemaType,
+  siteUrl,
+});
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...(Array.isArray((primaryGraph as Record<string, unknown>)['@graph'])
+      ? ((primaryGraph as Record<string, unknown>)['@graph'] as unknown[])
+      : [primaryGraph]),
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name: seo.openGraph.siteName,
+      description: seo.defaultDescription,
+      inLanguage: 'en-US',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: breadcrumbItems,
+    },
+  ],
+});
+const defaultKeywords = [
+  'LOGOS OS',
+  'sovereign operating system',
+  'local-first software',
+  'open-source alternative to Apple macOS iOS',
+  'open-source alternative to Microsoft Windows 365 Copilot',
+  'open-source alternative to Google Workspace ChromeOS Android',
+  'open-source alternative to Amazon AWS Meta',
+  'open-source alternative to Notion Obsidian',
+  'open-source alternative to Salesforce Slack Monday Jira Linear',
+  'DCO decentralized cooperative organization',
+  'public digital infrastructure',
+  'cybernetics',
+  'autonomous AI agents',
+  'Matrix P2P ActivityPub ATProto Nostr',
+  'personal knowledge graph',
+  'digital sovereignty',
+].join(', ');
+const resolvedKeywords = keywords ? `${keywords}, ${defaultKeywords}` : defaultKeywords;
+---
+
+<!-- Essential Character & Viewport Directives (Mobile-First) -->
+<meta charset="utf-8" />
+<meta name="viewport" content={seo.viewport} />
+<meta name="format-detection" content={seo.formatDetection} />
+<meta name="color-scheme" content={seo.colorScheme} />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="application-name" content={seo.openGraph.siteName} />
+<meta name="author" content={seo.organization.name} />
+<meta name="keywords" content={resolvedKeywords} />
+
+<!-- Page Title & Standard Meta -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={robotsDirective} />
+
+<!-- Feed, AI/LLM, P2P, Hreflang & Sitemap Discovery -->
+<link rel="sitemap" type="application/xml" href={`${siteUrl}/sitemap-index.xml`} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+<link rel="alternate" hreflang="en" href={canonical} />
+<link rel="alternate" hreflang="ar" href={`${canonical}?lang=ar`} />
+<link rel="alternate" hreflang="es" href={`${canonical}?lang=es`} />
+<link rel="alternate" hreflang="fr" href={`${canonical}?lang=fr`} />
+<link rel="alternate" hreflang="ht" href={`${canonical}?lang=ht`} />
+<link rel="alternate" hreflang="ja" href={`${canonical}?lang=ja`} />
+<link rel="alternate" hreflang="pt" href={`${canonical}?lang=pt`} />
+<link rel="alternate" hreflang="uk" href={`${canonical}?lang=uk`} />
+<link rel="alternate" type="application/rss+xml" title={`${seo.openGraph.siteName} RSS Feed`} href={`${siteUrl}/rss.xml`} />
+<link rel="alternate" type="application/feed+json" title={`${seo.openGraph.siteName} JSON Feed`} href={`${siteUrl}/feed.json`} />
+<link rel="alternate" type="text/plain" title={`${seo.openGraph.siteName} LLMs.txt`} href={`${siteUrl}/llms.txt`} />
+<link rel="alternate" type="application/json" title={`${seo.openGraph.siteName} P2P & Matrix Manifest`} href={`${siteUrl}/p2p.json`} />
+
+<!-- Theme Color for Modern Browsers (Dual Light & Dark) & Microsoft Tiles -->
+{favicons.meta.map((metaItem) => (
+  <meta {...metaItem} />
+))}
+
+<!-- Comprehensive Browser & Vendor Icon Suite (All Sizes) -->
+{favicons.links.map((linkItem) => (
+  <link {...linkItem} />
+))}
+
+<!-- OpenGraph / Social Metadata (Facebook, Discord, LinkedIn, iMessage) -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={seo.openGraph.siteName} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={fullImageUrl} />
+<meta property="og:image:secure_url" content={fullImageUrl} />
+<meta property="og:image:width" content={String(seo.openGraph.imageWidth)} />
+<meta property="og:image:height" content={String(seo.openGraph.imageHeight)} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content={seo.openGraph.locale} />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{type === 'article' && <meta property="article:author" content={seo.organization.name} />}
+
+<!-- Twitter / X Card Metadata -->
+<meta name="twitter:card" content={seo.twitter.card} />
+<meta name="twitter:site" content={seo.twitter.site} />
+<meta name="twitter:creator" content={seo.twitter.creator} />
+<meta name="twitter:url" content={canonical} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={fullImageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- Schema.org JSON-LD Structured Data for Search Engines -->
+<script type="application/ld+json" set:html={jsonLd} />

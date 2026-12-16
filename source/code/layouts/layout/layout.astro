@@ -1,0 +1,299 @@
+---
+import "@/styles/global.css";
+import SuperSeo from '@/ui/seo.astro';
+import { asset } from '@/utils/assets';
+import {
+  THEME_STORAGE_KEY,
+  DEFAULT_THEME,
+} from '@/constants/constants';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  route?: string;
+  schemaType?: 'SoftwareApplication' | 'MedicalWebPage' | 'AboutPage' | 'WebPage' | 'CreativeWork' | 'Blog' | 'ItemPage';
+}
+
+const {
+  title = 'LOGOS-OS',
+  description = 'Logiontic Growth and Observations Synthom. The sovereign neuro-symbolic cognitive architecture and celestial micro-universe. Coded from pure love to preserve the life of the architect.',
+  ogImage = asset('hero'),
+  route,
+  schemaType,
+} = Astro.props;
+---
+
+<!doctype html>
+<!--
+  `data-theme="dark"` is the SSR default. The blocking script below rewrites it
+  before first paint if the user has a stored preference or the OS prefers
+  light, so the correct theme is committed before anything is rendered. Because
+  the attribute is already present in the SSR HTML, the custom `dark:`/`light:`
+  Tailwind variants resolve on the very first paint instead of flipping later.
+-->
+<html lang="en" data-theme={DEFAULT_THEME}>
+  <head>
+    <!-- Critical First-Paint Safety Net: guarantees crisp obsidian/alabaster layout
+         and bounded SVGs/images even in worst-case no-JS or interrupted-network loads -->
+    <style is:inline>
+      html, body {
+        background-color: #020617;
+        color: #f8fafc;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      html[data-theme="light"], html[data-theme="light"] body {
+        background-color: #020617;
+        color: #e9e9e7;
+      }
+      img, svg { max-width: 100%; height: auto; }
+    </style>
+
+    <!-- React Fast Refresh Preamble & Global Hooks Guard for Dev -->
+    {import.meta.env.DEV && (
+      <script is:inline type="module">
+        import RefreshRuntime from '/@react-refresh';
+        RefreshRuntime.injectIntoGlobalHook(window);
+        window.$RefreshReg$ = () => {};
+        window.$RefreshSig$ = () => (type) => type;
+        window.__vite_plugin_react_preamble_installed__ = true;
+      </script>
+    )}
+    <script is:inline>
+      window.$RefreshReg$ = window.$RefreshReg$ || function () {};
+      window.$RefreshSig$ = window.$RefreshSig$ || function () { return function (type) { return type; }; };
+    </script>
+
+    <!-- Comprehensive Multi-Browser Super SEO Package with All Icon Sizes -->
+    <SuperSeo
+      title={title}
+      description={description}
+      image={ogImage}
+      route={route}
+      schemaType={schemaType}
+    />
+
+    <!-- Google & Web Fonts: Cinzel, Cinzel Decorative, Awesome Lathusca, Cormorant
+         Garamond, JetBrains Mono, Caveat.
+         Self-hosted brand fonts live in /public/fonts and are preloaded below.
+         The third-party stylesheets are loaded with display=swap so text paints
+         immediately on the fallback, then swaps when the webfont arrives — they
+         never block first paint or the LCP download. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin />
+    <!-- Self-hosted brand fonts live in /public/fonts and are preloaded here. -->
+    <link rel="preload" href={asset('cinzel-regular')} as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href={asset('lathusca')} as="font" type="font/woff" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link
+      href="https://fonts.cdnfonts.com/css/awesome-lathusca"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href="https://fonts.cdnfonts.com/css/awesome-lathusca" rel="stylesheet" />
+    </noscript>
+
+    <!--
+      Immediate Theme Initialization Script (Prevent FOUC / theme flash).
+      This is the ONLY place a theme is chosen on page load. It runs inline and
+      blocking, before the body renders, so `data-theme` is correct on first
+      paint. The React store (stores/useThemeStore.ts) only mirrors this value
+      afterwards and never re-derives it, which is what previously caused the
+      page to repaint with a different theme a frame after load.
+    -->
+    <script is:inline define:vars={{ themeKey: THEME_STORAGE_KEY, defaultTheme: DEFAULT_THEME }}>
+      (function () {
+        var theme = 'dark';
+        try {
+          var stored = localStorage.getItem(themeKey);
+          if (stored === 'light' || stored === 'dark') {
+            theme = stored;
+          }
+        } catch (e) {
+          theme = defaultTheme;
+        }
+        var root = document.documentElement;
+        root.classList.remove('dark', 'light');
+        root.classList.add(theme);
+        root.setAttribute('data-theme', theme);
+        if (document.body) {
+          document.body.classList.remove('dark', 'light');
+          document.body.classList.add(theme);
+          document.body.setAttribute('data-theme', theme);
+        }
+      })();
+    </script>
+
+    <!-- Pre-paint banner dismissal & 3G Island Hydration Resilience Guard -->
+    <script is:inline>
+      (function () {
+        try {
+          if (localStorage.getItem('logos_banner_dismissed') === 'true') {
+            document.documentElement.setAttribute('data-banner', 'closed');
+          }
+          if (localStorage.getItem('logos_holiday_mode') === 'true') {
+            document.documentElement.setAttribute('data-holiday', 'true');
+          }
+          if (sessionStorage.getItem('logos_morph_active') === '1') {
+            document.documentElement.setAttribute('data-morph-veil', '1');
+            // Safety auto-release in case JS hydration is delayed on slow networks
+            setTimeout(function () {
+              document.documentElement.removeAttribute('data-morph-veil');
+            }, 1600);
+          }
+        } catch (e) {}
+
+        // Stale-Deploy / Cold-Cache Asset Recovery Guard:
+        // If a hashed /_astro/* JS or CSS asset fails to load (e.g., browser had
+        // stale HTML from a prior deploy), perform at most ONE cache-busted reload.
+        window.addEventListener('error', function (ev) {
+          var el = ev && ev.target;
+          if (!el || (el.tagName !== 'SCRIPT' && el.tagName !== 'LINK')) return;
+          var src = el.src || el.href || '';
+          if (src.indexOf('/_astro/') === -1) return;
+          try {
+            var key = 'logos_asset_recover_' + window.location.pathname;
+            if (!sessionStorage.getItem(key)) {
+              sessionStorage.setItem(key, '1');
+              var sep = window.location.search ? '&' : '?';
+              window.location.replace(window.location.pathname + window.location.search + sep + '_r=' + Date.now());
+            }
+          } catch (_) {}
+        }, true);
+
+        // 3G Cold-Load Hydration Recovery: if an astro-island module import times out
+        // or drops on a high-latency 3G cell link, retry hydrating the island automatically
+        // with progressive backoff so the user never has to manually refresh the page.
+        var retryCounts = new WeakMap();
+        window.addEventListener('astro:hydration-error', function (ev) {
+          var island = ev && ev.target;
+          if (!island || typeof island.start !== 'function') return;
+          var count = (retryCounts.get(island) || 0) + 1;
+          if (count > 4) return;
+          retryCounts.set(island, count);
+          ev.preventDefault();
+          setTimeout(function () {
+            try {
+              island.start();
+            } catch (_) {}
+          }, count * 1200);
+        });
+      })();
+    </script>
+
+    <!--
+      Silky Lenis Momentum Scrolling Engine.
+      A static ESM module (not a plain <script>) so it imports the central
+      scroll tuning from @/constants/constants — the single source the whole
+      app uses — and so Astro/Vite emit modulepreload links for its deps.
+    -->
+    <script>
+      import Lenis from 'lenis';
+      import { useScrollStore } from '@/stores/scroll';
+      import { Audio } from '@/services/Audio';
+      import { SCROLL, SCROLL_EASE, prefersReducedMotion } from '@/constants/constants';
+
+      const initLenis = () => {
+        // Destroy existing instance if active
+        if ((window as any).__lenis) {
+          try {
+            (window as any).__lenis.destroy();
+          } catch (e) {}
+        }
+
+        const reducedMotion = prefersReducedMotion();
+
+        const lenis = new Lenis({
+          duration: reducedMotion ? 0.01 : SCROLL.duration,
+          easing: SCROLL_EASE,
+          orientation: 'vertical',
+          gestureOrientation: 'vertical',
+          smoothWheel: !reducedMotion,
+          wheelMultiplier: SCROLL.wheelMultiplier,
+          touchMultiplier: SCROLL.touchMultiplier,
+          infinite: false,
+          autoResize: true,
+        });
+
+        // Store reference on window for navigation & waypoint control
+        (window as any).__lenis = lenis;
+
+        let lastScrollY = window.scrollY;
+
+        function raf(time: number) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+        lenis.on('scroll', (e: any) => {
+          const scrollY = typeof e.scroll === 'number' ? e.scroll : window.scrollY;
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          const scrollProgress = typeof e.progress === 'number'
+            ? Math.min(1, Math.max(0, e.progress))
+            : Math.min(1, Math.max(0, scrollY / maxScroll));
+          const scrollVelocity = typeof e.velocity === 'number' ? e.velocity : (scrollY - lastScrollY);
+          lastScrollY = scrollY;
+
+          useScrollStore.getState().setScrollState({
+            scrollY,
+            scrollVelocity,
+            scrollProgress,
+            isScrolling: Boolean(e.isScrolling) || Math.abs(scrollVelocity) > 0.05,
+            direction: e.direction || (scrollVelocity >= 0 ? 1 : -1),
+          });
+
+          Audio.getInstance().setScrollProgress(scrollProgress, scrollVelocity);
+        });
+
+        // Intercept all internal anchor navigation for silky smooth gliding
+        document.addEventListener('click', (ev) => {
+          const anchor = (ev.target as HTMLElement).closest('a[href^="#"]');
+          if (!anchor) return;
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#' || !href.startsWith('#')) return;
+          const target = document.querySelector(href);
+          if (target) {
+            ev.preventDefault();
+            lenis.scrollTo(target, { offset: SCROLL.anchorOffset, duration: SCROLL.anchorDuration });
+          }
+        });
+      };
+
+      if (document.readyState === 'complete' || document.readyState === 'interactive') {
+        initLenis();
+      } else {
+        window.addEventListener('DOMContentLoaded', initLenis);
+      }
+    </script>
+  </head>
+  <body class="antialiased overflow-x-clip selection:bg-cyan-500/30 selection:text-cyan-200">
+    <!-- Accessible Skip to Main Content Link -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-[9999] px-4 py-2.5 bg-cyan-400 text-slate-950 font-mono text-xs font-bold rounded-xl shadow-[0_0_25px_rgba(56,189,248,0.9)] border-2 border-white transition-all"
+    >
+      Skip to main content
+    </a>
+
+    <slot />
+  </body>
+</html>

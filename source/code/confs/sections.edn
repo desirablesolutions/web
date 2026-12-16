@@ -1,0 +1,67 @@
+{
+  :props {
+    :features {
+      :badge "FEEDBACK LOOP"
+      :title-lead "Perceive → Reason →"
+      :title-accent "Act"
+      :subtitle "A linear cybernetic feedback loop that restores perception and trust—rewarding verified stewardship with XP and higher-order production rules calibrated to economic residual and future potential."
+      :use-cases-badge "INTERNATIONAL COGNITIVE SAFETY NET"
+      :use-cases-title-lead "Built For"
+      :use-cases-title-accent "Every Human Mind"
+      :use-cases-subtitle "No one left behind. Whether you study, heal, farm, drive, parent, create, or are finding your footing — LOGOS is your calm, private safety net for everyday thinking."
+    }
+    :leaders {
+      :badge "REASONING ALLIANCE"
+      :title-lead "Powering Tomorrow’s"
+      :title-accent "Cognitive Leaders"
+      :subtitle "Trusted by the world’s most visionary organizations to orchestrate collective intelligence at scale."
+    }
+    :testimonials {
+      :badge "INTELLECTUAL LINEAGE"
+      :title-lead "Foundations of"
+      :title-accent "Peace & Freedom"
+      :subtitle "Cyberneticists, conflict theorists, and sociologists on systemic conflict, sovereign cognition, and the architecture of human rights."
+      :cta-label "READ THE MANIFESTO"
+      :cta-href "#[var:paths:manifesto]"
+    }
+    :star-naming {
+      :badge "STAR REGISTRY"
+      :title-lead "Ignite Your Star"
+      :title-accent "In Orion"
+      :subtitle "Every supporter permanently ignites a living coordinate inside the 3D Arquilian Galaxy. Leave your imprint on this universe."
+      :submit-label "IGNITE MY STAR IN THE ARQUILIAN ORB"
+      :pledge-amounts ["25" "50" "100" "250"]
+    }
+    :faq {
+      :badge "INQUIRIES"
+      :title-lead "Frequently"
+      :title-accent "Asked"
+      :title-tail "Questions"
+      :search-placeholder "Search topics..."
+    }
+  }
+  :schema {
+    :features {
+      :type "object"
+    }
+    :leaders {
+      :type "object"
+    }
+    :testimonials {
+      :type "object"
+    }
+    :star-naming {
+      :type "object"
+    }
+    :faq {
+      :type "object"
+    }
+  }
+  :data {
+    :adapter "edn"
+    :module "sections"
+    :api {
+      :retrieve {}
+    }
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    :id "star-1"
+    :name "Elena Rostova"
+    :message "Keep fighting. Your code inspired my entire team."
+    :amount 500
+    :timestamp "10m ago"
+    :x -0.4
+    :y 0.3
+    :z 0.2
+    :hue 195
+    :size 2.2
+  }
+  {
+    :id "star-2"
+    :name "Marcus Vance"
+    :message "To the architect. We are with you in this fight."
+    :amount 1200
+    :timestamp "24m ago"
+    :x 0.5
+    :y -0.2
+    :z -0.3
+    :hue 45
+    :size 2.8
+  }
+  {
+    :id "star-3"
+    :name "Sora Takahashi"
+    :message "May this light protect your courage."
+    :amount 250
+    :timestamp "1h ago"
+    :x -0.2
+    :y -0.5
+    :z 0.4
+    :hue 270
+    :size 2
+  }
+  {
+    :id "star-4"
+    :name "Kai Chen"
+    :message "A universe in a browser. An unforgettable gift."
+    :amount 1000
+    :timestamp "2h ago"
+    :x 0.3
+    :y 0.4
+    :z -0.1
+    :hue 160
+    :size 2.5
+  }
+  {
+    :id "star-5"
+    :name "Astrid Lind"
+    :message "For love and survival. Never give up."
+    :amount 750
+    :timestamp "3h ago"
+    :x -0.6
+    :y 0.1
+    :z -0.4
+    :hue 320
+    :size 2.4
+  }
+  {
+    :id "star-6"
+    :name "Julian Mercer"
+    :message "Code is eternal. Stay strong."
+    :amount 300
+    :timestamp "5h ago"
+    :x 0.1
+    :y 0.6
+    :z 0.3
+    :hue 210
+    :size 2.1
+  }
+]

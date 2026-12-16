@@ -1,0 +1,178 @@
+{
+  "posts": [
+    {
+      "id": "conf-lib-v1",
+      "readingMinutes": 5,
+      "tldr": "The configuration layer is now its own library. Every view module speaks one shape, {:props :schema :data}, and the whole site boots from a single hashed app.edn bundle.",
+      "intro": "Before v0.4.0 every screen read its copy and defaults from a different place, and a typo in a config file only showed up when someone opened the page. The conf library moves that checking to build time. A view module declares its defaults under :props, describes them under :schema, and keeps only loader metadata under :data. If a module breaks the contract, the build stops.",
+      "stats": [
+        { "label": "View modules on one IR", "value": "21" },
+        { "label": "Bundle integrity", "value": "SHA-256" },
+        { "label": "Runtime validation cost", "value": "0 ms" }
+      ],
+      "changes": [
+        { "type": "added", "text": "Standalone @logos-os/conf package with no imports from the app: types, actions, adapters, surface and typology helpers." },
+        { "type": "added", "text": "The #[namespace::action] verb grammar, so a config value can name a controller action instead of embedding logic." },
+        { "type": "added", "text": "scripts/build-app-edn.mjs, which compiles every module into code/confs/app.edn with a :meta block (hash, timestamp, module count)." },
+        { "type": "changed", "text": "All 21 view modules were migrated to {:props :schema :data}. Defaults moved out of :data and into :props." },
+        { "type": "changed", "text": "Shared strings, URLs and paths were pulled into variables.edn and referenced with #[var:...] shorthand." },
+        { "type": "fixed", "text": "A circular ESM import between the config loader and the conf registry that crashed hydration with 'Cannot read properties of undefined'." }
+      ],
+      "code": {
+        "label": "A view module after the migration",
+        "language": "edn",
+        "body": "{:props  {:badge \"LIVING UPDATES\"\n          :items  []}\n :schema {:badge {:type \"text\"}\n          :items {:type \"list\"}}\n :data   {:adapter \"edn\"\n          :module  \"updates\"}}"
+      },
+      "files": [
+        "source/code/libs/conf/surface.ts",
+        "source/code/libs/conf/actions.ts",
+        "source/scripts/build-app-edn.mjs",
+        "source/code/confs/variables.edn",
+        "source/code/configs/loader.ts"
+      ],
+      "repo": "conf-lib"
+    },
+    {
+      "id": "web-ui-routing-registry",
+      "readingMinutes": 4,
+      "tldr": "One routes file now drives every page. Adding a route means adding a row and a screen file, never a switch statement.",
+      "intro": "The site used to carry a page file per route and a few hand-written switches. v0.3.8 collapses that into routeRegistry, built from confs/routes.edn, and a single catch-all page that renders whatever screens a route lists. The same release rebuilt the header, footer and journal surfaces so they read as one family on both themes.",
+      "stats": [
+        { "label": "Page files for all routes", "value": "1" },
+        { "label": "Hardcoded route switches", "value": "0" },
+        { "label": "Themes verified", "value": "2" }
+      ],
+      "changes": [
+        { "type": "added", "text": "getRoute(name) and hrefFor(name) so links are looked up by route id instead of typed by hand." },
+        { "type": "added", "text": "A filesystem screen registry: ui/screens/<slug>/<file>.tsx is picked up automatically." },
+        { "type": "changed", "text": "The landing page screen sequence was restored and is now declared as :screens in routes.edn." },
+        { "type": "changed", "text": "Account dropdown surfaces are solid on both themes, and footer ink is pure white on light." },
+        { "type": "fixed", "text": "Hydration mismatch caused by a module-level import cycle." },
+        { "type": "fixed", "text": "Audio initialisation shadowing window.Audio, which silently disabled ambient sound." }
+      ],
+      "code": {
+        "label": "Adding a page",
+        "language": "edn",
+        "body": "{:id \"theory\"\n :path \"/theory\"\n :name \"theory\"\n :layout \"detail\"}"
+      },
+      "files": [
+        "source/code/routes/routes.ts",
+        "source/code/pages/[...slug].astro",
+        "source/code/utils/registry.ts",
+        "source/code/confs/routes.edn"
+      ],
+      "repo": "web"
+    },
+    {
+      "id": "love-metalanguage-spec",
+      "readingMinutes": 6,
+      "tldr": "L.O.V.E now has a written grammar. Goals, invariants and jobs are declared in bracket-only RPN, and the spec covers includes, views, components and jobs.",
+      "intro": "Until this release the L.O.V.E metalanguage existed as habits spread across a dozen files. The v0.3.2 spec fixes the grammar so a goal written by a person, a rule checked by a tool and a job run by an agent all read the same way. Everything is a bracketed expression with the operator last.",
+      "stats": [
+        { "label": "Spec areas covered", "value": "4" },
+        { "label": "Syntax forms", "value": "1" },
+        { "label": "Reserved rule groups", "value": "2" }
+      ],
+      "changes": [
+        { "type": "added", "text": "Formal @Namespace, [#goal ...] and @::model:schema constructs." },
+        { "type": "added", "text": "@::rules:always and @::rules:never blocks for invariants that must hold or must never occur." },
+        { "type": "added", "text": "Spec coverage for includes, views, components and jobs under source/spec/." },
+        { "type": "changed", "text": "The landing page now shows a live L.O.V.E goal as its type-safety showcase." }
+      ],
+      "code": {
+        "label": "A goal with invariants",
+        "language": "love",
+        "body": "@Namespace logos.web.conf\n\n[#goal unify-view-conf-ir\n  [@::rules:always\n    [props-hold-defaults]\n    [schema-validated-at-compile-time]]\n  [@::rules:never\n    [hardcoded-ui-copy]]]"
+      },
+      "files": [
+        "source/spec/05.job.love",
+        "source/spec/views.love",
+        "source/spec/components.love"
+      ],
+      "repo": "love-lang"
+    },
+    {
+      "id": "foremerge-swarm-mesh",
+      "readingMinutes": 5,
+      "tldr": "Foremerge lets several agents work in one repository without stepping on each other. It is local only and still in progress.",
+      "intro": "When two agents edit the same part of a codebase, the conflict is usually found at merge time, after both have finished. Foremerge moves the check to the start. An agent publishes what it intends to change, claims the scope, and learns immediately if someone else already holds it. Nothing leaves the machine.",
+      "stats": [
+        { "label": "Cloud calls", "value": "0" },
+        { "label": "Conflict check happens", "value": "before edit" },
+        { "label": "Status", "value": "in progress" }
+      ],
+      "changes": [
+        { "type": "added", "text": "Intent publishing and semantic scope claims over a local Git repository." },
+        { "type": "added", "text": "An MCP server so agents can check conflicts and coordinate through tools." },
+        { "type": "added", "text": "Trusted, named verification checks that must pass before a ChangeSet is accepted." },
+        { "type": "changed", "text": "Duplicate and incompatible work is reported during planning, not review." }
+      ],
+      "code": {
+        "label": "The coordination order",
+        "language": "text",
+        "body": "publish_intent -> claim_work -> edit\n   -> publish_changeset -> run_verification\n   -> accept_changeset -> record_commit"
+      },
+      "files": [
+        "src/intent/claim.rs",
+        "src/changeset/verify.rs",
+        "mcp/server.rs"
+      ],
+      "repo": "foremerge"
+    },
+    {
+      "id": "kernel-mach1-runtime",
+      "readingMinutes": 6,
+      "tldr": "The Mach 1 kernel closes the loop between perceiving, reasoning and acting, and grounds every signal in a Sign, an Object and an Interpretant.",
+      "intro": "The kernel treats meaning as something that has to be established, not assumed. A raw signal is perceived, grounded through Peirce's triad so the system knows what it refers to and why it matters, and only then acted on. That grounding step is what stops the system from confidently inventing things. Work is still in progress and the numbers below are targets under test.",
+      "stats": [
+        { "label": "Coherence pipeline target", "value": "< 2 ms" },
+        { "label": "Grounding model", "value": "Triadic" },
+        { "label": "Archive", "value": "IndexedDB + IPFS" }
+      ],
+      "changes": [
+        { "type": "added", "text": "The perceive, reason and act cycle as a single stepping function." },
+        { "type": "added", "text": "Triadic Sign, Object and Interpretant grounding for every observable." },
+        { "type": "added", "text": "Content-addressable archival so a stored state can be verified later." },
+        { "type": "changed", "text": "The coherence pipeline now runs as a local WASM module instead of a remote call." }
+      ],
+      "code": {
+        "label": "One cycle",
+        "language": "rust",
+        "body": "pub fn step_cycle(ctx: &mut KernelContext, signal: RawObservable) -> ActuationPlan {\n    let perceived = ctx.perceive(signal);\n    let reasoned = ctx.reason_teleology(&perceived);\n    ctx.actuate_sovereign(reasoned)\n}"
+      },
+      "files": [
+        "kernel/loop/cybernetic.rs",
+        "kernel/triadic/phaneron.rs"
+      ],
+      "repo": "logos-core"
+    },
+    {
+      "id": "sovereign-desktop-alpha",
+      "readingMinutes": 3,
+      "tldr": "Planned: alpha builds for Linux, macOS, Windows and mobile, with keys held on the device and devices syncing directly with each other.",
+      "intro": "This one has not shipped. It is the plan for the first installable alpha, written down so the scope is visible and open to comment. The goal is that nothing about your account or your keys depends on a server we run.",
+      "stats": [
+        { "label": "Target platforms", "value": "4" },
+        { "label": "Key custody", "value": "On device" },
+        { "label": "Status", "value": "planned" }
+      ],
+      "changes": [
+        { "type": "added", "text": "Planned: offline-first key vault with biometric unlock." },
+        { "type": "added", "text": "Planned: encrypted peer-to-peer sync across your own devices." },
+        { "type": "added", "text": "Planned: direct hookup to the L.O.V.E goal solver." }
+      ],
+      "code": {
+        "label": "Packaging targets",
+        "language": "text",
+        "body": "linux   AppImage, Flatpak\nmacos   universal (Apple Silicon + Intel)\nwindows MSIX\nmobile  iOS TestFlight, Android APK"
+      },
+      "files": [
+        "linux/",
+        "macos/",
+        "android/",
+        "ios/"
+      ],
+      "repo": "logos-core"
+    }
+  ]
+}

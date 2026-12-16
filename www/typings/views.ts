@@ -1,3 +1,0 @@
-export type Component<Properties> = {
-    
-}
