@@ -252,9 +252,6 @@
       :title "Client Account & Case CMS — Desirable Solutions"
       :description "Isolated Clerk-authenticated workspace for case management, invite acceptance, memorabilia receipts, and GitHub-backed CMS publishing."
     }
-    {:id "account-drkaitwhitcomb" :path "/account/drkaitwhitcomb" :name "agency" :layout "agency" :schema-type "WebPage" :title "Dr. Kait Whitcomb, LLC — Case Account // Desirable Solutions" :description "Isolated Clerk-protected case & CMS workspace for Dr. Kait Whitcomb, LLC."}
-    {:id "account-lakay-housing"  :path "/account/lakay-housing"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Lakay Housing — Case Account // Desirable Solutions" :description "Isolated Clerk-protected case & CMS workspace for Lakay Housing."}
-    {:id "account-bonjou-pay"     :path "/account/bonjou-pay"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Bonjou Pay — Case Account // Desirable Solutions" :description "Isolated Clerk-protected case & CMS workspace for Bonjou Pay."}
     {
       :id "account-plan"
       :path "/account/plan"

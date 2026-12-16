@@ -370,6 +370,17 @@
         :deliverables ["Automated case start/closure" "GitHub App installation broker" "Clerk Org JWT scoping" "Full IP & repo handover"]
       }
     ]
+    :world-nodes [
+      {:id "atl" :name "Atlanta"        :kind "Creator"  :lat 33.75  :lon -84.39 :role "Studio HQ & Systems Architecture"}
+      {:id "pap" :name "Port-au-Prince" :kind "Creator"  :lat 18.54  :lon -72.34 :role "Atelier Solidarité & Field Design"}
+      {:id "par" :name "Paris"          :kind "Creator"  :lat 48.86  :lon 2.35   :role "Editorial Typography & Art Direction"}
+      {:id "nyc" :name "New York"       :kind "Client"   :lat 40.71  :lon -74.01 :role "Clinical & Practice Portals"}
+      {:id "chi" :name "Chicago"        :kind "Client"   :lat 41.88  :lon -87.63 :role "Fintech & Modeling Systems"}
+      {:id "ldn" :name "London"         :kind "Client"   :lat 51.51  :lon -0.13  :role "Institutional Publishing"}
+      {:id "fra" :name "Frankfurt"      :kind "Resource" :lat 50.11  :lon 8.68   :role "Sevalla EU Edge & Postgres"}
+      {:id "tok" :name "Tokyo"          :kind "Resource" :lat 35.68  :lon 139.69 :role "APAC Static CDN Node"}
+      {:id "gru" :name "São Paulo"      :kind "Resource" :lat -23.55 :lon -46.63 :role "LATAM Edge Relay"}
+    ]
     :legal-framework [
       {
         :id "msa"
@@ -413,6 +424,7 @@
     :i18n {:type "object"}
     :market-comparison {:type "array"}
     :polymath-tiers {:type "array"}
+    :world-nodes {:type "array"}
     :legal-framework {:type "array"}
   }
   :data {

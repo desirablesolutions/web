@@ -112,18 +112,11 @@ export const PerlinBackground: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden mix-blend-soft-light" aria-hidden="true">
       <canvas
         ref={canvasRef}
-        className="w-full h-full object-cover opacity-85"
-        style={{ imageRendering: 'auto', filter: 'blur(28px) saturate(1.25)' }}
-      />
-      <div
-        className="absolute inset-0 opacity-20 mix-blend-soft-light"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 25%, rgba(255, 194, 26, 0.22), transparent 45%), radial-gradient(circle at 82% 70%, rgba(22, 199, 168, 0.2), transparent 48%)',
-        }}
+        className="w-full h-full object-cover opacity-55 light:opacity-35"
+        style={{ imageRendering: 'auto', filter: 'blur(24px) saturate(1.2)' }}
       />
     </div>
   );

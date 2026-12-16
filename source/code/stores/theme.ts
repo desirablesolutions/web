@@ -1,58 +1,36 @@
-import { defineStore } from '@/utils/store/defineStore';
-import { DEFAULT_THEME, THEME_STORAGE_KEY, type ThemeMode } from '@/constants/constants';
+import { persistentAtom } from '@nanostores/persistent';
+import { useStore } from '@nanostores/react';
 
-export type { ThemeMode };
+export type ThemeMode = 'dark' | 'light';
 
-interface ThemeStore {
-  theme: ThemeMode;
-  hydrateTheme: () => void;
-  setTheme: (theme: ThemeMode) => void;
-  toggleTheme: () => void;
+export const themeStore = persistentAtom<ThemeMode>('logos-theme', 'dark');
+export const holidayStore = persistentAtom<string>('ds-holiday-mode', 'false');
+
+export function applyTheme(mode: ThemeMode) {
+  themeStore.set(mode);
+  if (typeof document !== 'undefined') {
+    document.documentElement.setAttribute('data-theme', mode);
+    document.documentElement.classList.toggle('light', mode === 'light');
+    document.documentElement.classList.toggle('dark', mode === 'dark');
+  }
 }
 
-const readAppliedTheme = (): ThemeMode => {
-  if (typeof document === 'undefined') return DEFAULT_THEME;
-  const attr = document.documentElement.getAttribute('data-theme');
-  return attr === 'light' ? 'light' : DEFAULT_THEME;
-};
-
-const applyThemeToDOM = (theme: ThemeMode) => {
+export function applyHoliday(enabled: boolean) {
+  holidayStore.set(enabled ? 'true' : 'false');
   if (typeof document !== 'undefined') {
-    const root = document.documentElement;
-    root.classList.remove('dark', 'light');
-    root.classList.add(theme);
-    root.setAttribute('data-theme', theme);
-
-    if (document.body) {
-      document.body.classList.remove('dark', 'light');
-      document.body.classList.add(theme);
-      document.body.setAttribute('data-theme', theme);
-    }
-
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {}
+    document.documentElement.setAttribute('data-holiday', enabled ? '1' : '0');
   }
-};
+}
 
-export const useThemeStore = defineStore<ThemeStore>((set, get) => ({
-  theme: 'dark',
-
-  hydrateTheme: () => {
-    const applied = readAppliedTheme();
-    if (applied !== get().theme) {
-      set({ theme: applied });
-    }
-  },
-
-  setTheme: (theme) => {
-    applyThemeToDOM(theme);
-    set({ theme });
-  },
-
-  toggleTheme: () => {
-    const nextTheme: ThemeMode = get().theme === 'dark' ? 'light' : 'dark';
-    applyThemeToDOM(nextTheme);
-    set({ theme: nextTheme });
-  },
-}));
+export function useThemeStore() {
+  const theme = useStore(themeStore);
+  const holiday = useStore(holidayStore) === 'true';
+  return {
+    theme,
+    holiday,
+    setTheme: applyTheme,
+    toggleTheme: () => applyTheme(theme === 'dark' ? 'light' : 'dark'),
+    setHoliday: applyHoliday,
+    toggleHoliday: () => applyHoliday(!holiday),
+  };
+}

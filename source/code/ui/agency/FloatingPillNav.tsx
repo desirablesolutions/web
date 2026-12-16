@@ -17,7 +17,10 @@ import {
   Sun,
   X,
 } from 'lucide-react';
+import { useStore } from '@nanostores/react';
 import { GlassLayer } from '@/ui/liquid-glass';
+import { applyTheme, themeStore } from '@/stores/theme';
+import { soundFX } from '@/ui/agency/SoundEffects';
 import type { LocaleCode } from '@/ui/agency/types';
 
 export interface NavItem {
@@ -67,28 +70,20 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [selectedLangLabel, setSelectedLangLabel] = useState<string>(locale.toUpperCase());
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const theme = useStore(themeStore);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    if (currentTheme === 'light') setTheme('light');
+    applyTheme(theme);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    document.documentElement.setAttribute('data-theme', next);
-    document.documentElement.classList.toggle('light', next === 'light');
-    document.documentElement.classList.toggle('dark', next === 'dark');
-    try {
-      localStorage.setItem('logos-theme', next);
-    } catch {
-      // ignore storage errors
-    }
+    applyTheme(next);
+    soundFX.chime();
   };
 
   const leftItems = items.filter((i) => ['work', 'services', 'lexicon', 'pricing'].includes(i.id));

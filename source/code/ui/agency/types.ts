@@ -116,6 +116,15 @@ export interface LegalClause {
   terms: string[];
 }
 
+export interface WorldNode {
+  id: string;
+  name: string;
+  kind: 'Creator' | 'Client' | 'Resource';
+  lat: number;
+  lon: number;
+  role: string;
+}
+
 export interface AgencyProps {
   studio: AgencyStudio;
   marquee: string[];
@@ -128,5 +137,6 @@ export interface AgencyProps {
   i18n: Record<LocaleCode, Record<string, string>>;
   marketComparison?: MarketComparisonItem[];
   polymathTiers?: PolymathTier[];
+  worldNodes?: WorldNode[];
   legalFramework?: LegalClause[];
 }

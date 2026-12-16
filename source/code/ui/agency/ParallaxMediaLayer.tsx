@@ -1,14 +1,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useStore } from '@nanostores/react';
+import { holidayStore } from '@/stores/theme';
+import { PerlinBackground } from '@/ui/agency/PerlinBackground';
 
 /**
- * Full-bleed Earth-contour parallax background + theme-compliant SVG sprite
- * sticky parallax ornaments across top and bottom of the site layout.
+ * Full-bleed Earth-contour parallax background + Perlin noise soft-light backdrop
+ * + theme-compliant SVG sprite sticky parallax ribbons + optional Holiday Snowfall.
  */
 export const ParallaxMediaLayer: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
+  const holiday = useStore(holidayStore) === 'true';
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -104,7 +108,34 @@ export const ParallaxMediaLayer: React.FC = () => {
               'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.86) 72%, rgba(9, 9, 11, 0.98) 100%)',
           }}
         />
+        <div
+          className="hidden light:block absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(250, 250, 250, 0.72) 0%, rgba(250, 250, 250, 0.92) 72%, rgba(250, 250, 250, 0.98) 100%)',
+          }}
+        />
+        <PerlinBackground />
       </div>
+
+      {/* Holiday Mode Snowfall Overlay (when ❄️ toggled) */}
+      {holiday && (
+        <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden" aria-hidden="true">
+          {Array.from({ length: 24 }).map((_, i) => (
+            <span
+              key={i}
+              className="absolute -top-6 text-sm sm:text-base opacity-70 animate-[ds-snow_9s_linear_infinite]"
+              style={{
+                left: `${(i * 4.2) % 98}%`,
+                animationDelay: `${(i * 0.45) % 8}s`,
+                animationDuration: `${7 + (i % 5)}s`,
+              }}
+            >
+              ❄️
+            </span>
+          ))}
+        </div>
+      )}
 
       {/* Top Sticky Theme-Compliant SVG Sprite Parallax Ribbon */}
       <div

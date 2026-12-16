@@ -1,0 +1,177 @@
+{
+  :props {
+    :title "Resource Cascades"
+    :subtitle "100+ sovereign engineering specs, EDN blueprints, legal templates, and field kits."
+    :categories [
+      {
+        :id "architecture"
+        :name "01 · Functional & EDN Architecture"
+        :items [
+          {:id "r-001" :title "EDN-First Single Catch-Route Spec" :tag "Blueprint" :href "/lexicon"}
+          {:id "r-002" :title "Functional Core, Imperative Shell Guide" :tag "Pattern" :href "/lexicon"}
+          {:id "r-003" :title "Unidirectional MVU / re-frame Data Flow" :tag "Pattern" :href "/architecture"}
+          {:id "r-004" :title "Hexagonal Ports & Adapters Contract" :tag "Pattern" :href "/architecture"}
+          {:id "r-005" :title "CQRS & Event Sourcing Fold Ledger" :tag "Pattern" :href "/economy"}
+          {:id "r-006" :title "Layered Subscriptions ViewModel" :tag "Pattern" :href "/lexicon"}
+          {:id "r-007" :title "Transducer Zero-Allocation Pipelines" :tag "Clojure" :href "/love"}
+          {:id "r-008" :title "Pure Function Composition (comp)" :tag "Clojure" :href "/love"}
+          {:id "r-009" :title "Threading Macros (-> / ->>) Standard" :tag "Clojure" :href "/love"}
+          {:id "r-010" :title "Immutable State Audit Trail Spec" :tag "Security" :href "/legal"}
+        ]
+      }
+      {
+        :id "cms-infra"
+        :name "02 · Multi-Tenant CMS & Sevalla"
+        :items [
+          {:id "r-011" :title "Sevalla Static Site + Node App Blueprint" :tag "Infra" :href "/products"}
+          {:id "r-012" :title "Clerk JWT Org-Scoped Tenant Derivation" :tag "Auth" :href "/account"}
+          {:id "r-013" :title "GitHub App Installation Token Broker" :tag "GitHub" :href "/products"}
+          {:id "r-014" :title "Constant-Time HMAC Webhook Verification" :tag "Security" :href "/legal"}
+          {:id "r-015" :title "Neon Postgres Row-Level Security Schema" :tag "Database" :href "/products"}
+          {:id "r-016" :title "Cloudflare R2 Zero-Egress Media Prefixing" :tag "Storage" :href "/products"}
+          {:id "r-017" :title "Signed Single-Use Client Invite URLs" :tag "Onboarding" :href "/account"}
+          {:id "r-018" :title "Automated Case Start & Closure Runbook" :tag "Ops" :href "/goals"}
+          {:id "r-019" :title "GoDaddy REST DNS Automation Script" :tag "DNS" :href "/products"}
+          {:id "r-020" :title "Cross-Tenant Negative CI Test Suite" :tag "QA" :href "/specification"}
+        ]
+      }
+      {
+        :id "design-systems"
+        :name "03 · UI Styles & Typography"
+        :items [
+          {:id "r-021" :title "Italiana + Cormorant Garamond Type Scale" :tag "Type" :href "/lexicon"}
+          {:id "r-022" :title "Mono B+W + Sovereign Cobalt Tokens" :tag "Color" :href "/lexicon"}
+          {:id "r-023" :title "WebGL2 Liquid Glass Refraction Layer" :tag "Shader" :href "/lexicon"}
+          {:id "r-024" :title "Perlin Noise Soft-Light Backdrop Engine" :tag "Canvas" :href "/lexicon"}
+          {:id "r-025" :title "SVG Sprite Theme-Compliant Parallax" :tag "SVG" :href "/brand"}
+          {:id "r-026" :title "High-FPS rAF Aesthetic Cursor" :tag "Motion" :href "/lexicon"}
+          {:id "r-027" :title "WCAG AA Light & Dark Contrast Matrix" :tag "A11y" :href "/lexicon"}
+          {:id "r-028" :title "Bento Grid Asymmetric Tile Contract" :tag "Layout" :href "/lexicon"}
+          {:id "r-029" :title "Data Brutalism Dense Console Spec" :tag "Layout" :href "/lexicon"}
+          {:id "r-030" :title "Editorial Broadsheet Double-Hairline Rules" :tag "Layout" :href "/lexicon"}
+        ]
+      }
+      {
+        :id "pricing-economics"
+        :name "04 · 50% Market Pricing & Economics"
+        :items [
+          {:id "r-031" :title "Personal Practice + CMS ($1,750 vs $3,500)" :tag "Pricing" :href "/pricing"}
+          {:id "r-032" :title "Brand Identity & Type ($2,500 vs $5,000)" :tag "Pricing" :href "/pricing"}
+          {:id "r-033" :title "Micro-Niche Algorithmic App ($6k vs $12k)" :tag "Pricing" :href "/pricing"}
+          {:id "r-034" :title "Annual Case Stewardship ($500 vs $1,200)" :tag "Pricing" :href "/pricing"}
+          {:id "r-035" :title "Semi-Annual $250 Ledger Model" :tag "Pricing" :href "/pricing"}
+          {:id "r-036" :title "Atelier Solidarité Sliding-Scale Waiver" :tag "Solidarity" :href "/humanitarian"}
+          {:id "r-037" :title "Zero-Ops Static Hosting Cost Calculator" :tag "Calc" :href "/pricing"}
+          {:id "r-038" :title "Polymath Micro-Niche Positioning Playbook" :tag "Strategy" :href "/services"}
+          {:id "r-039" :title "Job-Signal Infometrics Outreach Brief" :tag "Growth" :href "/services"}
+          {:id "r-040" :title "Open-Core Crowdfunding & DeSci Kit" :tag "Funding" :href "/funding"}
+        ]
+      }
+      {
+        :id "legal-governance"
+        :name "05 · Legal & Sovereign Governance"
+        :items [
+          {:id "r-041" :title "Master Services & Case Agreement (MSA)" :tag "Legal" :href "/legal"}
+          {:id "r-042" :title "100% Sovereign IP Assignment Clause" :tag "IP" :href "/legal"}
+          {:id "r-043" :title "Multi-Tenant Data Isolation Policy" :tag "Privacy" :href "/legal"}
+          {:id "r-044" :title "Humanitarian Pro-Bono Charter" :tag "Charter" :href "/humanitarian"}
+          {:id "r-045" :title "Fixed-Scope Change Order Protocol" :tag "Legal" :href "/legal"}
+          {:id "r-046" :title "Client Repo Handover & Closure Checklist" :tag "Closure" :href "/legal"}
+          {:id "r-047" :title "Memorabilia Receipt Archival Standard" :tag "Audit" :href "/account"}
+          {:id "r-048" :title "One-Business-Day SLA Commitment" :tag "SLA" :href "/legal"}
+          {:id "r-049" :title "Zero Vendor Lock-In Guarantee" :tag "Policy" :href "/legal"}
+          {:id "r-050" :title "A-Z Disclaimers & Terms Registry" :tag "Legal" :href "/disclaimers"}
+        ]
+      }
+      {
+        :id "love-templates-a"
+        :name "06 · LOVE-UI Dev & Creative Kits"
+        :items [
+          {:id "r-051" :title "001 · IDE / Code Editor Meta-Template" :tag "Dev" :href "/lexicon"}
+          {:id "r-052" :title "003 · API Client Three-Pane Template" :tag "Dev" :href "/lexicon"}
+          {:id "r-053" :title "004 · Database GUI Grid Template" :tag "Dev" :href "/lexicon"}
+          {:id "r-054" :title "006 · DevOps Monitor Rail Template" :tag "Dev" :href "/lexicon"}
+          {:id "r-055" :title "010 · Schema Designer Canvas Template" :tag "Dev" :href "/lexicon"}
+          {:id "r-056" :title "016 · Raster Image Editor Template" :tag "Creative" :href "/lexicon"}
+          {:id "r-057" :title "018 · Multitrack Video Editor Template" :tag "Creative" :href "/lexicon"}
+          {:id "r-058" :title "019 · Audio DAW Mixer Template" :tag "Creative" :href "/lexicon"}
+          {:id "r-059" :title "022 · UI Design Tool Inspector Template" :tag "Creative" :href "/lexicon"}
+          {:id "r-060" :title "029 · Generative Art Studio Template" :tag "Creative" :href "/lexicon"}
+        ]
+      }
+      {
+        :id "love-templates-b"
+        :name "07 · LOVE-UI Commerce & Health Kits"
+        :items [
+          {:id "r-061" :title "083 · Point of Sale (POS) Grid Template" :tag "Commerce" :href "/lexicon"}
+          {:id "r-062" :title "088 · Banking & Ledger Dashboard" :tag "Finance" :href "/lexicon"}
+          {:id "r-063" :title "089 · Trading Candlestick & Orderbook" :tag "Finance" :href "/lexicon"}
+          {:id "r-064" :title "091 · Freelance Invoicing Editor" :tag "Finance" :href "/lexicon"}
+          {:id "r-065" :title "095 · Deal Pipeline CRM Template" :tag "Sales" :href "/lexicon"}
+          {:id "r-066" :title "120 · Patient Medical Records Timeline" :tag "Health" :href "/lexicon"}
+          {:id "r-067" :title "121 · Telemedicine Video + Chart" :tag "Health" :href "/lexicon"}
+          {:id "r-068" :title "123 · Clinical Therapy Journal" :tag "Health" :href "/lexicon"}
+          {:id "r-069" :title "126 · Clinician Vitals Dashboard" :tag "Health" :href "/lexicon"}
+          {:id "r-070" :title "128 · Hospital Ops Bedmap Board" :tag "Health" :href "/lexicon"}
+        ]
+      }
+      {
+        :id "love-templates-c"
+        :name "08 · LOVE-UI Science, Civic & Logistics"
+        :items [
+          {:id "r-071" :title "129 · Lab Notebook Protocol Template" :tag "Science" :href "/lexicon"}
+          {:id "r-072" :title "130 · Data Analysis Notebook" :tag "Science" :href "/lexicon"}
+          {:id "r-073" :title "136 · Climate Map & Projections" :tag "Science" :href "/lexicon"}
+          {:id "r-074" :title "141 · Civic Voting Ballot & Receipt" :tag "Civic" :href "/lexicon"}
+          {:id "r-075" :title "143 · Constituent Casework Queue" :tag "Civic" :href "/lexicon"}
+          {:id "r-076" :title "145 · Public Budget Treemap" :tag "Civic" :href "/lexicon"}
+          {:id "r-077" :title "151 · Emergency Alerts Incident Map" :tag "Civic" :href "/lexicon"}
+          {:id "r-078" :title "153 · Fleet Management Telemetry Map" :tag "Logistics" :href "/lexicon"}
+          {:id "r-079" :title "155 · Warehouse Bin & Pick Queue" :tag "Logistics" :href "/lexicon"}
+          {:id "r-080" :title "156 · Route Planner Stop Optimizer" :tag "Logistics" :href "/lexicon"}
+        ]
+      }
+      {
+        :id "localization-field"
+        :name "09 · Multilingual & Humanitarian Kits"
+        :items [
+          {:id "r-081" :title "EN / FR / HT Deterministic i18n Overlays" :tag "i18n" :href "/humanitarian"}
+          {:id "r-082" :title "Low-Bandwidth Android Form Pattern" :tag "Field" :href "/work/lakay-housing"}
+          {:id "r-083" :title "SMS & WhatsApp Fallback Routing" :tag "Field" :href "/work/cap-sante"}
+          {:id "r-084" :title "72-Hour Rapid Response Microsite Kit" :tag "Crisis" :href "/work/diaspora-dispatch"}
+          {:id "r-085" :title "Pictogram-First Maternal Triage Deck" :tag "Health" :href "/work/cap-sante"}
+          {:id "r-086" :title "QR Merchant Receipt Micro-App" :tag "Fintech" :href "/work/bonjou-pay"}
+          {:id "r-087" :title "Audio-Guided Cultural Archive Map" :tag "Culture" :href "/work/jacmel-biennale"}
+          {:id "r-088" :title "Direct-Trade Batch Provenance Ledger" :tag "Agro" :href "/work/cayes-agro"}
+          {:id "r-089" :title "Offline-Capable Kreyòl Intake Forms" :tag "Field" :href "/work/lakay-housing"}
+          {:id "r-090" :title "Diaspora Remittance Identity Kit" :tag "Brand" :href "/work/bonjou-pay"}
+        ]
+      }
+      {
+        :id "logos-ecosystem"
+        :name "10 · LOGOS-OS & LOVE Metalanguage"
+        :items [
+          {:id "r-091" :title "L.O.V.E. Bracket-Only RPN Specification" :tag "Lang" :href "/love"}
+          {:id "r-092" :title "ViewConfIR (:props :schema :data) Spec" :tag "EDN" :href "/specification"}
+          {:id "r-093" :title "Mach 1 Neuro-Symbolic Kernel" :tag "Kernel" :href "/architecture"}
+          {:id "r-094" :title "Teleological Economy & Eversion" :tag "Theory" :href "/economy"}
+          {:id "r-095" :title "Foremerge Multi-Agent Coordination" :tag "Agents" :href "/agents"}
+          {:id "r-096" :title "12 Sectors of Human Control Index" :tag "Sectors" :href "/sectors"}
+          {:id "r-097" :title "World & Cybernetics Citations" :tag "Research" :href "/citations"}
+          {:id "r-098" :title "Transmissions & Field Journal" :tag "Journal" :href "/journal"}
+          {:id "r-099" :title "Living Updates & Release Notes" :tag "Updates" :href "/updates"}
+          {:id "r-100" :title "Complete Site Tree & Sitemap" :tag "Index" :href "/sitemap"}
+        ]
+      }
+    ]
+  }
+  :schema {
+    :title {:type "string"}
+    :subtitle {:type "string"}
+    :categories {:type "array"}
+  }
+  :data {
+    :adapter "edn"
+    :source "confs/resources.edn"
+  }
+}

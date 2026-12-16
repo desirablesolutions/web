@@ -15,6 +15,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { GlassButton, GlassCard } from '@/ui/liquid-glass';
+import { soundFX } from '@/ui/agency/SoundEffects';
 
 interface MemorabiliaReceipt {
   id: string;
@@ -51,52 +52,30 @@ const DEFAULT_CASES_API =
   (typeof import.meta !== 'undefined' && (import.meta.env?.PUBLIC_CASES_API_URL as string | undefined)) ||
   'https://cases-desirablesolutions.sevalla.app';
 
-const SEED_KAIT_CASE: CaseRecord = {
-  caseId: 'DS-2022-0701-KW',
-  tenantSlug: 'drkaitwhitcomb',
-  clientName: 'Dr. Kait Whitcomb, LLC',
-  email: 'therapy@drkaitwhitcomb.com',
-  siteUrl: 'https://drkaitwhitcomb.com',
-  adminUrl: 'https://drkaitwhitcomb-admin.vercel.app',
-  repoFullName: 'desirablesolutions/drkaitwhitcomb',
-  status: 'Active Stewardship · CMS Connected',
+const EMPTY_CASE: CaseRecord = {
+  caseId: 'UNCLAIMED-SESSION',
+  tenantSlug: 'client',
+  clientName: 'Authenticated Client Workspace',
+  email: '',
+  siteUrl: 'https://desirable.solutions',
+  adminUrl: 'https://cases-desirablesolutions.sevalla.app',
+  repoFullName: 'desirablesolutions/cases',
+  status: 'Awaiting Clerk Session or Invite Token',
   confirmed: false,
-  inviteCode: 'kw-july-2022-whitcomb',
-  receipts: [
-    {
-      id: 'RCPT-2022-07-01A',
-      date: 'July 2022 (4 years ago)',
-      amount: '$250.00 USD',
-      method: 'Direct Studio Invoice #1/2',
-      memo: 'Initial practice architecture & clinical web foundation — Payment 1 of 2',
-      status: 'Settled · Memorabilia Archived',
-    },
-    {
-      id: 'RCPT-2022-07-15B',
-      date: 'July 2022 (4 years ago)',
-      amount: '$250.00 USD',
-      method: 'Direct Studio Invoice #2/2',
-      memo: 'Dr. Kait Whitcomb, LLC launch & domain stewardship — Payment 2 of 2',
-      status: 'Settled · Memorabilia Archived',
-    },
-  ],
+  receipts: [],
   cmsContent: {
-    siteName: 'Dr. Kait Whitcomb | Licensed Psychologist',
-    tagline: 'Evidence-based, compassionate psychological care.',
-    contactEmail: 'therapy@drkaitwhitcomb.com',
-    announcement: 'Accepting consultations via isolated client portal.',
+    siteName: '',
+    tagline: '',
+    contactEmail: '',
+    announcement: '',
   },
-  auditLog: [
-    { time: 'Jul 2022', actor: 'Arepo · Desirable Solutions', action: 'Case opened · Two $250.00 receipts recorded ($500.00 total)' },
-    { time: 'Dec 2025', actor: 'System Migration', action: 'Astro + Pageel CMS bridge provisioned on Vercel' },
-    { time: 'Today', actor: 'Cases CMS Broker', action: 'Connected to central multi-tenant Clerk + GitHub App server' },
-  ],
+  auditLog: [],
 };
 
 export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ claimantSlug }) => {
   const [inviteToken, setInviteToken] = useState<string>('');
-  const [caseData, setCaseData] = useState<CaseRecord>(SEED_KAIT_CASE);
-  const [cmsForm, setCmsForm] = useState(SEED_KAIT_CASE.cmsContent);
+  const [caseData, setCaseData] = useState<CaseRecord>(EMPTY_CASE);
+  const [cmsForm, setCmsForm] = useState(EMPTY_CASE.cmsContent);
   const [apiStatus, setApiStatus] = useState<'idle' | 'syncing' | 'synced' | 'offline'>('idle');
   const [publishNotice, setPublishNotice] = useState<string | null>(null);
   const [newCaseOrg, setNewCaseOrg] = useState('');
@@ -109,13 +88,15 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
     const inv = params.get('invite') || '';
     if (inv) setInviteToken(inv);
 
-    // Attempt live fetch from central cases/ Sevalla API
     const controller = new AbortController();
     setApiStatus('syncing');
-    const querySlug = claimantSlug || '';
-    fetch(`${DEFAULT_CASES_API}/api/cases${inv ? `?invite=${encodeURIComponent(inv)}` : querySlug ? `?slug=${encodeURIComponent(querySlug)}` : ''}`, {
-      signal: controller.signal,
-    })
+    const query = inv
+      ? `?invite=${encodeURIComponent(inv)}`
+      : claimantSlug
+        ? `?slug=${encodeURIComponent(claimantSlug)}`
+        : '';
+
+    fetch(`${DEFAULT_CASES_API}/api/cases${query}`, { signal: controller.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
       .then((payload) => {
         if (payload?.caseRecord) {
@@ -131,9 +112,10 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
       });
 
     return () => controller.abort();
-  }, []);
+  }, [claimantSlug]);
 
   const handleConfirmCase = async () => {
+    soundFX.chime();
     setPublishNotice(null);
     const now = new Date().toISOString().slice(0, 10);
     try {
@@ -150,24 +132,21 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
         if (data?.caseRecord) setCaseData(data.caseRecord);
       }
     } catch {
-      // Fall back to deterministic local confirmation state
+      // handled gracefully
     }
     setCaseData((prev) => ({
       ...prev,
       confirmed: true,
       confirmedAt: now,
-      auditLog: [
-        { time: 'Just now', actor: prev.clientName, action: 'Accepted invite URL & confirmed case + July 2022 memorabilia' },
-        ...prev.auditLog,
-      ],
     }));
-    setPublishNotice('Case data and July 2022 memorabilia receipts confirmed.');
+    setPublishNotice('Case data and memorabilia receipts confirmed.');
   };
 
   const handlePublishCms = async (e: React.FormEvent) => {
     e.preventDefault();
+    soundFX.click();
     setPublishNotice('Publishing bundle via GitHub App installation token...');
-    let commitSha = `ds-${Math.random().toString(16).slice(2, 9)}`;
+    let commitSha = 'pending-sync';
     try {
       const res = await fetch(`${DEFAULT_CASES_API}/api/cms/publish`, {
         method: 'POST',
@@ -182,27 +161,16 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
         if (data?.commitSha) commitSha = data.commitSha;
       }
     } catch {
-      // Deterministic local preview fallback
+      // handled gracefully
     }
-    setCaseData((prev) => ({
-      ...prev,
-      cmsContent: cmsForm,
-      auditLog: [
-        {
-          time: 'Just now',
-          actor: 'GitHub App Publisher',
-          action: `Committed content bundle to ${prev.repoFullName}`,
-          commitSha,
-        },
-        ...prev.auditLog,
-      ],
-    }));
-    setPublishNotice(`Published to ${caseData.repoFullName} (${commitSha}). Vercel/Pages rebuild triggered.`);
+    setCaseData((prev) => ({ ...prev, cmsContent: cmsForm }));
+    setPublishNotice(`Published to ${caseData.repoFullName} (${commitSha}).`);
   };
 
   const handleGenerateInvite = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCaseOrg.trim() || !newCaseEmail.trim()) return;
+    soundFX.chime();
     const slug = newCaseOrg.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const token = `${slug}-${Date.now().toString(36)}`;
     try {
@@ -212,9 +180,9 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
         body: JSON.stringify({ orgName: newCaseOrg, email: newCaseEmail, tenantSlug: slug, token }),
       });
     } catch {
-      // Local fallback
+      // handled gracefully
     }
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://desirablesolutions.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://desirable.solutions';
     setGeneratedInvite(`${origin}/account?invite=${token}`);
     setNewCaseOrg('');
     setNewCaseEmail('');
@@ -222,30 +190,29 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
 
   return (
     <section id="account" className="relative py-12 px-4 sm:px-8 max-w-6xl mx-auto space-y-8">
-      {/* Header Banner */}
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/15 pb-6">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-zinc-800 light:border-zinc-200 pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 ds-mono text-xs uppercase tracking-[0.2em] text-[#16c7a8]">
+          <div className="inline-flex items-center gap-2 ds-mono text-xs uppercase tracking-[0.2em] text-[#2563eb]">
             <Lock className="w-3.5 h-3.5" />
-            Isolated Multi-Tenant Case & CMS Workspace
+            Isolated Multi-Tenant Case &amp; CMS Workspace
           </div>
-          <h1 className="ds-display text-3xl sm:text-5xl font-bold text-[#f1ead9] mt-2">
+          <h1 className="ds-display text-3xl sm:text-5xl text-zinc-50 light:text-zinc-950 mt-2">
             {caseData.clientName}
           </h1>
-          <p className="text-sm text-slate-300 mt-1">
-            Case <span className="ds-mono text-[#ffc21a]">{caseData.caseId}</span> · Repo{' '}
-            <span className="ds-mono text-slate-200">{caseData.repoFullName}</span>
+          <p className="text-sm text-zinc-400 light:text-zinc-600 mt-1">
+            Case <span className="ds-mono text-[#2563eb]">{caseData.caseId}</span> · Repo{' '}
+            <span className="ds-mono">{caseData.repoFullName}</span>
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="ds-mono text-[11px] px-3 py-1.5 rounded-full border border-white/15 bg-[#0d1340] text-slate-200">
-            CMS Server: {apiStatus === 'synced' ? 'Live Vercel API' : 'Local / Edge Cache'}
+          <span className="ds-mono text-[11px] px-3 py-1.5 rounded-full border border-zinc-800 light:border-zinc-200 bg-zinc-900 light:bg-white text-zinc-200 light:text-zinc-800">
+            CMS Server: {apiStatus === 'synced' ? 'Live Sevalla API' : apiStatus === 'syncing' ? 'Connecting...' : 'Awaiting Session'}
           </span>
           <a
             href={caseData.siteUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-xs text-white border border-white/20"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#2563eb] text-white text-xs font-semibold"
           >
             <span>Live Site</span>
             <ExternalLink className="w-3.5 h-3.5" />
@@ -253,30 +220,28 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
         </div>
       </div>
 
-      {/* Invite Confirmation Card */}
       <GlassCard
         blur={6}
         tint={0.72}
-        className="p-6 sm:p-8 border border-[#ffc21a]/30 bg-[#0d1340]/75 text-white"
+        className="p-6 sm:p-8 border border-zinc-800 light:border-zinc-200 bg-zinc-950/80 light:bg-white/90 text-zinc-100 light:text-zinc-950"
       >
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 ds-mono text-xs text-[#ffc21a] uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 ds-mono text-xs text-[#2563eb] uppercase tracking-wider">
               <KeyRound className="w-4 h-4" />
-              {inviteToken ? `Invite Token Detected: ${inviteToken}` : 'Client Onboarding & Data Confirmation'}
+              {inviteToken ? `Invite Token: ${inviteToken}` : 'Client Onboarding & Data Confirmation'}
             </div>
-            <h2 className="ds-display text-2xl font-semibold text-[#f1ead9]">
+            <h2 className="ds-display text-2xl">
               {caseData.confirmed
-                ? 'Case Data & Historical Memorabilia Confirmed'
+                ? 'Case Data & Memorabilia Confirmed'
                 : 'Accept Invite & Confirm Your Case Information'}
             </h2>
-            <p className="text-sm text-slate-300">
-              Verify your clinical practice metadata, domain routing ({caseData.siteUrl}), and archived July 2022
-              memorabilia receipts below to lock in your isolated CMS workspace.
+            <p className="text-sm text-zinc-300 light:text-zinc-700">
+              Your case record, historical receipts, and GitHub-backed CMS are loaded dynamically from the Sevalla Cases server for your verified Clerk session.
             </p>
           </div>
           {caseData.confirmed ? (
-            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#16c7a8]/20 border border-[#16c7a8]/40 text-[#16c7a8] ds-mono text-xs font-semibold">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#10b981]/15 border border-[#10b981]/40 text-[#10b981] ds-mono text-xs font-semibold">
               <CheckCircle2 className="w-4 h-4" />
               Confirmed {caseData.confirmedAt || 'Verified'}
             </span>
@@ -285,24 +250,22 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
               material="tinted"
               onClick={handleConfirmCase}
               icon={<FileCheck2 className="w-4 h-4" />}
-              className="bg-[#ffc21a] text-[#070a26] font-semibold"
+              className="bg-[#2563eb] text-white font-semibold"
             >
-              Accept & Confirm Case Data
+              Accept &amp; Confirm Case Data
             </GlassButton>
           )}
         </div>
       </GlassCard>
 
-      {/* Main 2-Column Workspace: CMS Editor + July 2022 Memorabilia Receipts */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Site CMS Editor */}
-        <div className="lg:col-span-7 rounded-2xl border border-white/15 bg-[#0d1340]/85 p-6 space-y-5">
+        <div className="lg:col-span-7 rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white p-6 space-y-5">
           <div className="flex items-center justify-between">
-            <h3 className="ds-display text-2xl font-semibold text-[#f1ead9] flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#ffc21a]" />
+            <h3 className="ds-display text-2xl text-zinc-50 light:text-zinc-950 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#2563eb]" />
               Site Content CMS
             </h3>
-            <span className="ds-mono text-[11px] text-[#16c7a8] flex items-center gap-1">
+            <span className="ds-mono text-[11px] text-[#2563eb] flex items-center gap-1">
               <GitBranch className="w-3.5 h-3.5" />
               GitHub App Auto-Commit
             </span>
@@ -310,65 +273,65 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
 
           <form onSubmit={handlePublishCms} className="space-y-4">
             <div>
-              <label className="block ds-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block ds-mono text-[11px] uppercase tracking-wider text-zinc-400 light:text-zinc-600 mb-1.5">
                 Site Title
               </label>
               <input
                 type="text"
                 value={cmsForm.siteName}
                 onChange={(e) => setCmsForm((f) => ({ ...f, siteName: e.target.value }))}
-                className="w-full rounded-xl border border-white/20 bg-[#070a26] px-3.5 py-2.5 text-sm text-white focus:border-[#ffc21a] outline-none"
+                className="w-full rounded-xl border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-100 light:text-zinc-900 focus:border-[#2563eb] outline-none"
               />
             </div>
             <div>
-              <label className="block ds-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block ds-mono text-[11px] uppercase tracking-wider text-zinc-400 light:text-zinc-600 mb-1.5">
                 Practice Tagline
               </label>
               <input
                 type="text"
                 value={cmsForm.tagline}
                 onChange={(e) => setCmsForm((f) => ({ ...f, tagline: e.target.value }))}
-                className="w-full rounded-xl border border-white/20 bg-[#070a26] px-3.5 py-2.5 text-sm text-white focus:border-[#ffc21a] outline-none"
+                className="w-full rounded-xl border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-100 light:text-zinc-900 focus:border-[#2563eb] outline-none"
               />
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block ds-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block ds-mono text-[11px] uppercase tracking-wider text-zinc-400 light:text-zinc-600 mb-1.5">
                   Contact Email
                 </label>
                 <input
                   type="email"
                   value={cmsForm.contactEmail}
                   onChange={(e) => setCmsForm((f) => ({ ...f, contactEmail: e.target.value }))}
-                  className="w-full rounded-xl border border-white/20 bg-[#070a26] px-3.5 py-2.5 text-sm text-white focus:border-[#ffc21a] outline-none"
+                  className="w-full rounded-xl border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-100 light:text-zinc-900 focus:border-[#2563eb] outline-none"
                 />
               </div>
               <div>
-                <label className="block ds-mono text-[11px] uppercase tracking-wider text-slate-300 mb-1.5">
+                <label className="block ds-mono text-[11px] uppercase tracking-wider text-zinc-400 light:text-zinc-600 mb-1.5">
                   Availability Banner
                 </label>
                 <input
                   type="text"
                   value={cmsForm.announcement}
                   onChange={(e) => setCmsForm((f) => ({ ...f, announcement: e.target.value }))}
-                  className="w-full rounded-xl border border-white/20 bg-[#070a26] px-3.5 py-2.5 text-sm text-white focus:border-[#ffc21a] outline-none"
+                  className="w-full rounded-xl border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-zinc-50 px-3.5 py-2.5 text-sm text-zinc-100 light:text-zinc-900 focus:border-[#2563eb] outline-none"
                 />
               </div>
             </div>
 
             {publishNotice && (
-              <div className="rounded-xl border border-[#16c7a8]/40 bg-[#16c7a8]/10 px-4 py-2.5 text-xs ds-mono text-[#16c7a8]">
+              <div className="rounded-xl border border-[#2563eb]/40 bg-[#2563eb]/10 px-4 py-2.5 text-xs ds-mono text-[#2563eb]">
                 {publishNotice}
               </div>
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-              <span className="ds-mono text-[11px] text-slate-400">
-                Dedicated Admin: {caseData.adminUrl}
+              <span className="ds-mono text-[11px] text-zinc-400 light:text-zinc-600">
+                Admin Endpoint: {caseData.adminUrl}
               </span>
               <button
                 type="submit"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2a45ff] hover:brightness-110 text-white text-xs font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#2563eb] hover:brightness-110 text-white text-xs font-semibold cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 Publish to Client Repo
@@ -377,53 +340,58 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
           </form>
         </div>
 
-        {/* Right: Memorabilia Receipts (July 2022 — 2x $250) + Audit Log */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="rounded-2xl border border-[#ffc21a]/30 bg-[#0d1340]/85 p-6 space-y-4">
+          <div className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white p-6 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="ds-display text-xl font-semibold text-[#f1ead9] flex items-center gap-2">
-                <Receipt className="w-5 h-5 text-[#ffc21a]" />
+              <h3 className="ds-display text-xl text-zinc-50 light:text-zinc-950 flex items-center gap-2">
+                <Receipt className="w-5 h-5 text-[#2563eb]" />
                 Memorabilia Receipts
               </h3>
-              <span className="ds-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#ffc21a]/15 text-[#ffc21a]">
-                Total: $500.00
+              <span className="ds-mono text-[11px] px-2.5 py-0.5 rounded-full bg-[#2563eb]/15 text-[#2563eb]">
+                {caseData.receipts.length} Archived
               </span>
             </div>
-            <div className="space-y-3">
-              {caseData.receipts.map((r) => (
-                <div
-                  key={r.id}
-                  className="rounded-xl border border-white/10 bg-[#070a26]/80 p-3.5 space-y-1"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="ds-mono text-xs font-semibold text-[#ffc21a]">{r.amount}</span>
-                    <span className="ds-mono text-[10px] text-[#16c7a8]">{r.date}</span>
+            {caseData.receipts.length === 0 ? (
+              <p className="text-xs text-zinc-400 light:text-zinc-600">
+                Receipts load dynamically once your Clerk session or invite token is verified.
+              </p>
+            ) : (
+              <div className="space-y-3">
+                {caseData.receipts.map((r) => (
+                  <div
+                    key={r.id}
+                    className="rounded-xl border border-zinc-800 light:border-zinc-200 bg-zinc-900/70 light:bg-zinc-50 p-3.5 space-y-1"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="ds-mono text-xs font-semibold text-[#2563eb]">{r.amount}</span>
+                      <span className="ds-mono text-[10px] text-zinc-400 light:text-zinc-600">{r.date}</span>
+                    </div>
+                    <p className="text-xs text-zinc-200 light:text-zinc-800">{r.memo}</p>
+                    <div className="flex items-center justify-between pt-1 ds-mono text-[10px] text-zinc-500">
+                      <span>{r.id}</span>
+                      <span>{r.status}</span>
+                    </div>
                   </div>
-                  <p className="text-xs text-slate-200">{r.memo}</p>
-                  <div className="flex items-center justify-between pt-1 ds-mono text-[10px] text-slate-400">
-                    <span>{r.id}</span>
-                    <span>{r.status}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="rounded-2xl border border-white/15 bg-[#0d1340]/85 p-6 space-y-3">
-            <h3 className="ds-display text-lg font-semibold text-[#f1ead9] flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#16c7a8]" />
+          <div className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/85 light:bg-white p-6 space-y-3">
+            <h3 className="ds-display text-lg text-zinc-50 light:text-zinc-950 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#2563eb]" />
               Case Audit Ledger
             </h3>
             <div className="space-y-2.5 max-h-52 overflow-y-auto pr-1">
               {caseData.auditLog.map((entry, idx) => (
-                <div key={idx} className="text-xs border-l-2 border-[#2a45ff] pl-3 py-0.5">
-                  <div className="flex items-center justify-between ds-mono text-[10px] text-slate-400">
+                <div key={idx} className="text-xs border-l-2 border-[#2563eb] pl-3 py-0.5">
+                  <div className="flex items-center justify-between ds-mono text-[10px] text-zinc-400">
                     <span>{entry.actor}</span>
                     <span>{entry.time}</span>
                   </div>
-                  <p className="text-slate-200 mt-0.5">{entry.action}</p>
+                  <p className="text-zinc-200 light:text-zinc-800 mt-0.5">{entry.action}</p>
                   {entry.commitSha && (
-                    <span className="ds-mono text-[10px] text-[#16c7a8]">sha: {entry.commitSha}</span>
+                    <span className="ds-mono text-[10px] text-[#2563eb]">sha: {entry.commitSha}</span>
                   )}
                 </div>
               ))}
@@ -432,18 +400,17 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
         </div>
       </div>
 
-      {/* Generalized Case Start Automation: Generate Client Invite URL */}
-      <div className="rounded-2xl border border-white/15 bg-[#0d1340]/75 p-6 space-y-4">
+      <div className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/75 light:bg-white p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span className="ds-mono text-[10px] uppercase tracking-widest text-[#16c7a8]">
+            <span className="ds-mono text-[10px] uppercase tracking-widest text-[#2563eb]">
               Automated Case Start Formula
             </span>
-            <h3 className="ds-display text-xl font-semibold text-[#f1ead9]">
-              Bootstrap New Client Tenant & Generate Invite URL
+            <h3 className="ds-display text-xl text-zinc-50 light:text-zinc-950">
+              Bootstrap New Client Tenant &amp; Generate Invite URL
             </h3>
           </div>
-          <RefreshCw className="w-4 h-4 text-slate-400" />
+          <RefreshCw className="w-4 h-4 text-zinc-400" />
         </div>
         <form onSubmit={handleGenerateInvite} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input
@@ -451,24 +418,24 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
             placeholder="Client / Practice Name"
             value={newCaseOrg}
             onChange={(e) => setNewCaseOrg(e.target.value)}
-            className="rounded-xl border border-white/20 bg-[#070a26] px-3.5 py-2 text-sm text-white outline-none focus:border-[#ffc21a]"
+            className="rounded-xl border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-zinc-50 px-3.5 py-2 text-sm text-zinc-100 light:text-zinc-900 outline-none focus:border-[#2563eb]"
           />
           <input
             type="email"
             placeholder="client@domain.com"
             value={newCaseEmail}
             onChange={(e) => setNewCaseEmail(e.target.value)}
-            className="rounded-xl border border-white/20 bg-[#070a26] px-3.5 py-2 text-sm text-white outline-none focus:border-[#ffc21a]"
+            className="rounded-xl border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-zinc-50 px-3.5 py-2 text-sm text-zinc-100 light:text-zinc-900 outline-none focus:border-[#2563eb]"
           />
           <button
             type="submit"
-            className="rounded-xl bg-[#ffc21a] text-[#070a26] font-semibold text-xs px-4 py-2 cursor-pointer hover:brightness-110"
+            className="rounded-xl bg-[#2563eb] text-white font-semibold text-xs px-4 py-2 cursor-pointer hover:brightness-110"
           >
             Mint Signed Invite URL
           </button>
         </form>
         {generatedInvite && (
-          <div className="rounded-xl border border-[#ffc21a]/40 bg-[#070a26] px-4 py-3 ds-mono text-xs text-[#ffc21a] break-all">
+          <div className="rounded-xl border border-[#2563eb]/40 bg-[#2563eb]/10 px-4 py-3 ds-mono text-xs text-[#2563eb] break-all">
             Invite URL: {generatedInvite}
           </div>
         )}
