@@ -37,6 +37,7 @@ import { GlassButton, GlassCard } from '@/ui/liquid-glass';
 import { HolidayOrnaments } from '@/ui/components/holiday-ornaments';
 import { useHolidayStore } from '@/stores/holiday';
 import { themeStore } from '@/stores/theme';
+import { routeList } from '@/routes';
 import { soundFX } from '@/ui/agency/SoundEffects';
 import type { AgencyProps, LocaleCode } from '@/ui/agency/types';
 
@@ -480,6 +481,55 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
       );
     }
 
+    if (routePath === '/404') {
+      return (
+        <main className="py-24 px-4 sm:px-8 max-w-2xl mx-auto text-center space-y-6">
+          <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#2563eb]">
+            ERROR 404 · ROUTE NOT FOUND
+          </span>
+          <h1 className="ds-display text-7xl sm:text-8xl text-zinc-50 light:text-zinc-950">404</h1>
+          <p className="text-sm sm:text-base text-zinc-300 light:text-zinc-700 leading-relaxed">
+            This coordinate is not registered in our EDN route table. Return to the studio home or explore our services and 1/2 market pricing.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <a href="/" className="px-5 py-2.5 rounded-full bg-[#2563eb] text-white text-xs font-semibold">
+              Return Home
+            </a>
+            <a href="/sitemap" className="px-5 py-2.5 rounded-full border border-zinc-700 light:border-zinc-300 text-xs ds-mono">
+              View Sitemap
+            </a>
+          </div>
+        </main>
+      );
+    }
+
+    if (routePath === '/sitemap') {
+      return (
+        <main className="py-16 px-4 sm:px-8 max-w-5xl mx-auto space-y-8">
+          <div>
+            <span className="ds-mono text-xs uppercase tracking-[0.22em] text-[#2563eb]">
+              EDN ROUTE REGISTRY
+            </span>
+            <h1 className="ds-display text-4xl sm:text-6xl text-zinc-50 light:text-zinc-950 mt-2">
+              Complete Site Tree
+            </h1>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {routeList.map((r) => (
+              <a
+                key={r.id}
+                href={r.path}
+                className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/80 light:bg-white p-4 hover:border-[#2563eb] transition-colors space-y-1"
+              >
+                <div className="ds-mono text-xs text-[#2563eb]">{r.path}</div>
+                <div className="font-medium text-sm text-zinc-100 light:text-zinc-900">{r.title}</div>
+              </a>
+            ))}
+          </div>
+        </main>
+      );
+    }
+
     if (routePath === '/work') return <main>{renderWorkSection()}</main>;
     if (routePath === '/services') {
       return (
@@ -642,7 +692,7 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
                 <ul className="space-y-2.5 text-zinc-200 light:text-zinc-800">
                   <li><a href="/legal" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Scale className="w-3.5 h-3.5 text-[#2563eb]" />Legal &amp; MSA</a></li>
                   <li><a href="/sitemap" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Globe className="w-3.5 h-3.5 text-[#2563eb]" />Full Sitemap</a></li>
-                  <li><a href="/journal" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><FileText className="w-3.5 h-3.5 text-[#2563eb]" />Field Journal</a></li>
+                  <li><a href="/404" className="inline-flex items-center gap-2 hover:text-[#2563eb]"><Compass className="w-3.5 h-3.5 text-[#2563eb]" />404 Fallback</a></li>
                 </ul>
               </div>
               <div className="space-y-3">

@@ -1,8 +1,8 @@
 {
   :meta {
     :schema-version "1.0.0"
-    :generated-at "2026-12-16T14:59:32.343Z"
-    :hash "51032a046cbe76f5f27a52023872fd85bbfe0ee9e45e0987429cb2f9fa9d9e01"
+    :generated-at "2026-12-16T15:12:12.417Z"
+    :hash "266269a5506c7aea2810dd0b764c93c885c2d771ea66c61f64e361317f78743e"
     :module-count 61
   }
   :about {
@@ -12675,12 +12675,6 @@
   }
   :routes {
     :layouts {
-      :landing {
-        :main-class "relative z-10 w-full overflow-x-clip"
-      }
-      :detail {
-        :main-class "relative z-10 w-full overflow-x-clip pt-4 sm:pt-8 pb-20 px-4 sm:px-6 lg:px-10"
-      }
       :agency {
         :main-class "relative w-full overflow-x-clip"
       }
@@ -12690,20 +12684,10 @@
         :id "home"
         :path "/"
         :layout "agency"
-        :ambient false
         :schema-type "WebPage"
-        :title "Desirable Solutions — Studio & Case Portal"
-        :description "A creative studio for brands, institutions and humanitarian work. Every project is a case, tracked with care from first hello to last handover."
+        :title "Desirable Solutions — Sovereign Creative & Case Systems"
+        :description "A polymath creative & systems studio for brands, clinicians, institutions and humanitarian work. Every engagement is an automated case—delivered at 50% below market rate."
         :screens ["agency"]
-        :waypoints [
-          {:id "top"          :label "Studio Hero"                 :short-label "HERO"  :order "01"}
-          {:id "work"         :label "Selected Work"               :short-label "WORK"  :order "02"}
-          {:id "services"     :label "Services & Polymathy"        :short-label "SERV"  :order "03"}
-          {:id "pricing"      :label "1/2 Market Pricing"          :short-label "PRIC"  :order "04"}
-          {:id "legal"        :label "Legal & Case Governance"     :short-label "LEGL"  :order "05"}
-          {:id "atlas"        :label "Case Atlas"                  :short-label "ATLAS" :order "06"}
-          {:id "humanitarian" :label "Atelier Solidarité"          :short-label "SOL"   :order "07"}
-        ]
       }
       {
         :id "work"
@@ -12721,22 +12705,13 @@
       {:id "work-cayes-agro"        :path "/work/cayes-agro"        :name "agency" :layout "agency" :schema-type "WebPage" :title "Les Cayes Vetiver Co-op — Portfolio // Desirable Solutions" :description "Direct-trade export packaging and traceability ledger."}
       {:id "work-diaspora-dispatch" :path "/work/diaspora-dispatch" :name "agency" :layout "agency" :schema-type "WebPage" :title "Atelier Solidarité Dispatch — Portfolio // Desirable Solutions" :description "Cross-border emergency communications kit."}
       {
-        :id "atlas"
-        :path "/atlas"
-        :name "agency"
-        :layout "agency"
-        :schema-type "WebPage"
-        :title "Case Atlas — Desirable Solutions"
-        :description "Interactive map of active Desirable Solutions deployments across Haiti, Paris, and Atlanta."
-      }
-      {
         :id "services"
         :path "/services"
         :name "agency"
         :layout "agency"
         :schema-type "WebPage"
-        :title "Services — Desirable Solutions"
-        :description "Brand & identity, Astro web products, motion & art direction, humanitarian communications, and case portals."
+        :title "Services & Calculator — Desirable Solutions"
+        :description "Polymath services, interactive 1/2 market estimator, and automated case pipelines."
       }
       {
         :id "pricing-compare"
@@ -12765,10 +12740,19 @@
         :title "Legal & Case Governance — Desirable Solutions"
         :description "Master Services Agreement, sovereign IP assignment, multi-tenant Clerk isolation, and automated case start & closure terms."
       }
-      {:id "resources" :path "/resources" :name "agency" :layout "agency" :schema-type "WebPage" :title "Resources & Guides — Desirable Solutions" :description "EDN configuration guides, LOVE-UI templates, and agency onboarding handbooks."}
+      {:id "resources" :path "/resources" :name "agency" :layout "agency" :schema-type "WebPage" :title "100+ Resource Cascades — Desirable Solutions" :description "EDN configuration guides, LOVE-UI templates, and agency onboarding handbooks."}
       {:id "goals"     :path "/goals"     :name "agency" :layout "agency" :schema-type "WebPage" :title "Agency Goals & Foundation Formula — Desirable Solutions" :description "Our 50% market-rate mission, sovereign infrastructure, and automated case formula."}
-      {:id "products"  :path "/products"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Products & Open-Core Tools — Desirable Solutions" :description "Cases CMS, LOVE-UI, and LOGOS-OS sovereign tooling."}
-      {:id "creators"  :path "/creators"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Creators & Architect — Desirable Solutions" :description "Meet the polymath systems studio behind Desirable Solutions."}
+      {:id "products"  :path "/products"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Products & Cases CMS — Desirable Solutions" :description "Central Cases CMS, LOVE-UI, and sovereign client tooling."}
+      {:id "creators"  :path "/creators"  :name "agency" :layout "agency" :schema-type "WebPage" :title "Creators & Studio — Desirable Solutions" :description "Atlanta, Port-au-Prince, and Paris polymath systems studio."}
+      {
+        :id "atlas"
+        :path "/atlas"
+        :name "agency"
+        :layout "agency"
+        :schema-type "WebPage"
+        :title "World Atlas — Desirable Solutions"
+        :description "Global network of creators, clients, and Sevalla edge resources."
+      }
       {
         :id "humanitarian"
         :path "/humanitarian"
@@ -12779,144 +12763,13 @@
         :description "Pro bono, sliding scale, and 72-hour rapid response creative kits for those who serve."
       }
       {
-        :id "dashboard"
-        :path "/dashboard"
+        :id "sitemap"
+        :path "/sitemap"
         :name "agency"
         :layout "agency"
         :schema-type "WebPage"
-        :title "Isolated Case Dashboard — Desirable Solutions"
-        :description "Clerk-authenticated client case workspace, invite acceptance, memorabilia receipts, and GitHub-backed CMS publishing."
-      }
-      {
-        :id "about"
-        :path "/about"
-        :name "about"
-        :layout "detail"
-        :schema-type "AboutPage"
-        :title "About the Architect & LOGOS-OS // A Sovereign Micro-Universe"
-        :description "The genesis of LOGOS-OS Mach 1: An independent cognitive research operating system crafted by an architect confronting critical health decline, re-anchoring technology to human life."
-        :waypoints [
-          {:id "main-content" :label "Origin & Masthead"            :short-label "ORIG"  :order "01"}
-          {:id "genesis"      :label "Genesis & Clinical Urgency"   :short-label "GENS"  :order "02"}
-          {:id "pillars"      :label "Three Architectural Pillars"  :short-label "PILR"  :order "03"}
-          {:id "cta"          :label "Stand With the Architect"     :short-label "ACT"   :order "04"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "05"}
-        ]
-        :nav {
-          :label "ABOUT"
-          :short "ABT"
-          :order 0
-          :icon "compass"
-        }
-      }
-      {
-        :id "architecture"
-        :path "/architecture"
-        :name "architecture"
-        :layout "detail"
-        :schema-type "SoftwareApplication"
-        :title "Cognitive Kernel & The Arquilian Manifold // LOGOS-OS"
-        :description "Technical and ontological specifications of LOGOS-OS Mach 1. Discover the 3-tier cybernetic loop: semantic perception, teleological reasoning, and sovereign actuation."
-        :waypoints [
-          {:id "main-content" :label "Cognitive Kernel & Manifold"  :short-label "KERN"  :order "01"}
-          {:id "layers"       :label "3-Tier Cybernetic Loop"       :short-label "LOOP"  :order "02"}
-          {:id "benchmarks"   :label "Production Benchmarks"        :short-label "BNCH"  :order "03"}
-          {:id "releases"     :label "Client Binary Releases"       :short-label "BIN"   :order "04"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "05"}
-        ]
-        :nav {
-          :label "ARCHITECTURE"
-          :short "ARCH"
-          :order 1
-          :icon "layers"
-        }
-      }
-      {
-        :id "economy"
-        :path "/economy"
-        :name "economy"
-        :layout "detail"
-        :schema-type "SoftwareApplication"
-        :title "The Teleological Economy: Value Re-Anchored to Life // LOGOS-OS"
-        :description "Liberating human consciousness from algorithmic dopamine extraction. Explore the three-pillar economic architecture, calculate reclaimed time-capital, and discover sovereign access tiers."
-        :waypoints [
-          {:id "main-content"        :label "Teleological Economy"         :short-label "ECON" :order "01"}
-          {:id "eversion-derivation" :label "Economic Eversion Equation"   :short-label "MATH" :order "02"}
-          {:id "walkthrough"         :label "4-Stage Transition Guide"     :short-label "WALK" :order "03"}
-          {:id "simulator"           :label "Interactive Eversion Dial"    :short-label "SIM"  :order "04"}
-          {:id "pillars"             :label "Three Economic Pillars"       :short-label "PILR" :order "05"}
-          {:id "citations"           :label "Economic Citations"           :short-label "CITE" :order "06"}
-          {:id "cta"                 :label "Join the Sovereign Commons"   :short-label "JOIN" :order "07"}
-          {:id "footer"              :label "Operating Synthome & Terminal" :short-label "TERM" :order "08"}
-        ]
-        :nav {
-          :label "ECONOMY"
-          :short "ECON"
-          :order 2
-          :icon "coins"
-        }
-      }
-      {
-        :id "updates"
-        :path "/updates"
-        :name "updates"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Updates & Kernel Changelog // LOGOS-OS Mach 1"
-        :description "Latest telemetry, kernel architecture dispatches, and evolutionary updates on the LOGOS-OS living system."
-        :waypoints [
-          {:id "main-content" :label "Living Updates Timeline"     :short-label "UPDT"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-        :nav {
-          :label "UPDATES"
-          :short "UPDT"
-          :order 3
-          :icon "satellite"
-        }
-      }
-      {
-        :id "manifesto"
-        :path "/manifesto"
-        :name "manifesto"
-        :layout "detail"
-        :schema-type "CreativeWork"
-        :title "The Teleological Manifesto: Why a Micro-Universe Was Coded to Save a Life // LOGOS-OS"
-        :description "The foundational treatise of LOGOS-OS Mach 1. The pathology of algorithmic dopamine extraction, the four invariant axioms of sovereign cognition, and the sacred covenant of human preservation."
-        :waypoints [
-          {:id "main-content" :label "Teleological Manifesto"       :short-label "MANI"  :order "01"}
-          {:id "pathology"    :label "01 · Algorithmic Pathology"   :short-label "CH01"  :order "02"}
-          {:id "mortality"    :label "02 · Shadow of Mortality"     :short-label "CH02"  :order "03"}
-          {:id "axioms"       :label "03 · Four Invariant Axioms"   :short-label "AXIM"  :order "04"}
-          {:id "covenant"     :label "04 · The Survival Covenant"   :short-label "COVN"  :order "05"}
-          {:id "signature"    :label "Architect Signature & Action" :short-label "SIGN"  :order "06"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "07"}
-        ]
-        :nav {
-          :label "MANIFESTO"
-          :short "MANI"
-          :order 4
-          :icon "scroll"
-        }
-      }
-      {
-        :id "journal"
-        :path "/journal"
-        :name "journal"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Journal // Field Notes from the Kernel // LOGOS-OS"
-        :description "Field notes from the LOGOS kernel: architecture, semiotic theory, teleological navigation, semantic archival, and the reasoning behind the observables."
-        :waypoints [
-          {:id "main-content" :label "Transmissions & Field Notes" :short-label "JRNL"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-        :nav {
-          :label "JOURNAL"
-          :short "JRNL"
-          :order 5
-          :icon "book"
-        }
+        :title "Sitemap — Desirable Solutions"
+        :description "Complete EDN route index for Desirable Solutions."
       }
       {
         :id "account"
@@ -12928,440 +12781,13 @@
         :description "Isolated Clerk-authenticated workspace for case management, invite acceptance, memorabilia receipts, and GitHub-backed CMS publishing."
       }
       {
-        :id "account-plan"
-        :path "/account/plan"
-        :name "account"
-        :layout "detail"
+        :id "dashboard"
+        :path "/dashboard"
+        :name "agency"
+        :layout "agency"
         :schema-type "WebPage"
-        :title "Plan & Patronage // Account // LOGOS-OS"
-        :description "Manage your LOGOS-OS sovereign patronage plan and runtime entitlements."
-        :waypoints [
-          {:id "main-content" :label "Plan & Patronage"            :short-label "PLAN"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "account-status"
-        :path "/account/status"
-        :name "account"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Member Status // Account // LOGOS-OS"
-        :description "Live node telemetry, Trust XP, economic residual, and Hopf coherence status."
-        :waypoints [
-          {:id "main-content" :label "Member Status"               :short-label "STAT"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "account-version"
-        :path "/account/version"
-        :name "account"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Kernel Version // Account // LOGOS-OS"
-        :description "Kernel runtime version and compiled app.edn SHA-256 provenance."
-        :waypoints [
-          {:id "main-content" :label "Kernel Version"              :short-label "VER"   :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "account-help"
-        :path "/account/help"
-        :name "account"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Help & Support // Account // LOGOS-OS"
-        :description "Documentation, manifesto, updates timeline, and community support channels."
-        :waypoints [
-          {:id "main-content" :label "Help & Support"              :short-label "HELP"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "account-cart"
-        :path "/account/cart"
-        :name "account"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Sovereign Cart // Account // LOGOS-OS"
-        :description "Review your LOGOS-OS sovereign merch bag, adjust quantities, and proceed to Fourthwall checkout."
-        :waypoints [
-          {:id "main-content" :label "Sovereign Cart"              :short-label "CART"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "quotes"
-        :path "/quotes"
-        :name "quotes"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Quotes & Intellectual Lineage // LOGOS-OS"
-        :description "Inspirational quotations from R.J. Rummel, Norbert Wiener, Stafford Beer, Johan Galtung, Heinz von Foerster, Hannah Arendt, and Charlie Chaplin on peace, freedom, and human rights."
-        :waypoints [
-          {:id "main-content" :label "Voices of Peace & Freedom"   :short-label "QUOT"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "git"
-        :path "/git"
-        :name "git"
-        :layout "detail"
-        :schema-type "SoftwareSourceCode"
-        :title "Git Audit Explorer // logos-os // LOGOS-OS"
-        :description "Read-only public audit mirror of the logos-os organization repositories: web, logos-core, love-lang, foremerge, and conf-lib."
-        :waypoints [
-          {:id "main-content" :label "logos-os Repository Audit"   :short-label "GIT"   :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "git-org"
-        :path "/git/org"
-        :name "git"
-        :layout "detail"
-        :schema-type "Organization"
-        :title "logos-os Organization // Public Audit Repositories // LOGOS-OS"
-        :description "Centered organization profile for logos-os: browse web, logos-core, love-lang, foremerge, and conf-lib read-only public audit repositories."
-        :waypoints [
-          {:id "main-content" :label "logos-os Org Profile"        :short-label "ORG"   :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "theory"
-        :path "/theory"
-        :name "theory"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "Theory Compendium // Cybernetics, Information, Loops & Relationship // LOGOS-OS"
-        :description "A research compendium of Gregory Bateson's cybernetics, 12 grandparents of information theory, loops, systems, and human relationship, plus 3 pioneering Haitian contributors."
-        :waypoints [
-          {:id "main-content" :label "Theory Research Compendium"   :short-label "THRY"  :order "01"}
-          {:id "bateson"      :label "01 · Gregory Bateson"         :short-label "BATS"  :order "02"}
-          {:id "lacan"        :label "02 · Jacques Lacan"           :short-label "LACN"  :order "03"}
-          {:id "marx"         :label "03 · Karl Marx"               :short-label "MARX"  :order "04"}
-          {:id "grandparents" :label "04 · Twelve Pillars"          :short-label "12PL"  :order "05"}
-          {:id "haiti"        :label "05 · Haitian Contributors"    :short-label "HAIT"  :order "06"}
-          {:id "revolution"   :label "06 · Haiti 1791–1804"         :short-label "1791"  :order "07"}
-          {:id "citations"    :label "07 · Citations"               :short-label "CITE"  :order "08"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "09"}
-        ]
-      }
-      {:id "theory-gregory-bateson"        :path "/theory/gregory-bateson"        :name "theory" :layout "detail" :schema-type "WebPage" :title "Gregory Bateson // Theory // LOGOS-OS"        :description "Mini-bio, concepts, and LOGOS-OS synthesis for Gregory Bateson."}
-      {:id "theory-jacques-lacan"          :path "/theory/jacques-lacan"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Jacques Lacan // Theory // LOGOS-OS"          :description "Mini-bio, Borromean Sinthome concepts, and LOGOS-OS synthesis for Jacques Lacan."}
-      {:id "theory-karl-marx"              :path "/theory/karl-marx"              :name "theory" :layout "detail" :schema-type "WebPage" :title "Karl Marx // Theory // LOGOS-OS"              :description "Mini-bio, General Intellect concepts, and LOGOS-OS synthesis for Karl Marx."}
-      {:id "theory-claude-shannon"         :path "/theory/claude-shannon"         :name "theory" :layout "detail" :schema-type "WebPage" :title "Claude Shannon // Theory // LOGOS-OS"         :description "Mini-bio and information theory synthesis for Claude Shannon."}
-      {:id "theory-john-von-neumann"       :path "/theory/john-von-neumann"       :name "theory" :layout "detail" :schema-type "WebPage" :title "John von Neumann // Theory // LOGOS-OS"       :description "Mini-bio and game-theoretic synthesis for John von Neumann."}
-      {:id "theory-roger-penrose"          :path "/theory/roger-penrose"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Roger Penrose // Theory // LOGOS-OS"          :description "Mini-bio and non-computable geometry synthesis for Roger Penrose."}
-      {:id "theory-leo-buscaglia"          :path "/theory/leo-buscaglia"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Leo Buscaglia // Theory // LOGOS-OS"          :description "Mini-bio and relational love synthesis for Leo Buscaglia."}
-      {:id "theory-norbert-wiener"         :path "/theory/norbert-wiener"         :name "theory" :layout "detail" :schema-type "WebPage" :title "Norbert Wiener // Theory // LOGOS-OS"         :description "Mini-bio and cybernetics synthesis for Norbert Wiener."}
-      {:id "theory-stafford-beer"          :path "/theory/stafford-beer"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Stafford Beer // Theory // LOGOS-OS"          :description "Mini-bio and Viable System Model synthesis for Stafford Beer."}
-      {:id "theory-heinz-von-foerster"     :path "/theory/heinz-von-foerster"     :name "theory" :layout "detail" :schema-type "WebPage" :title "Heinz von Foerster // Theory // LOGOS-OS"     :description "Mini-bio and second-order cybernetics synthesis for Heinz von Foerster."}
-      {:id "theory-w-ross-ashby"           :path "/theory/w-ross-ashby"           :name "theory" :layout "detail" :schema-type "WebPage" :title "W. Ross Ashby // Theory // LOGOS-OS"          :description "Mini-bio and Law of Requisite Variety synthesis for W. Ross Ashby."}
-      {:id "theory-maturana-varela"        :path "/theory/maturana-varela"        :name "theory" :layout "detail" :schema-type "WebPage" :title "Maturana & Varela // Theory // LOGOS-OS"      :description "Mini-bio and autopoiesis synthesis for Humberto Maturana & Francisco Varela."}
-      {:id "theory-charles-sanders-peirce" :path "/theory/charles-sanders-peirce" :name "theory" :layout "detail" :schema-type "WebPage" :title "Charles Sanders Peirce // Theory // LOGOS-OS" :description "Mini-bio and triadic semiotics synthesis for Charles Sanders Peirce."}
-      {:id "theory-donella-meadows"        :path "/theory/donella-meadows"        :name "theory" :layout "detail" :schema-type "WebPage" :title "Donella Meadows // Theory // LOGOS-OS"        :description "Mini-bio and systems leverage points synthesis for Donella Meadows."}
-      {:id "theory-alan-turing"            :path "/theory/alan-turing"            :name "theory" :layout "detail" :schema-type "WebPage" :title "Alan Turing // Theory // LOGOS-OS"            :description "Mini-bio and universal computation synthesis for Alan Turing."}
-      {:id "theory-karl-popper"            :path "/theory/karl-popper"            :name "theory" :layout "detail" :schema-type "WebPage" :title "Karl Popper // Theory // LOGOS-OS"            :description "Mini-bio, Paradox of Tolerance, and Open Society synthesis for Karl Popper."}
-      {:id "theory-yonatan-zunger"         :path "/theory/yonatan-zunger"         :name "theory" :layout "detail" :schema-type "WebPage" :title "Yonatan Zunger // Theory // LOGOS-OS"         :description "Mini-bio and Tolerance as a Peace Treaty synthesis for Yonatan Zunger."}
-      {:id "theory-antenor-firmin"         :path "/theory/antenor-firmin"         :name "theory" :layout "detail" :schema-type "WebPage" :title "Anténor Firmin // Theory // LOGOS-OS"         :description "Mini-bio and systems anthropology synthesis for Anténor Firmin."}
-      {:id "theory-jean-price-mars"        :path "/theory/jean-price-mars"        :name "theory" :layout "detail" :schema-type "WebPage" :title "Jean Price-Mars // Theory // LOGOS-OS"        :description "Mini-bio and cultural sovereignty synthesis for Jean Price-Mars."}
-      {:id "theory-michel-rolph-trouillot" :path "/theory/michel-rolph-trouillot" :name "theory" :layout "detail" :schema-type "WebPage" :title "Michel-Rolph Trouillot // Theory // LOGOS-OS" :description "Mini-bio and archival power synthesis for Michel-Rolph Trouillot."}
-      {:id "theory-toussaint-louverture"   :path "/theory/toussaint-louverture"   :name "theory" :layout "detail" :schema-type "WebPage" :title "Toussaint Louverture // Theory // LOGOS-OS"   :description "Mini-bio and 1801 Constitutional liberty synthesis for Toussaint Louverture."}
-      {:id "theory-cecile-fatiman"         :path "/theory/cecile-fatiman"         :name "theory" :layout "detail" :schema-type "WebPage" :title "Cécile Fatiman // Theory // LOGOS-OS"         :description "Mini-bio and Bois Caïman collective awakening synthesis for Cécile Fatiman."}
-      {:id "theory-sanite-belair"          :path "/theory/sanite-belair"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Suzanne Sanité Bélair // Theory // LOGOS-OS"  :description "Mini-bio and revolutionary courage synthesis for Sanité Bélair."}
-      {:id "theory-romaine-la-prophetesse" :path "/theory/romaine-la-prophetesse" :name "theory" :layout "detail" :schema-type "WebPage" :title "Romaine-la-Prophétesse // Theory // LOGOS-OS" :description "Mini-bio and liberation leadership synthesis for Romaine-la-Prophétesse."}
-      {:id "theory-catherine-flon"         :path "/theory/catherine-flon"         :name "theory" :layout "detail" :schema-type "WebPage" :title "Catherine Flon // Theory // LOGOS-OS"         :description "Mini-bio and Haitian sovereignty synthesis for Catherine Flon."}
-      {:id "theory-jean-jacques-dessalines" :path "/theory/jean-jacques-dessalines" :name "theory" :layout "detail" :schema-type "WebPage" :title "Jean-Jacques Dessalines // Theory // LOGOS-OS" :description "Mini-bio and 1804 Independence synthesis for Jean-Jacques Dessalines."}
-      {:id "theory-rj-rummel"              :path "/theory/rj-rummel"              :name "theory" :layout "detail" :schema-type "WebPage" :title "R.J. Rummel // Theory // LOGOS-OS"            :description "Mini-bio and democratic peace synthesis for R.J. Rummel."}
-      {:id "theory-johan-galtung"          :path "/theory/johan-galtung"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Johan Galtung // Theory // LOGOS-OS"          :description "Mini-bio and structural peace synthesis for Johan Galtung."}
-      {:id "theory-hannah-arendt"          :path "/theory/hannah-arendt"          :name "theory" :layout "detail" :schema-type "WebPage" :title "Hannah Arendt // Theory // LOGOS-OS"          :description "Mini-bio and public realm synthesis for Hannah Arendt."}
-      {:id "theory-charlie-chaplin"        :path "/theory/charlie-chaplin"        :name "theory" :layout "detail" :schema-type "WebPage" :title "Charlie Chaplin // Theory // LOGOS-OS"        :description "Mini-bio and humanist synthesis for Charlie Chaplin."}
-      {
-        :id "world"
-        :path "/world"
-        :name "world"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "World Crisis & Sovereign Relief Heatmap // LOGOS-OS"
-        :description "Interactive full-viewport bitmap world heatmap of global resource crises and human rights violations — featuring Haiti as the flagship example of neighborhood watch, anti-gang resilience, and community infrastructure makers."
-        :waypoints [
-          {:id "main-content" :label "World Crisis Telemetry"       :short-label "WRLD"  :order "01"}
-          {:id "atlas"        :label "01 · Human Rights Atlas"      :short-label "ATLS"  :order "02"}
-          {:id "global-goals" :label "02 · Global System Goals"     :short-label "GOAL"  :order "03"}
-          {:id "citations"    :label "03 · Citations"               :short-label "CITE"  :order "04"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "05"}
-        ]
-      }
-      {
-        :id "roles"
-        :path "/roles"
-        :name "roles"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "Roles & Real-World Use Cases // LOGOS-OS"
-        :description "Explore how LOGOS-OS supports all 12 human sectors — from humanitarian aid and farmers to elders, musicians, clinicians, and everyday workers."
-        :waypoints [
-          {:id "main-content" :label "All 12 Human Sectors"        :short-label "ROLE"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {:id "roles-education"   :path "/roles/education"   :name "roles" :layout "detail" :schema-type "WebPage" :title "Students & Lifelong Learners // Roles // LOGOS-OS" :description "Quiet, ad-free study graphs and permanent offline personal knowledge."}
-      {:id "roles-healthcare"  :path "/roles/healthcare"  :name "roles" :layout "detail" :schema-type "WebPage" :title "Nurses, Doctors & Humanitarian Medics // Roles // LOGOS-OS" :description "Calm shift handoffs, offline clinical checklists, and humanitarian triage."}
-      {:id "roles-agriculture" :path "/roles/agriculture" :name "roles" :layout "detail" :schema-type "WebPage" :title "Farmers & Land Stewards // Roles // LOGOS-OS" :description "Offline field logs, seed banks, and cooperative harvest planning."}
-      {:id "roles-service"     :path "/roles/service"     :name "roles" :layout "detail" :schema-type "WebPage" :title "Service, Kitchen & Hospitality Workers // Roles // LOGOS-OS" :description "Clear shift schedules, calm checklists, and protected off-the-clock life."}
-      {:id "roles-media"       :path "/roles/media"       :name "roles" :layout "detail" :schema-type "WebPage" :title "Journalists, Witness & Storytellers // Roles // LOGOS-OS" :description "Encrypted notebooks, verifiable source trails, and censorship-resistant archives."}
-      {:id "roles-civic"       :path "/roles/civic"       :name "roles" :layout "detail" :schema-type "WebPage" :title "Humanitarian Aid & Community Organizers // Roles // LOGOS-OS" :description "Transparent mutual-aid ledgers, neighborhood watch, and democratic coordination."}
-      {:id "roles-commerce"    :path "/roles/commerce"    :name "roles" :layout "detail" :schema-type "WebPage" :title "Shopkeepers, Freelancers & Co-op Founders // Roles // LOGOS-OS" :description "Zero-rent business tools you own outright with no endless SaaS tolls."}
-      {:id "roles-care"        :path "/roles/care"        :name "roles" :layout "detail" :schema-type "WebPage" :title "Parents, Elders & Family Caregivers // Roles // LOGOS-OS" :description "Simple medication reminders, shared family schedules, and private memory vaults."}
-      {:id "roles-trades"      :path "/roles/trades"      :name "roles" :layout "detail" :schema-type "WebPage" :title "Mechanics, Builders & Infra Makers // Roles // LOGOS-OS" :description "Offline repair manuals, micro-grid blueprints, and deterministic engineering specs."}
-      {:id "roles-transport"   :path "/roles/transport"   :name "roles" :layout "detail" :schema-type "WebPage" :title "Drivers, Couriers & Supply Runners // Roles // LOGOS-OS" :description "Lightweight route logs, safe-corridor checks, and low-battery dispatch."}
-      {:id "roles-arts"        :path "/roles/arts"        :name "roles" :layout "detail" :schema-type "WebPage" :title "Musicians, Writers & Cultural Makers // Roles // LOGOS-OS" :description "Protected studio flow, living creative archives, and direct community patronage."}
-      {:id "roles-everyone"    :path "/roles/everyone"    :name "roles" :layout "detail" :schema-type "WebPage" :title "Retirees, Migrants & Every Neighbor // Roles // LOGOS-OS" :description "No border, no status, no fee required — a free international cognitive safety net."}
-      {
-        :id "agents"
-        :path "/agents"
-        :name "agents"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Sovereign AI Agents & L.O.V.E. Metaprogramming Kit // LOGOS-OS"
-        :description "Drop-in AGENTS.md charters, .love metaprogramming skills, cybernetic peace covenants, and Contracts of Desire invariants to align AI agents with human agency."
-        :waypoints [
-          {:id "main-content" :label "Sovereign Agents Hub"          :short-label "AGNT"  :order "01"}
-          {:id "axioms"       :label "Four Alignment Axioms"         :short-label "AXIM"  :order "02"}
-          {:id "assets"       :label "Copyable Agent Assets"         :short-label "KIT"   :order "03"}
-          {:id "citations"    :label "Cybernetic Citations"          :short-label "CITE"  :order "04"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "05"}
-        ]
-      }
-      {
-        :id "merch"
-        :path "/merch"
-        :name "merch"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Sovereign Merch Storefront // Fourthwall // LOGOS-OS"
-        :description "Wear the architecture: founding edition apparel, archival prints, and cybernetics artifacts supporting LOGOS-OS open-source development."
-        :waypoints [
-          {:id "main-content" :label "Sovereign Merch Store"         :short-label "MRCH"  :order "01"}
-          {:id "catalog"      :label "3D Artifacts & Apparel"        :short-label "SHOP"  :order "02"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "03"}
-        ]
-      }
-      {:id "merch-triquetra-heavy-hoodie"  :path "/merch/triquetra-heavy-hoodie"  :name "merch" :layout "detail" :schema-type "WebPage" :title "Triquetra Heavyweight Hoodie // Merch // LOGOS-OS" :description "480gsm organic French terry hoodie supporting LOGOS-OS open-source development."}
-      {:id "merch-eversion-tee"            :path "/merch/eversion-tee"            :name "merch" :layout "detail" :schema-type "WebPage" :title "Economic Eversion Oversized Tee // Merch // LOGOS-OS" :description "Heavy cotton tee featuring the Penrose contour integral of Economic Eversion."}
-      {:id "merch-love-monograph-print"    :path "/merch/love-monograph-print"    :name "merch" :layout "detail" :schema-type "WebPage" :title "L.O.V.E. Manifesto Archival Print // Merch // LOGOS-OS" :description "Museum-grade giclée print of the 12 Sectors dodecagram and Four Axioms."}
-      {:id "merch-sovereign-field-cap"     :path "/merch/sovereign-field-cap"     :name "merch" :layout "detail" :schema-type "WebPage" :title "Mach 1 Sovereign Field Cap // Merch // LOGOS-OS" :description "Washed slate cotton twill cap with silver-cyan Triquetra embroidery."}
-      {:id "merch-cybernetics-sticker-pack" :path "/merch/cybernetics-sticker-pack" :name "merch" :layout "detail" :schema-type "WebPage" :title "Cybernetics & Topos Die-Cut Pack // Merch // LOGOS-OS" :description "Weatherproof vinyl die-cut pack featuring the Triquetra and 12-Sector Star."}
-      {:id "merch-ceramic-synthome-mug"    :path "/merch/ceramic-synthome-mug"    :name "merch" :layout "detail" :schema-type "WebPage" :title "Synthome Deep-Work Ceramic Mug // Merch // LOGOS-OS" :description "Matte obsidian stoneware mug with Orion constellation diagram."}
-      {
-        :id "governance"
-        :path "/governance"
-        :name "governance"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "DCO Governance Constitution // Balanced Value Graph // LOGOS-OS"
-        :description "Distributed Cybernetic Organization (DCO) Constitution: balanced value graph, quadratic voice, right to exit, and binding Big-Tech boycott covenant."
-        :waypoints [
-          {:id "main-content" :label "DCO Constitution"              :short-label "GOV"   :order "01"}
-          {:id "value-graph"  :label "Balanced Value Graph"          :short-label "GRPH"  :order "02"}
-          {:id "charter"      :label "Binding Charter Clauses"       :short-label "CHRT"  :order "03"}
-          {:id "citations"    :label "Governance Citations"          :short-label "CITE"  :order "04"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "05"}
-        ]
-      }
-      {
-        :id "usecases"
-        :path "/usecases"
-        :name "usecases"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "Sovereign Use Cases // Zero-Rent Workflows // LOGOS-OS"
-        :description "Real-world workflows replacing Obsidian, Notion, Salesforce, Google Workspace, and Microsoft 365 with LOGOS-OS."
-      }
-      {:id "usecases-pkm"          :path "/usecases/pkm"          :name "usecases" :layout "detail" :schema-type "WebPage" :title "PKM & Research Use Case // LOGOS-OS" :description "Replace Obsidian, Notion, Roam, and Evernote with a permanent offline Peircean citation graph."}
-      {:id "usecases-crm-ops"      :path "/usecases/crm-ops"      :name "usecases" :layout "detail" :schema-type "WebPage" :title "Cooperative CRM & Ops Use Case // LOGOS-OS" :description "Replace Salesforce, HubSpot, Monday, Asana, and Jira with local-first CRDT boards."}
-      {:id "usecases-office-suite" :path "/usecases/office-suite" :name "usecases" :layout "detail" :schema-type "WebPage" :title "Sovereign Workspace & Family Mainframe // LOGOS-OS" :description "Replace Google Workspace, Microsoft 365, and iCloud with a solar home mainframe."}
-      {:id "usecases-crisis-mesh"  :path "/usecases/crisis-mesh"  :name "usecases" :layout "detail" :schema-type "WebPage" :title "Offline Crisis & Human-Rights Mesh // LOGOS-OS" :description "Zero-tower encrypted emergency coordination for communities during telecom blackouts."}
-      {
-        :id "competitors"
-        :path "/competitors"
-        :name "competitors"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "50-App Replacement Matrix & Big Tech Offenders // LOGOS-OS"
-        :description "Compact searchable comparison of 50 apps across 12 categories plus cited public records of Apple, Microsoft, Google, Amazon, Meta, and Netflix."
-        :waypoints [
-          {:id "main-content" :label "Competitors & Offenders"       :short-label "COMP"  :order "01"}
-          {:id "offenders"    :label "Big Tech Dossiers (FAANG+M)"   :short-label "FAANG" :order "02"}
-          {:id "matrix"       :label "50-App Replacement Matrix"     :short-label "50X"   :order "03"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "04"}
-        ]
-      }
-      {:id "competitors-apple"     :path "/competitors/apple"     :name "competitors" :layout "detail" :schema-type "WebPage" :title "Apple — Documented Record & LOGOS Replacement // LOGOS-OS" :description "Cited record of Apple App Store antitrust, supply-chain cobalt labor abuses, and anti-repair lock-in."}
-      {:id "competitors-microsoft" :path "/competitors/microsoft" :name "competitors" :layout "detail" :schema-type "WebPage" :title "Microsoft — Documented Record & LOGOS Replacement // LOGOS-OS" :description "Cited record of Microsoft AI data-center emissions surge, freshwater usage, and OS telemetry."}
-      {:id "competitors-google"    :path "/competitors/google"    :name "competitors" :layout "detail" :schema-type "WebPage" :title "Google / Alphabet — Documented Record & LOGOS Replacement // LOGOS-OS" :description "Cited record of US v. Google search monopoly ruling, ad-tech surveillance, and AI emissions."}
-      {:id "competitors-amazon"    :path "/competitors/amazon"    :name "competitors" :layout "detail" :schema-type "WebPage" :title "Amazon — Documented Record & LOGOS Replacement // LOGOS-OS" :description "Cited record of FTC antitrust lawsuit, OSHA warehouse safety citations, and AWS centralization."}
-      {:id "competitors-meta"      :path "/competitors/meta"      :name "competitors" :layout "detail" :schema-type "WebPage" :title "Meta — Documented Record & LOGOS Replacement // LOGOS-OS" :description "Cited record of UN Myanmar findings, 41-State youth mental health lawsuit, and surveillance feeds."}
-      {:id "competitors-netflix"   :path "/competitors/netflix"   :name "competitors" :layout "detail" :schema-type "WebPage" :title "Netflix — Documented Record & LOGOS Replacement // LOGOS-OS" :description "Cited record of streaming residual erosion, opaque metrics, and rent-only cultural access."}
-      {:id "action"
-        :path "/action"
-        :name "action"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Take Action — Peaceful Big-Tech Boycott & Public Infra // LOGOS-OS"
-        :description "Ready-to-copy social posts, downloadable SVG statement graphics, and the declaration of non-consent to Big Tech monopolies."
-        :waypoints [
-          {:id "main-content" :label "Declaration of Non-Consent"    :short-label "ACT"   :order "01"}
-          {:id "graphics"     :label "Shareable Statement Graphics"  :short-label "IMG"   :order "02"}
-          {:id "posts"        :label "Copy-Paste Social Dispatches"  :short-label "POST"  :order "03"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "04"}
-        ]
-      }
-      {:id "contributors" :path "/contributors" :name "contributors" :layout "detail" :schema-type "WebPage" :title "Sovereign Contributors // 14 Decentralized Departments // LOGOS-OS" :description "Paid, cryptographically attributed contributors across 14 decentralized departments replacing Big Tech divisions."}
-      {:id "brand"        :path "/brand"        :name "brand"        :layout "detail" :schema-type "WebPage" :title "Brand Specification & Legal Standards // LOGOS-OS" :description "Official Triquetra geometry, dimensions, color tokens, typography, and defensive trademark rules."}
-      {:id "media"        :path "/media"        :name "media"        :layout "detail" :schema-type "WebPage" :title "Media Recognition & Copyright Provenance // LOGOS-OS" :description "Verified social handles, press attribution, copyleft licensing, and cryptographic prior-art provenance."}
-      {:id "roadmap"      :path "/roadmap"      :name "roadmap"      :layout "detail" :schema-type "WebPage" :title "Sovereign Roadmap // Hopf Fibration Convergence Loom // LOGOS-OS" :description "Interactive Hopf Fibration and Triquetra Loom simulation of multi-agent goal convergence."}
-      {:id "funding"      :path "/funding"      :name "funding"      :layout "detail" :schema-type "WebPage" :title "Sovereign Funding // Supporters & Vertical Progress // LOGOS-OS" :description "Rescalable vertical funding progress bar and proud supporters funding the LOGOS-OS commons."}
-      {:id "finance"      :path "/finance"      :name "finance"      :layout "detail" :schema-type "WebPage" :title "Open Finance // Totally Transparent Public Ledger // LOGOS-OS" :description "World's first totally transparent operating ledger with capped ~$30,000/yr founder living stipend."}
-      {:id "movement"     :path "/movement"     :name "movement"     :layout "detail" :schema-type "WebPage" :title "The Movement // Technological Revolution & Public Infra // LOGOS-OS" :description "Peaceful technological and civic revolution replacing Big Tech monopolies and mass surveillance with public infrastructure."}
-      {:id "faqs"         :path "/faqs"         :name "faqs"         :layout "detail" :schema-type "WebPage" :title "Frequently Asked Questions & Inquiry Submission // LOGOS-OS" :description "Full searchable FAQ archive derived from canonical LOGOS-OS data with community question submission."}
-      {:id "plugins"      :path "/plugins"      :name "platform" :layout "detail" :schema-type "SoftwareApplication" :title "L.O.V.E. Metaprogramming Plugins // LOGOS-OS" :description "How declarative .love metaprogramming phases replace fragmented browser extensions, IDE plugins, and SaaS add-ons."}
-      {:id "integrations" :path "/integrations" :name "platform" :layout "detail" :schema-type "SoftwareApplication" :title "URI-Channel Protocol Integrations // LOGOS-OS" :description "Sheafable URI connectors replacing brittle webhooks and proprietary SaaS silos."}
-      {:id "internet"     :path "/internet"     :name "platform" :layout "detail" :schema-type "WebPage"             :title "The Sovereign Post-Web Internet // LOGOS-OS" :description "Content-addressed P2P sheaves and offline mesh replacing ad-ranked search and centralized clouds."}
-      {:id "os"           :path "/os"           :name "platform" :layout "detail" :schema-type "SoftwareApplication" :title "Operating System Low-Level Architecture // LOGOS-OS" :description "Object-capability microkernel, Merkle-CRDT semantic filesystem, and deterministic WASM enclaves for advanced computing."}
-      {:id "hardware"     :path "/hardware"     :name "platform" :layout "detail" :schema-type "WebPage"             :title "LOGOS Hardware — Phones, Laptops & IoT Mesh // LOGOS-OS" :description "Open-hardware sovereign phones, ARM64/RISC-V laptops, and solar LoRa IoT mesh beacons."}
-      {:id "apps"         :path "/apps"         :name "platform" :layout "detail" :schema-type "SoftwareApplication" :title "LOGOS Sovereign Apps Suite // logos.whoisarepo.space" :description "All applications built in logos.whoisarepo.space replacing extractive everyday software."}
-      {
-        :id "sectors"
-        :path "/sectors"
-        :name "sectors"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "12 Sectors of Human Control & Role Intersections // LOGOS-OS"
-        :description "Interactive dodecagram mapping the 12 Sectors of Human Control — Law, Economy, Agriculture, Media, Religion, Energy, Politics, Communications, Health Care, Environment, Transportation, and Education — directly to sovereign roles."
-        :waypoints [
-          {:id "main-content" :label "12 Sectors Masthead"           :short-label "SECT"  :order "01"}
-          {:id "dodecagram"   :label "Interactive Sector Star"       :short-label "STAR"  :order "02"}
-          {:id "sector-grid"  :label "All 12 Sectors & Role Links"   :short-label "GRID"  :order "03"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "04"}
-        ]
-      }
-      {:id "sectors-law"            :path "/sectors/law"            :name "sectors" :layout "detail" :schema-type "WebPage" :title "Law — Sector 01 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic boundary-constraint definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Law."}
-      {:id "sectors-economy"        :path "/sectors/economy"        :name "sectors" :layout "detail" :schema-type "WebPage" :title "Economy — Sector 02 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic resource-routing definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Economy."}
-      {:id "sectors-agriculture"    :path "/sectors/agriculture"    :name "sectors" :layout "detail" :schema-type "WebPage" :title "Agriculture — Sector 03 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic metabolic feedback definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Agriculture."}
-      {:id "sectors-media"          :path "/sectors/media"          :name "sectors" :layout "detail" :schema-type "WebPage" :title "Media — Sector 04 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic perceptual channel definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Media."}
-      {:id "sectors-religion"       :path "/sectors/religion"       :name "sectors" :layout "detail" :schema-type "WebPage" :title "Religion — Sector 05 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic teleological attractor definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Religion."}
-      {:id "sectors-energy"         :path "/sectors/energy"         :name "sectors" :layout "detail" :schema-type "WebPage" :title "Energy — Sector 06 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic thermodynamic actuation definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Energy."}
-      {:id "sectors-politics"       :path "/sectors/politics"       :name "sectors" :layout "detail" :schema-type "WebPage" :title "Politics — Sector 07 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic second-order steering definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Politics."}
-      {:id "sectors-communications" :path "/sectors/communications" :name "sectors" :layout "detail" :schema-type "WebPage" :title "Communications — Sector 08 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic signal-coherence definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Communications."}
-      {:id "sectors-health-care"    :path "/sectors/health-care"    :name "sectors" :layout "detail" :schema-type "WebPage" :title "Health Care — Sector 09 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic biological viability definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Health Care."}
-      {:id "sectors-environment"    :path "/sectors/environment"    :name "sectors" :layout "detail" :schema-type "WebPage" :title "Environment — Sector 10 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic planetary manifold definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Environment."}
-      {:id "sectors-transportation" :path "/sectors/transportation" :name "sectors" :layout "detail" :schema-type "WebPage" :title "Transportation — Sector 11 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic spatial-logistics definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Transportation."}
-      {:id "sectors-education"      :path "/sectors/education"      :name "sectors" :layout "detail" :schema-type "WebPage" :title "Education — Sector 12 // 12 Sectors of Human Control // LOGOS-OS" :description "Cybernetic intergenerational learning definition, sheaf-Penrose omission equation, raw tech, and human instrumentality for Education."}
-      {
-        :id "citations"
-        :path "/citations"
-        :name "citations"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "Citations Compendium // Verified Sources & Archives // LOGOS-OS"
-        :description "Complete searchable compendium of all verified human-rights reports, economic theorems, cybernetic treatises, and historical archives cited across LOGOS-OS."
-        :waypoints [
-          {:id "main-content" :label "Citations Compendium"          :short-label "CITE"  :order "01"}
-          {:id "world-sources" :label "World & Human Rights Sources" :short-label "WRLD"  :order "02"}
-          {:id "economy-sources" :label "Economy & Commons Sources"  :short-label "ECON"  :order "03"}
-          {:id "theory-sources" :label "Theory & Cybernetics Sources" :short-label "THRY" :order "04"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM"  :order "05"}
-        ]
-      }
-      {
-        :id "sitemap"
-        :path "/sitemap"
-        :name "sitemap"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Sitemap // Complete Route Index // LOGOS-OS"
-        :description "Complete directory of all registered routes, treatises, role use cases, public audit repos, and XML feeds on LOGOS-OS."
-        :waypoints [
-          {:id "main-content" :label "Complete Route Index"        :short-label "SMAP"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {:id "updates-conf-lib-v1"             :path "/updates/conf-lib-v1"             :name "updates" :layout "detail" :schema-type "TechArticle" :title "v0.4.0 · Isolated @logos-os/conf Library & Single-Bundle app.edn Boot // Updates // LOGOS-OS" :description "Extracted a standalone MVC configuration library with ViewConfIR and compile-time SHA-256 bundle validation."}
-      {:id "updates-web-ui-routing-registry" :path "/updates/web-ui-routing-registry" :name "updates" :layout "detail" :schema-type "TechArticle" :title "v0.3.8 · Registry-Driven Astro Routing & Theme-Aware Glass Chrome // Updates // LOGOS-OS" :description "Unified all site routes under routeRegistry and upgraded header, footer, and journal surfaces."}
-      {:id "updates-love-metalanguage-spec"  :path "/updates/love-metalanguage-spec"  :name "updates" :layout "detail" :schema-type "TechArticle" :title "v0.3.2 · Bracket-Only RPN Lisp & .love Metaprogram Spec Subsystem // Updates // LOGOS-OS" :description "Formalized the L.O.V.E declarative schema and bracket-only RPN Lisp grammar."}
-      {:id "updates-foremerge-swarm-mesh"    :path "/updates/foremerge-swarm-mesh"    :name "updates" :layout "detail" :schema-type "TechArticle" :title "v0.3.0 · Local-First Semantic Coordination & ChangeSet Verification // Updates // LOGOS-OS" :description "Deterministic multi-agent intent publishing, semantic scope claiming, and zero-conflict ChangeSet reconciliation."}
-      {:id "updates-kernel-mach1-runtime"    :path "/updates/kernel-mach1-runtime"    :name "updates" :layout "detail" :schema-type "TechArticle" :title "v0.2.5 · Mach 1 Neuro-Symbolic Kernel & Peirce Triadic Grounding // Updates // LOGOS-OS" :description "Core perception-reasoning-actuation cybernetic loop grounding raw sensory streams into verifiable semantic observables."}
-      {:id "updates-sovereign-desktop-alpha" :path "/updates/sovereign-desktop-alpha" :name "updates" :layout "detail" :schema-type "TechArticle" :title "v0.5.0 · Sovereign Desktop & Mobile Alpha Binaries // Updates // LOGOS-OS" :description "Planned local-first alpha packages for Linux, macOS, Windows, and mobile edge nodes."}
-      {
-        :id "specification"
-        :path "/specification"
-        :name "specification"
-        :layout "detail"
-        :schema-type "TechArticle"
-        :title "Official Metaprogram Specification // M1-v0.0.5 // LOGOS-OS"
-        :description "Read the official LOGOS-OS Metaprogram Specification in PDF sheet or chapter-by-chapter sidebar view: Mach 1 Kernel, L.O.V.E. Metalanguage, ViewConfIR, Foremerge, P2P Sync, and DCO Governance."
-        :waypoints [
-          {:id "main-content" :label "Metaprogram Specification"    :short-label "SPEC"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "disclaimers"
-        :path "/disclaimers"
-        :name "disclaimers"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Legal Disclaimers (A–Z) & AI Provenance Matrix // LOGOS-OS"
-        :description "Complete A–Z legal disclaimers on what LOGOS-OS is and is not, zero-tolerance illegal-use prohibition, and our official L.O.V.E. + Liquid Foundation Model AI usage matrix."
-        :waypoints [
-          {:id "main-content" :label "Legal Disclaimers (A–Z)"      :short-label "DISC"  :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "downloads"
-        :path "/downloads"
-        :name "downloads"
-        :layout "detail"
-        :schema-type "CollectionPage"
-        :title "Downloads // Creative Banners, Vectors, Theory & Knowledge Assets // LOGOS-OS"
-        :description "Download official LOGOS-OS creative banners, scalable vector logos, machine-readable theory and knowledge feeds, and media assets for sharing and research."
-        :waypoints [
-          {:id "main-content" :label "Asset & Knowledge Downloads"  :short-label "DL"    :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "support"
-        :path "/support"
-        :name "support"
-        :layout "detail"
-        :schema-type "WebPage"
-        :title "Support // Non-Company NGO & Desire-Contract Sovereign Economy // LOGOS-OS"
-        :description "Why LOGOS-OS crowdfunds as a non-company NGO merged with a new post-extractive economy to subvert capitalist game-theoretic traps and organize around human desires as blockchain contracts."
-        :waypoints [
-          {:id "main-content" :label "Support Sovereign Infrastructure" :short-label "SUPP" :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal"    :short-label "TERM" :order "02"}
-        ]
-      }
-      {
-        :id "love"
-        :path "/love"
-        :name "love"
-        :layout "detail"
-        :schema-type "TechArticle"
-        :title "L.O.V.E. Metalanguage // Precision of Language & Non-Linear Desire // LOGOS-OS"
-        :description "The L.O.V.E. metalanguage: a precision-of-language tool generalizing mathematical programmatic thinking into non-linear desire constructions across timespace."
-        :waypoints [
-          {:id "main-content" :label "L.O.V.E. Metalanguage"        :short-label "LOVE" :order "01"}
-          {:id "footer"       :label "Operating Synthome & Terminal" :short-label "TERM" :order "02"}
-        ]
+        :title "Isolated Case Dashboard — Desirable Solutions"
+        :description "Clerk-authenticated client case workspace, invite acceptance, memorabilia receipts, and GitHub-backed CMS publishing."
       }
     ]
   }

@@ -21,17 +21,6 @@ export default defineConfig({
 		defaultStrategy: 'hover',
 	},
 	integrations: [mdx(), sitemap(), react()],
-	// The blog was rebuilt and moved from /blog to /journal. Keep old inbound
-	// links and search results alive with permanent redirects.
-	redirects: {
-		'/blog': '/journal',
-		// /blog/<slug> forwards to the matching /journal/<slug> entry so deep
-		// links from the old blog keep working. The param name must match the
-		// dynamic segment in src/pages/journal/[slug].astro.
-		'/blog/[slug]': '/journal/[slug]',
-		'/cause': '/#cause',
-		'/registry': '/updates',
-	},
 	vite: {
 		cacheDir: process.env.NODE_ENV === 'production' ? './node_modules/.vite-prod' : './node_modules/.vite-dev',
 		plugins: [tailwindcss()],

@@ -44,7 +44,7 @@ export const navRoutes = routeList
 
 /** Main region class for a route's layout layer, per the conf. */
 export const mainClassFor = (route: RouteRow): string =>
-  routesConf.layouts[route.layout ?? 'detail'].mainClass;
+  (routesConf.layouts[route.layout ?? 'agency'] ?? routesConf.layouts.agency)?.mainClass ?? 'relative w-full overflow-x-clip';
 
 /** Catch-all `slug` param for a route path ("/" -> undefined). */
 export const slugFor = (path: string): string | undefined => path.replace(/^\//, '') || undefined;
