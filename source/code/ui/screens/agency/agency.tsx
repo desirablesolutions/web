@@ -576,7 +576,7 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
   return (
     <div
       id="top"
-      className="relative min-h-screen bg-[#09090b] text-zinc-100 light:bg-[#fafafa] light:text-zinc-950 pb-10 transition-colors duration-300"
+      className="relative min-h-screen bg-transparent text-zinc-100 light:text-zinc-950 pb-10 transition-colors duration-300"
     >
       <AestheticCursor />
       <ParallaxMediaLayer />

@@ -23,19 +23,15 @@ const P = [
 ];
 for (let i = 0; i < 512; i++) PERM[i] = P[i & 255];
 
-function fade(t: number) {
-  return t * t * t * (t * (t * 6 - 15) + 10);
-}
-function lerp(a: number, b: number, t: number) {
-  return a + t * (b - a);
-}
-function grad(hash: number, x: number, y: number) {
+const fade = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
+const lerp = (a: number, b: number, t: number) => a + t * (b - a);
+const grad = (hash: number, x: number, y: number) => {
   const h = hash & 7;
   const u = h < 4 ? x : y;
   const v = h < 4 ? y : x;
   return ((h & 1) !== 0 ? -u : u) + ((h & 2) !== 0 ? -2.0 * v : 2.0 * v);
-}
-function perlin2(x: number, y: number): number {
+};
+const perlin2 = (x: number, y: number): number => {
   const X = Math.floor(x) & 255;
   const Y = Math.floor(y) & 255;
   const xf = x - Math.floor(x);
@@ -51,8 +47,12 @@ function perlin2(x: number, y: number): number {
     lerp(grad(ab, xf, yf - 1), grad(bb, xf - 1, yf - 1), u),
     v,
   );
-}
+};
 
+/**
+ * Zero-overhead Perlin noise field rendered once on mount for GPU-composited
+ * soft-light depth (no continuous CPU rAF loop).
+ */
 export const PerlinBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -62,61 +62,37 @@ export const PerlinBackground: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0;
-    let time = 0;
-
-    // Render onto a compact offscreen grid for smooth GPU-upscaled Perlin contours
-    const gw = 96;
-    const gh = 54;
+    const gw = 128;
+    const gh = 72;
+    canvas.width = gw;
+    canvas.height = gh;
     const imgData = ctx.createImageData(gw, gh);
+    const data = imgData.data;
 
-    const resize = () => {
-      canvas.width = gw;
-      canvas.height = gh;
-    };
-    resize();
+    for (let y = 0; y < gh; y++) {
+      for (let x = 0; x < gw; x++) {
+        const nx = x * 0.05;
+        const ny = y * 0.05;
+        const n1 = perlin2(nx, ny);
+        const n2 = perlin2(nx * 2.2, ny * 2.2) * 0.5;
+        const val = Math.min(1, Math.max(0, (n1 + n2 + 1.4) / 2.8));
 
-    const drawFrame = () => {
-      const data = imgData.data;
-      for (let y = 0; y < gh; y++) {
-        for (let x = 0; x < gw; x++) {
-          const nx = x * 0.045;
-          const ny = y * 0.045;
-          const n1 = perlin2(nx + time * 0.14, ny + time * 0.09);
-          const n2 = perlin2(nx * 2.1 - time * 0.08, ny * 2.1 + time * 0.11) * 0.5;
-          const val = (n1 + n2 + 1.5) / 3.0;
-
-          const idx = (y * gw + x) * 4;
-          // Deep obsidian-cobalt (#070a26) modulated by royal cobalt (#2a45ff), jade (#16c7a8), and subtle gold (#ffc21a)
-          const r = Math.min(255, Math.max(0, 7 + val * 28 + (val > 0.62 ? (val - 0.62) * 90 : 0)));
-          const g = Math.min(255, Math.max(0, 10 + val * 36 + (val > 0.58 ? (val - 0.58) * 75 : 0)));
-          const b = Math.min(255, Math.max(0, 38 + val * 84));
-          data[idx] = r;
-          data[idx + 1] = g;
-          data[idx + 2] = b;
-          data[idx + 3] = 255;
-        }
+        const idx = (y * gw + x) * 4;
+        data[idx] = Math.round(18 + val * 55);
+        data[idx + 1] = Math.round(28 + val * 85);
+        data[idx + 2] = Math.round(70 + val * 165);
+        data[idx + 3] = 255;
       }
-      ctx.putImageData(imgData, 0, 0);
-      if (!reducedMotion) {
-        time += 0.032;
-        raf = requestAnimationFrame(drawFrame);
-      }
-    };
-
-    drawFrame();
-    return () => {
-      if (raf) cancelAnimationFrame(raf);
-    };
+    }
+    ctx.putImageData(imgData, 0, 0);
   }, []);
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden mix-blend-soft-light" aria-hidden="true">
       <canvas
         ref={canvasRef}
-        className="w-full h-full object-cover opacity-55 light:opacity-35"
-        style={{ imageRendering: 'auto', filter: 'blur(24px) saturate(1.2)' }}
+        className="w-full h-full object-cover opacity-70 light:opacity-40"
+        style={{ filter: 'blur(22px) saturate(1.25)' }}
       />
     </div>
   );

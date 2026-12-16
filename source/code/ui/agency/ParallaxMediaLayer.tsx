@@ -1,54 +1,30 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useHolidayStore } from '@/stores/holiday';
 import { PerlinBackground } from '@/ui/agency/PerlinBackground';
 
 /**
  * Full-bleed Earth-contour parallax background + Perlin noise soft-light backdrop
- * + theme-compliant SVG sprite sticky parallax ribbons + optional Holiday Snowfall.
+ * + theme-compliant SVG sprite sticky parallax ribbons powered by Framer Motion
+ * (zero React re-renders on scroll).
  */
 export const ParallaxMediaLayer: React.FC = () => {
-  const [scrollY, setScrollY] = useState(0);
-  const [scrollPct, setScrollPct] = useState(0);
   const holiday = useHolidayStore((s) => s.holiday);
+  const { scrollY, scrollYProgress } = useScroll();
 
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
-
-    let raf = 0;
-    const update = () => {
-      const y = window.scrollY || 0;
-      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollY(y);
-      setScrollPct(Math.min(1, Math.max(0, y / docH)));
-      raf = 0;
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const bgShift = Math.min(180, scrollY * 0.14);
-  const spriteTopShift = -(scrollPct * 64);
-  const spriteBottomShift = scrollPct * 64;
+  const bgY = useTransform(scrollY, [0, 2400], [0, -140]);
+  const spriteTopX = useTransform(scrollYProgress, [0, 1], ['0%', '-8%']);
+  const spriteBottomX = useTransform(scrollYProgress, [0, 1], ['-8%', '0%']);
+  const progressScaleX = scrollYProgress;
 
   return (
     <>
-      {/* Theme-compliant SVG Sprite Definitions (currentColor) */}
+      {/* SVG Sprite Definitions — kept in layout (not display:none) so <use href> always renders */}
       <svg
         aria-hidden="true"
-        className="hidden"
-        width="0"
-        height="0"
+        style={{ position: 'absolute', width: 0, height: 0, overflow: 'hidden', pointerEvents: 'none' }}
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -57,27 +33,26 @@ export const ParallaxMediaLayer: React.FC = () => {
               d="M0 22 C 150 6, 300 38, 450 22 C 600 6, 750 38, 900 22 C 1050 6, 1125 30, 1200 22"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.2"
-              strokeOpacity="0.45"
+              strokeWidth="1.5"
+              strokeOpacity="0.65"
             />
             <path
               d="M0 30 C 180 14, 340 42, 520 26 C 700 10, 860 40, 1040 24 C 1120 17, 1160 28, 1200 26"
               fill="none"
               stroke="currentColor"
-              strokeWidth="0.7"
-              strokeOpacity="0.25"
+              strokeWidth="0.9"
+              strokeOpacity="0.35"
             />
-            <line x1="0" y1="4" x2="1200" y2="4" stroke="currentColor" strokeWidth="0.8" strokeOpacity="0.35" />
-            <line x1="0" y1="8" x2="1200" y2="8" stroke="currentColor" strokeWidth="0.4" strokeOpacity="0.2" />
+            <line x1="0" y1="4" x2="1200" y2="4" stroke="currentColor" strokeWidth="1" strokeOpacity="0.45" />
           </symbol>
           <symbol id="ds-diamond-ornament" viewBox="0 0 24 24">
             <path
               d="M12 1 L15 9 L23 12 L15 15 L12 23 L9 15 L1 12 L9 9 Z"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.2"
+              strokeWidth="1.3"
             />
-            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            <circle cx="12" cy="12" r="2.4" fill="currentColor" />
           </symbol>
         </defs>
       </svg>
@@ -87,46 +62,70 @@ export const ParallaxMediaLayer: React.FC = () => {
         className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#09090b] light:bg-[#fafafa]"
         aria-hidden="true"
       >
-        <picture>
-          <source srcSet="/assets/earth-contours-bg.webp" type="image/webp" />
-          <img
-            src="/assets/earth-contours-bg.jpg"
-            alt=""
-            loading="eager"
-            decoding="async"
-            className="w-full h-[122vh] object-cover object-center opacity-40 light:opacity-15 will-change-transform"
-            style={{
-              transform: `translate3d(0, ${-bgShift}px, 0) scale(1.06)`,
-            }}
-          />
-        </picture>
+        <motion.div style={{ y: bgY }} className="w-full h-[120vh] will-change-transform">
+          <picture>
+            <source srcSet="/assets/earth-contours-bg.webp" type="image/webp" />
+            <img
+              src="/assets/earth-contours-bg.jpg"
+              alt=""
+              loading="eager"
+              decoding="async"
+              className="w-full h-full object-cover object-center opacity-75 light:opacity-25 scale-105"
+            />
+          </picture>
+        </motion.div>
+
         <div
           className="absolute inset-0 light:hidden"
           style={{
             background:
-              'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(9, 9, 11, 0.35) 0%, rgba(9, 9, 11, 0.86) 72%, rgba(9, 9, 11, 0.98) 100%)',
+              'radial-gradient(ellipse 85% 65% at 50% 30%, rgba(9, 9, 11, 0.25) 0%, rgba(9, 9, 11, 0.72) 72%, rgba(9, 9, 11, 0.92) 100%)',
           }}
         />
         <div
           className="hidden light:block absolute inset-0"
           style={{
             background:
-              'radial-gradient(ellipse 80% 60% at 50% 25%, rgba(250, 250, 250, 0.72) 0%, rgba(250, 250, 250, 0.92) 72%, rgba(250, 250, 250, 0.98) 100%)',
+              'radial-gradient(ellipse 85% 65% at 50% 30%, rgba(250, 250, 250, 0.65) 0%, rgba(250, 250, 250, 0.88) 72%, rgba(250, 250, 250, 0.96) 100%)',
           }}
         />
         <PerlinBackground />
       </div>
 
-      {/* Holiday Mode Snowfall Overlay (when ❄️ toggled) */}
+      {/* Top Sticky Theme-Compliant SVG Sprite Parallax Ribbon */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-[#2563eb]/70 light:text-[#2563eb]/55"
+      >
+        <motion.svg style={{ x: spriteTopX }} className="w-[115%] h-full will-change-transform">
+          <use href="#ds-contour-rule" />
+        </motion.svg>
+      </div>
+
+      {/* Bottom Sticky Theme-Compliant SVG Sprite Parallax Ribbon + Reading Progress */}
+      <div
+        aria-hidden="true"
+        className="fixed bottom-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-[#2563eb]/65 light:text-[#2563eb]/50"
+      >
+        <motion.svg style={{ x: spriteBottomX }} className="w-[115%] h-full rotate-180 will-change-transform">
+          <use href="#ds-contour-rule" />
+        </motion.svg>
+        <motion.div
+          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#2563eb] origin-left"
+          style={{ scaleX: progressScaleX }}
+        />
+      </div>
+
+      {/* Holiday Mode Snowfall Overlay */}
       {holiday && (
         <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden" aria-hidden="true">
-          {Array.from({ length: 24 }).map((_, i) => (
+          {Array.from({ length: 18 }).map((_, i) => (
             <span
               key={i}
-              className="absolute -top-6 text-sm sm:text-base opacity-70 animate-[ds-snow_9s_linear_infinite]"
+              className="absolute -top-6 text-sm opacity-70 animate-[ds-snow_9s_linear_infinite]"
               style={{
-                left: `${(i * 4.2) % 98}%`,
-                animationDelay: `${(i * 0.45) % 8}s`,
+                left: `${(i * 5.5) % 98}%`,
+                animationDelay: `${(i * 0.5) % 8}s`,
                 animationDuration: `${7 + (i % 5)}s`,
               }}
             >
@@ -135,36 +134,6 @@ export const ParallaxMediaLayer: React.FC = () => {
           ))}
         </div>
       )}
-
-      {/* Top Sticky Theme-Compliant SVG Sprite Parallax Ribbon */}
-      <div
-        aria-hidden="true"
-        className="fixed top-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-zinc-400/50 light:text-zinc-700/40"
-      >
-        <svg
-          className="w-[115%] h-full -ml-[7.5%] will-change-transform"
-          style={{ transform: `translate3d(${spriteTopShift}px, 0, 0)` }}
-        >
-          <use href="#ds-contour-rule" />
-        </svg>
-      </div>
-
-      {/* Bottom Sticky Theme-Compliant SVG Sprite Parallax Ribbon + Reading Progress */}
-      <div
-        aria-hidden="true"
-        className="fixed bottom-0 inset-x-0 z-30 pointer-events-none h-9 overflow-hidden text-zinc-400/45 light:text-zinc-700/35"
-      >
-        <svg
-          className="w-[115%] h-full -ml-[7.5%] rotate-180 will-change-transform"
-          style={{ transform: `translate3d(${spriteBottomShift}px, 0, 0) rotate(180deg)` }}
-        >
-          <use href="#ds-contour-rule" />
-        </svg>
-        <div
-          className="absolute bottom-0 left-0 h-[2px] bg-[#2563eb] transition-[width] duration-100"
-          style={{ width: `${Math.round(scrollPct * 100)}%` }}
-        />
-      </div>
     </>
   );
 };

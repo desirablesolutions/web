@@ -1,6 +1,13 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
+import {
+  createColumnHelper,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  useReactTable,
+} from '@tanstack/react-table';
 import { ArrowUpRight, FileText, Search } from 'lucide-react';
 import { loadModule } from '@/configs/loader';
 import { soundFX } from '@/ui/agency/SoundEffects';
@@ -10,6 +17,7 @@ interface ResourceItem {
   title: string;
   tag: string;
   href: string;
+  cat?: string;
 }
 
 interface ResourceCategory {
@@ -24,24 +32,70 @@ interface ResourcesProps {
   categories: ResourceCategory[];
 }
 
+const columnHelper = createColumnHelper<ResourceItem>();
+
 export const ResourcesCascade: React.FC = () => {
   const conf = loadModule<{ props: ResourcesProps }>('resources').props;
   const [catId, setCatId] = useState<string>('all');
-  const [q, setQ] = useState('');
+  const [globalFilter, setGlobalFilter] = useState('');
 
-  const items = useMemo(() => {
-    const query = q.trim().toLowerCase();
-    const list =
+  const data = useMemo(
+    () =>
       catId === 'all'
         ? conf.categories.flatMap((c) => c.items.map((i) => ({ ...i, cat: c.name })))
         : (conf.categories.find((c) => c.id === catId)?.items || []).map((i) => ({
             ...i,
             cat: conf.categories.find((c) => c.id === catId)?.name || '',
-          }));
-    return query
-      ? list.filter((i) => i.title.toLowerCase().includes(query) || i.tag.toLowerCase().includes(query))
-      : list;
-  }, [catId, q, conf.categories]);
+          })),
+    [catId, conf.categories],
+  );
+
+  const columns = useMemo(
+    () => [
+      columnHelper.accessor('tag', {
+        header: 'Type',
+        cell: (info) => (
+          <span className="ds-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#2563eb]/15 text-[#2563eb] font-semibold">
+            {info.getValue()}
+          </span>
+        ),
+      }),
+      columnHelper.accessor('title', {
+        header: 'Resource',
+        cell: (info) => (
+          <span className="font-medium text-sm text-zinc-100 light:text-zinc-900">{info.getValue()}</span>
+        ),
+      }),
+      columnHelper.accessor('cat', {
+        header: 'Category',
+        cell: (info) => (
+          <span className="ds-mono text-[11px] text-zinc-400 light:text-zinc-600">{info.getValue()}</span>
+        ),
+      }),
+      columnHelper.accessor('href', {
+        header: '',
+        cell: (info) => (
+          <a
+            href={info.getValue()}
+            onClick={() => soundFX.pop()}
+            className="inline-flex items-center gap-1 ds-mono text-xs text-[#2563eb] hover:underline"
+          >
+            Open <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        ),
+      }),
+    ],
+    [],
+  );
+
+  const table = useReactTable({
+    data,
+    columns,
+    state: { globalFilter },
+    onGlobalFilterChange: setGlobalFilter,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+  });
 
   const totalCount = conf.categories.reduce((acc, c) => acc + c.items.length, 0);
 
@@ -50,7 +104,7 @@ export const ResourcesCascade: React.FC = () => {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="ds-mono text-xs uppercase tracking-[0.2em] text-[#2563eb] inline-flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5" /> {totalCount} Verified EDN Resources
+            <FileText className="w-3.5 h-3.5" /> {totalCount} Verified EDN Resources · TanStack Table
           </span>
           <h1 className="ds-display text-4xl sm:text-6xl text-zinc-50 light:text-zinc-950 mt-2">
             {conf.title}
@@ -64,10 +118,10 @@ export const ResourcesCascade: React.FC = () => {
           <Search className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
+            value={globalFilter}
+            onChange={(e) => setGlobalFilter(e.target.value)}
             placeholder="Filter 100+ resources..."
-            className="w-full rounded-full border border-zinc-700 light:border-zinc-300 bg-zinc-900 light:bg-white pl-10 pr-4 py-2 text-xs text-zinc-100 light:text-zinc-900 outline-none focus:border-[#2563eb]"
+            className="w-full rounded-full border border-zinc-700 light:border-zinc-300 bg-zinc-900/80 light:bg-white pl-10 pr-4 py-2 text-xs text-zinc-100 light:text-zinc-900 outline-none focus:border-[#2563eb]"
           />
         </div>
       </div>
@@ -106,24 +160,31 @@ export const ResourcesCascade: React.FC = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {items.map((item) => (
-          <a
-            key={item.id}
-            href={item.href}
-            onClick={() => soundFX.pop()}
-            className="group rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-900/70 light:bg-white p-5 flex flex-col justify-between gap-3 hover:border-[#2563eb] transition-colors"
-          >
-            <div className="flex items-center justify-between">
-              <span className="ds-mono text-[10px] px-2.5 py-0.5 rounded-full bg-[#2563eb]/15 text-[#2563eb] font-semibold">
-                {item.tag}
-              </span>
-              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-[#2563eb]" />
-            </div>
-            <div className="font-medium text-sm text-zinc-100 light:text-zinc-900">{item.title}</div>
-            <div className="ds-mono text-[10px] text-zinc-400 light:text-zinc-600">{item.cat}</div>
-          </a>
-        ))}
+      <div className="rounded-2xl border border-zinc-800 light:border-zinc-200 bg-zinc-950/80 light:bg-white/90 overflow-x-auto">
+        <table className="w-full text-left border-collapse">
+          <thead>
+            {table.getHeaderGroups().map((hg) => (
+              <tr key={hg.id} className="border-b border-zinc-800 light:border-zinc-200 ds-mono text-[11px] uppercase text-zinc-400 light:text-zinc-600">
+                {hg.headers.map((header) => (
+                  <th key={header.id} className="py-3 px-4">
+                    {flexRender(header.column.columnDef.header, header.getContext())}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody className="divide-y divide-zinc-800/70 light:divide-zinc-200">
+            {table.getRowModel().rows.map((row) => (
+              <tr key={row.id} className="hover:bg-white/[0.03] light:hover:bg-zinc-50 transition-colors">
+                {row.getVisibleCells().map((cell) => (
+                  <td key={cell.id} className="py-3 px-4">
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import {
   CheckCircle2,
   ExternalLink,
@@ -72,11 +73,12 @@ const EMPTY_CASE: CaseRecord = {
   auditLog: [],
 };
 
-export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ claimantSlug }) => {
+const queryClient = new QueryClient();
+
+const WorkspaceInner: React.FC<{ claimantSlug?: string }> = ({ claimantSlug }) => {
   const [inviteToken, setInviteToken] = useState<string>('');
   const [caseData, setCaseData] = useState<CaseRecord>(EMPTY_CASE);
   const [cmsForm, setCmsForm] = useState(EMPTY_CASE.cmsContent);
-  const [apiStatus, setApiStatus] = useState<'idle' | 'syncing' | 'synced' | 'offline'>('idle');
   const [publishNotice, setPublishNotice] = useState<string | null>(null);
   const [newCaseOrg, setNewCaseOrg] = useState('');
   const [newCaseEmail, setNewCaseEmail] = useState('');
@@ -84,35 +86,31 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const inv = params.get('invite') || '';
+    const inv = new URLSearchParams(window.location.search).get('invite') || '';
     if (inv) setInviteToken(inv);
+  }, []);
 
-    const controller = new AbortController();
-    setApiStatus('syncing');
-    const query = inv
-      ? `?invite=${encodeURIComponent(inv)}`
-      : claimantSlug
-        ? `?slug=${encodeURIComponent(claimantSlug)}`
-        : '';
+  const { status: queryStatus } = useQuery({
+    queryKey: ['case-record', inviteToken, claimantSlug],
+    queryFn: async () => {
+      const query = inviteToken
+        ? `?invite=${encodeURIComponent(inviteToken)}`
+        : claimantSlug
+          ? `?slug=${encodeURIComponent(claimantSlug)}`
+          : '';
+      const res = await fetch(`${DEFAULT_CASES_API}/api/cases${query}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const payload = await res.json();
+      if (payload?.caseRecord) {
+        setCaseData(payload.caseRecord);
+        setCmsForm(payload.caseRecord.cmsContent);
+      }
+      return payload;
+    },
+    retry: false,
+  });
 
-    fetch(`${DEFAULT_CASES_API}/api/cases${query}`, { signal: controller.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then((payload) => {
-        if (payload?.caseRecord) {
-          setCaseData(payload.caseRecord);
-          setCmsForm(payload.caseRecord.cmsContent);
-          setApiStatus('synced');
-        } else {
-          setApiStatus('offline');
-        }
-      })
-      .catch(() => {
-        setApiStatus('offline');
-      });
-
-    return () => controller.abort();
-  }, [claimantSlug]);
+  const apiStatus = queryStatus === 'success' ? 'synced' : queryStatus === 'pending' ? 'syncing' : 'offline';
 
   const handleConfirmCase = async () => {
     soundFX.chime();
@@ -443,3 +441,9 @@ export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ 
     </section>
   );
 };
+
+export const IsolatedAccountWorkspace: React.FC<{ claimantSlug?: string }> = ({ claimantSlug }) => (
+  <QueryClientProvider client={queryClient}>
+    <WorkspaceInner claimantSlug={claimantSlug} />
+  </QueryClientProvider>
+);
