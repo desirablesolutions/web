@@ -20,6 +20,7 @@ import {
 import { useStore } from '@nanostores/react';
 import { GlassLayer } from '@/ui/liquid-glass';
 import { applyTheme, themeStore } from '@/stores/theme';
+import { useHolidayStore } from '@/stores/holiday';
 import { soundFX } from '@/ui/agency/SoundEffects';
 import type { LocaleCode } from '@/ui/agency/types';
 
@@ -71,6 +72,7 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
   const [langOpen, setLangOpen] = useState(false);
   const [selectedLangLabel, setSelectedLangLabel] = useState<string>(locale.toUpperCase());
   const theme = useStore(themeStore);
+  const holiday = useHolidayStore((s) => s.holiday);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -96,11 +98,32 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
           data-glass-host=""
           aria-label="Primary studio navigation"
           className={`pointer-events-auto relative w-full flex items-center justify-between gap-2 px-3 sm:px-5 py-2 rounded-full border transition-all duration-300 ${
-            scrolled
-              ? 'border-white/20 bg-zinc-950/85 light:border-zinc-900/15 light:bg-white/85 shadow-[0_18px_48px_rgba(0,0,0,0.45)] backdrop-blur-xl'
-              : 'border-white/15 bg-zinc-950/70 light:border-zinc-900/15 light:bg-white/75 shadow-[0_10px_28px_rgba(0,0,0,0.25)] backdrop-blur-lg'
+            holiday
+              ? 'border-emerald-400/50 ring-1 ring-amber-400/30 bg-zinc-950/90 light:bg-white/90 shadow-[0_18px_48px_rgba(16,185,129,0.2)] backdrop-blur-xl'
+              : scrolled
+                ? 'border-white/20 bg-zinc-950/85 light:border-zinc-900/15 light:bg-white/85 shadow-[0_18px_48px_rgba(0,0,0,0.45)] backdrop-blur-xl'
+                : 'border-white/15 bg-zinc-950/70 light:border-zinc-900/15 light:bg-white/75 shadow-[0_10px_28px_rgba(0,0,0,0.25)] backdrop-blur-lg'
           }`}
         >
+          {holiday && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-1.5 inset-x-10 flex justify-between px-4"
+            >
+              {['#ef4444', '#fbbf24', '#10b981', '#60a5fa', '#fbbf24', '#ef4444', '#10b981'].map(
+                (color, idx) => (
+                  <span
+                    key={idx}
+                    className="w-2 h-2 rounded-full animate-pulse shadow-sm"
+                    style={{
+                      backgroundColor: color,
+                      animationDelay: `${idx * 180}ms`,
+                    }}
+                  />
+                ),
+              )}
+            </div>
+          )}
           <GlassLayer
             material="clear"
             swell={false}
@@ -134,11 +157,21 @@ export const FloatingPillNav: React.FC<FloatingPillNavProps> = ({
             className="relative z-10 inline-flex items-center gap-2.5 px-2 shrink-0 group"
             aria-label="Desirable Solutions Home"
           >
-            <img
-              src="/ds.svg"
-              alt="Desirable Solutions"
-              className="w-7 h-7 object-contain light:invert transition-transform duration-300 group-hover:scale-105"
-            />
+            <span className="relative inline-flex items-center">
+              <img
+                src="/ds.svg"
+                alt="Desirable Solutions"
+                className="w-7 h-7 object-contain light:invert transition-transform duration-300 group-hover:scale-105"
+              />
+              {holiday && (
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-2 -right-2 text-xs select-none"
+                >
+                  ❄️
+                </span>
+              )}
+            </span>
             <span className="ds-display text-lg sm:text-xl uppercase tracking-[0.14em] text-white light:text-zinc-950">
               Desirable Solutions
             </span>

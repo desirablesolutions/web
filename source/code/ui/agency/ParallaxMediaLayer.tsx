@@ -1,8 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useStore } from '@nanostores/react';
-import { holidayStore } from '@/stores/theme';
+import { useHolidayStore } from '@/stores/holiday';
 import { PerlinBackground } from '@/ui/agency/PerlinBackground';
 
 /**
@@ -12,7 +11,7 @@ import { PerlinBackground } from '@/ui/agency/PerlinBackground';
 export const ParallaxMediaLayer: React.FC = () => {
   const [scrollY, setScrollY] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
-  const holiday = useStore(holidayStore) === 'true';
+  const holiday = useHolidayStore((s) => s.holiday);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

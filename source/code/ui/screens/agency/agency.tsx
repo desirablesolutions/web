@@ -33,7 +33,9 @@ import { ResourcesCascade } from '@/ui/agency/ResourcesCascade';
 import { FloatingPillNav, type NavItem } from '@/ui/agency/FloatingPillNav';
 import { KineticHeadline } from '@/ui/agency/ReactBitsEffects';
 import { GlassButton, GlassCard } from '@/ui/liquid-glass';
-import { applyHoliday, holidayStore, themeStore } from '@/stores/theme';
+import { HolidayOrnaments } from '@/ui/components/holiday-ornaments';
+import { useHolidayStore } from '@/stores/holiday';
+import { themeStore } from '@/stores/theme';
 import { soundFX } from '@/ui/agency/SoundEffects';
 import type { AgencyProps, LocaleCode } from '@/ui/agency/types';
 
@@ -51,7 +53,11 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
   const [papTime, setPapTime] = useState('14:00 PAP');
 
   const theme = useStore(themeStore);
-  const holiday = useStore(holidayStore) === 'true';
+  const { holiday, toggleHoliday: toggleSiteHoliday, hydrateHoliday } = useHolidayStore();
+
+  useEffect(() => {
+    hydrateHoliday();
+  }, [hydrateHoliday]);
 
   const t = conf.i18n[locale] || conf.i18n.en;
   const isAccountRoute = routePath === '/account' || routePath === '/dashboard' || routePath.startsWith('/account/');
@@ -93,8 +99,7 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
     sectorFilter === 'all' ? conf.cases : conf.cases.filter((c) => c.sector === sectorFilter);
 
   const toggleHoliday = () => {
-    const next = !holiday;
-    applyHoliday(next);
+    toggleSiteHoliday();
     soundFX.chime();
   };
 
@@ -575,6 +580,7 @@ export const AgencyScreen: React.FC<AgencyScreenProps> = ({ routePath = '/', rou
     >
       <AestheticCursor />
       <ParallaxMediaLayer />
+      <HolidayOrnaments />
 
       <div className="relative z-10">
         <FloatingPillNav
