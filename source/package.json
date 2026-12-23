@@ -8,7 +8,7 @@
   "scripts": {
     "gen:conf": "node scripts/build-app-edn.mjs",
     "gen:i18n": "node scripts/i18n-preset.mjs",
-    "dev": "node scripts/build-app-edn.mjs && astro dev",
+    "dev": "astro dev",
     "build": "node scripts/build-app-edn.mjs && node scripts/check-assets.mjs && astro build",
     "preview": "astro preview",
     "check": "astro check",
